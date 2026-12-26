@@ -1,0 +1,22 @@
+# Local Postgres 16 with pgvector for Shawarma (dev and tests). Nothing here runs on a remote server.
+#   pnpm db:up     start it (data in the shawarma-pg volume)
+#   pnpm db:down   stop it
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: shawarma-postgres
+    environment:
+      POSTGRES_USER: shawarma
+      POSTGRES_PASSWORD: shawarma
+      POSTGRES_DB: shawarma
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - shawarma-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shawarma -d shawarma"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  shawarma-pg:

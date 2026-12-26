@@ -1,0 +1,1340 @@
+{
+  "homeDrums": {
+    "file": "homeDrums-c7db2b12b9e2.mp3",
+    "hash": "c7db2b12b9e2",
+    "seconds": 8,
+    "notes": "homeDrums-c7db2b12b9e2.notes.json"
+  },
+  "first": {
+    "file": "first-3bdc00ba229f.mp3",
+    "hash": "3bdc00ba229f",
+    "seconds": 8,
+    "notes": "first-3bdc00ba229f.notes.json"
+  },
+  "firstFour": {
+    "file": "firstFour-eabb20b2b205.mp3",
+    "hash": "eabb20b2b205",
+    "seconds": 8,
+    "notes": "firstFour-eabb20b2b205.notes.json"
+  },
+  "rests": {
+    "file": "rests-6ed9b4524db0.mp3",
+    "hash": "6ed9b4524db0",
+    "seconds": 8,
+    "notes": "rests-6ed9b4524db0.notes.json"
+  },
+  "repeat": {
+    "file": "repeat-da044a0cd698.mp3",
+    "hash": "da044a0cd698",
+    "seconds": 8,
+    "notes": "repeat-da044a0cd698.notes.json"
+  },
+  "brackets": {
+    "file": "brackets-ba36aaec47a2.mp3",
+    "hash": "ba36aaec47a2",
+    "seconds": 8,
+    "notes": "brackets-ba36aaec47a2.notes.json"
+  },
+  "alternate": {
+    "file": "alternate-ca8830039ab4.mp3",
+    "hash": "ca8830039ab4",
+    "seconds": 8,
+    "notes": "alternate-ca8830039ab4.notes.json"
+  },
+  "layers": {
+    "file": "layers-0ce366d237ea.mp3",
+    "hash": "0ce366d237ea",
+    "seconds": 8,
+    "notes": "layers-0ce366d237ea.notes.json"
+  },
+  "stack": {
+    "file": "stack-775bace58941.mp3",
+    "hash": "775bace58941",
+    "seconds": 8,
+    "notes": "stack-775bace58941.notes.json"
+  },
+  "notes": {
+    "file": "notes-252ddc45f327.mp3",
+    "hash": "252ddc45f327",
+    "seconds": 8,
+    "notes": "notes-252ddc45f327.notes.json"
+  },
+  "midi": {
+    "file": "midi-cc7f832701b3.mp3",
+    "hash": "cc7f832701b3",
+    "seconds": 8,
+    "notes": "midi-cc7f832701b3.notes.json"
+  },
+  "chords": {
+    "file": "chords-98bffc875c27.mp3",
+    "hash": "98bffc875c27",
+    "seconds": 8,
+    "notes": "chords-98bffc875c27.notes.json"
+  },
+  "scale": {
+    "file": "scale-27d8fea52f34.mp3",
+    "hash": "27d8fea52f34",
+    "seconds": 8,
+    "notes": "scale-27d8fea52f34.notes.json"
+  },
+  "synths": {
+    "file": "synths-224fd2c19530.mp3",
+    "hash": "224fd2c19530",
+    "seconds": 8,
+    "notes": "synths-224fd2c19530.notes.json"
+  },
+  "instruments": {
+    "file": "instruments-937f8271fbca.mp3",
+    "hash": "937f8271fbca",
+    "seconds": 8,
+    "notes": "instruments-937f8271fbca.notes.json"
+  },
+  "sampleIndex": {
+    "file": "sampleIndex-afbb1d93d7fa.mp3",
+    "hash": "afbb1d93d7fa",
+    "seconds": 8,
+    "notes": "sampleIndex-afbb1d93d7fa.notes.json"
+  },
+  "tempo": {
+    "file": "tempo-327ce1059cc4.mp3",
+    "hash": "327ce1059cc4",
+    "seconds": 7.7,
+    "notes": "tempo-327ce1059cc4.notes.json"
+  },
+  "effects": {
+    "file": "effects-c53f47e9bd83.mp3",
+    "hash": "c53f47e9bd83",
+    "seconds": 8,
+    "notes": "effects-c53f47e9bd83.notes.json"
+  },
+  "patternEffect": {
+    "file": "patternEffect-48788c6acf46.mp3",
+    "hash": "48788c6acf46",
+    "seconds": 8,
+    "notes": "patternEffect-48788c6acf46.notes.json"
+  },
+  "signal": {
+    "file": "signal-90788baf6b08.mp3",
+    "hash": "90788baf6b08",
+    "seconds": 8,
+    "notes": "signal-90788baf6b08.notes.json"
+  },
+  "lastOf": {
+    "file": "lastOf-60ddfb440c1d.mp3",
+    "hash": "60ddfb440c1d",
+    "seconds": 8,
+    "notes": "lastOf-60ddfb440c1d.notes.json"
+  },
+  "together": {
+    "file": "together-e71a3cac0f7c.mp3",
+    "hash": "e71a3cac0f7c",
+    "seconds": 8,
+    "notes": "together-e71a3cac0f7c.notes.json"
+  },
+  "starter": {
+    "file": "starter-fa3b7aaa3c46.mp3",
+    "hash": "fa3b7aaa3c46",
+    "seconds": 8,
+    "notes": "starter-fa3b7aaa3c46.notes.json"
+  },
+  "grid16": {
+    "file": "grid16-a491e282ff73.mp3",
+    "hash": "a491e282ff73",
+    "seconds": 8,
+    "notes": "grid16-a491e282ff73.notes.json"
+  },
+  "fourFloor": {
+    "file": "fourFloor-29446619b181.mp3",
+    "hash": "29446619b181",
+    "seconds": 8,
+    "notes": "fourFloor-29446619b181.notes.json"
+  },
+  "backbeat": {
+    "file": "backbeat-03f81bed2381.mp3",
+    "hash": "03f81bed2381",
+    "seconds": 8,
+    "notes": "backbeat-03f81bed2381.notes.json"
+  },
+  "hats8": {
+    "file": "hats8-131757d9d9c9.mp3",
+    "hash": "131757d9d9c9",
+    "seconds": 8,
+    "notes": "hats8-131757d9d9c9.notes.json"
+  },
+  "hatsOff": {
+    "file": "hatsOff-57c3553e2ba2.mp3",
+    "hash": "57c3553e2ba2",
+    "seconds": 8,
+    "notes": "hatsOff-57c3553e2ba2.notes.json"
+  },
+  "hats16": {
+    "file": "hats16-171761985ec2.mp3",
+    "hash": "171761985ec2",
+    "seconds": 8,
+    "notes": "hats16-171761985ec2.notes.json"
+  },
+  "house": {
+    "file": "house-5c58361878e7.mp3",
+    "hash": "5c58361878e7",
+    "seconds": 7.7,
+    "notes": "house-5c58361878e7.notes.json"
+  },
+  "rock": {
+    "file": "rock-676665378360.mp3",
+    "hash": "676665378360",
+    "seconds": 8.6,
+    "notes": "rock-676665378360.notes.json"
+  },
+  "boomBap": {
+    "file": "boomBap-4f3fb2b57091.mp3",
+    "hash": "4f3fb2b57091",
+    "seconds": 10.7,
+    "notes": "boomBap-4f3fb2b57091.notes.json"
+  },
+  "breakbeat": {
+    "file": "breakbeat-57f4ae3a1efa.mp3",
+    "hash": "57f4ae3a1efa",
+    "seconds": 7.1,
+    "notes": "breakbeat-57f4ae3a1efa.notes.json"
+  },
+  "euclid": {
+    "file": "euclid-e936ac3cb1be.mp3",
+    "hash": "e936ac3cb1be",
+    "seconds": 8,
+    "notes": "euclid-e936ac3cb1be.notes.json"
+  },
+  "euclidFn": {
+    "file": "euclidFn-c20138a1eefa.mp3",
+    "hash": "c20138a1eefa",
+    "seconds": 8,
+    "notes": "euclidFn-c20138a1eefa.notes.json"
+  },
+  "degrade": {
+    "file": "degrade-9819859ded46.mp3",
+    "hash": "9819859ded46",
+    "seconds": 8,
+    "notes": "degrade-9819859ded46.notes.json"
+  },
+  "degradeBy": {
+    "file": "degradeBy-dea7d7a91812.mp3",
+    "hash": "dea7d7a91812",
+    "seconds": 8,
+    "notes": "degradeBy-dea7d7a91812.notes.json"
+  },
+  "fill": {
+    "file": "fill-e51de9194df2.mp3",
+    "hash": "e51de9194df2",
+    "seconds": 8,
+    "notes": "fill-e51de9194df2.notes.json"
+  },
+  "fillFn": {
+    "file": "fillFn-a7a1b38fdad5.mp3",
+    "hash": "a7a1b38fdad5",
+    "seconds": 8,
+    "notes": "fillFn-a7a1b38fdad5.notes.json"
+  },
+  "crash": {
+    "file": "crash-eb896119154e.mp3",
+    "hash": "eb896119154e",
+    "seconds": 8,
+    "notes": "crash-eb896119154e.notes.json"
+  },
+  "toms": {
+    "file": "toms-b6f92f6f1c9f.mp3",
+    "hash": "b6f92f6f1c9f",
+    "seconds": 8,
+    "notes": "toms-b6f92f6f1c9f.notes.json"
+  },
+  "maqsum": {
+    "file": "maqsum-4f89ccfa2b0f.mp3",
+    "hash": "4f89ccfa2b0f",
+    "seconds": 8.7,
+    "notes": "maqsum-4f89ccfa2b0f.notes.json"
+  },
+  "courseBase": {
+    "file": "courseBase-ef33a4393921.mp3",
+    "hash": "ef33a4393921",
+    "seconds": 9.6,
+    "notes": "courseBase-ef33a4393921.notes.json"
+  },
+  "courseTempo": {
+    "file": "courseTempo-467b91d4cbd6.mp3",
+    "hash": "467b91d4cbd6",
+    "seconds": 7.5,
+    "notes": "courseTempo-467b91d4cbd6.notes.json"
+  },
+  "courseDrums": {
+    "file": "courseDrums-6c213bd60451.mp3",
+    "hash": "6c213bd60451",
+    "seconds": 9.6,
+    "notes": "courseDrums-6c213bd60451.notes.json"
+  },
+  "courseNotes": {
+    "file": "courseNotes-3f3ca00a6c0d.mp3",
+    "hash": "3f3ca00a6c0d",
+    "seconds": 9.6,
+    "notes": "courseNotes-3f3ca00a6c0d.notes.json"
+  },
+  "courseSound": {
+    "file": "courseSound-7679e14d538b.mp3",
+    "hash": "7679e14d538b",
+    "seconds": 9.6,
+    "notes": "courseSound-7679e14d538b.notes.json"
+  },
+  "courseFilter": {
+    "file": "courseFilter-5b8b00256def.mp3",
+    "hash": "5b8b00256def",
+    "seconds": 9.6,
+    "notes": "courseFilter-5b8b00256def.notes.json"
+  },
+  "cheat-mini-notation-1": {
+    "file": "cheat-mini-notation-1-830a6e621fb6.mp3",
+    "hash": "830a6e621fb6",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-1-830a6e621fb6.notes.json"
+  },
+  "cheat-mini-notation-2": {
+    "file": "cheat-mini-notation-2-f7a3240f501d.mp3",
+    "hash": "f7a3240f501d",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-2-f7a3240f501d.notes.json"
+  },
+  "cheat-mini-notation-3": {
+    "file": "cheat-mini-notation-3-c7ad1d13d5d4.mp3",
+    "hash": "c7ad1d13d5d4",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-3-c7ad1d13d5d4.notes.json"
+  },
+  "cheat-mini-notation-4": {
+    "file": "cheat-mini-notation-4-b3a3d75ca267.mp3",
+    "hash": "b3a3d75ca267",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-4-b3a3d75ca267.notes.json"
+  },
+  "cheat-mini-notation-5": {
+    "file": "cheat-mini-notation-5-131757d9d9c9.mp3",
+    "hash": "131757d9d9c9",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-5-131757d9d9c9.notes.json"
+  },
+  "cheat-mini-notation-6": {
+    "file": "cheat-mini-notation-6-df75bd7748cc.mp3",
+    "hash": "df75bd7748cc",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-6-df75bd7748cc.notes.json"
+  },
+  "cheat-mini-notation-7": {
+    "file": "cheat-mini-notation-7-a3b3637f2c3b.mp3",
+    "hash": "a3b3637f2c3b",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-7-a3b3637f2c3b.notes.json"
+  },
+  "cheat-mini-notation-8": {
+    "file": "cheat-mini-notation-8-315764e3e947.mp3",
+    "hash": "315764e3e947",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-8-315764e3e947.notes.json"
+  },
+  "cheat-mini-notation-9": {
+    "file": "cheat-mini-notation-9-a860359ce54d.mp3",
+    "hash": "a860359ce54d",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-9-a860359ce54d.notes.json"
+  },
+  "cheat-mini-notation-10": {
+    "file": "cheat-mini-notation-10-9a1fa3e584d6.mp3",
+    "hash": "9a1fa3e584d6",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-10-9a1fa3e584d6.notes.json"
+  },
+  "cheat-mini-notation-11": {
+    "file": "cheat-mini-notation-11-593100cac91a.mp3",
+    "hash": "593100cac91a",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-11-593100cac91a.notes.json"
+  },
+  "cheat-mini-notation-12": {
+    "file": "cheat-mini-notation-12-20b053dbcbbe.mp3",
+    "hash": "20b053dbcbbe",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-12-20b053dbcbbe.notes.json"
+  },
+  "cheat-mini-notation-13": {
+    "file": "cheat-mini-notation-13-b00b6710cb73.mp3",
+    "hash": "b00b6710cb73",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-13-b00b6710cb73.notes.json"
+  },
+  "cheat-mini-notation-14": {
+    "file": "cheat-mini-notation-14-93bdd5d6d4d2.mp3",
+    "hash": "93bdd5d6d4d2",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-14-93bdd5d6d4d2.notes.json"
+  },
+  "cheat-mini-notation-15": {
+    "file": "cheat-mini-notation-15-99c5042964e3.mp3",
+    "hash": "99c5042964e3",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-15-99c5042964e3.notes.json"
+  },
+  "cheat-mini-notation-16": {
+    "file": "cheat-mini-notation-16-65e030a4e9b2.mp3",
+    "hash": "65e030a4e9b2",
+    "seconds": 8,
+    "notes": "cheat-mini-notation-16-65e030a4e9b2.notes.json"
+  },
+  "cheat-sound-1": {
+    "file": "cheat-sound-1-3bdc00ba229f.mp3",
+    "hash": "3bdc00ba229f",
+    "seconds": 8,
+    "notes": "cheat-sound-1-3bdc00ba229f.notes.json"
+  },
+  "cheat-sound-2": {
+    "file": "cheat-sound-2-6ca31967db88.mp3",
+    "hash": "6ca31967db88",
+    "seconds": 8,
+    "notes": "cheat-sound-2-6ca31967db88.notes.json"
+  },
+  "cheat-sound-3": {
+    "file": "cheat-sound-3-dd36c79cd7dc.mp3",
+    "hash": "dd36c79cd7dc",
+    "seconds": 8,
+    "notes": "cheat-sound-3-dd36c79cd7dc.notes.json"
+  },
+  "cheat-sound-4": {
+    "file": "cheat-sound-4-68c3aec91d3f.mp3",
+    "hash": "68c3aec91d3f",
+    "seconds": 8,
+    "notes": "cheat-sound-4-68c3aec91d3f.notes.json"
+  },
+  "cheat-sound-5": {
+    "file": "cheat-sound-5-c143df2470b9.mp3",
+    "hash": "c143df2470b9",
+    "seconds": 8,
+    "notes": "cheat-sound-5-c143df2470b9.notes.json"
+  },
+  "cheat-sound-6": {
+    "file": "cheat-sound-6-71dabaaff79c.mp3",
+    "hash": "71dabaaff79c",
+    "seconds": 8,
+    "notes": "cheat-sound-6-71dabaaff79c.notes.json"
+  },
+  "cheat-sound-7": {
+    "file": "cheat-sound-7-15e2ac2695a3.mp3",
+    "hash": "15e2ac2695a3",
+    "seconds": 8,
+    "notes": "cheat-sound-7-15e2ac2695a3.notes.json"
+  },
+  "cheat-sound-8": {
+    "file": "cheat-sound-8-ebd47e3c9d82.mp3",
+    "hash": "ebd47e3c9d82",
+    "seconds": 8,
+    "notes": "cheat-sound-8-ebd47e3c9d82.notes.json"
+  },
+  "cheat-combine-1": {
+    "file": "cheat-combine-1-6f17417183ff.mp3",
+    "hash": "6f17417183ff",
+    "seconds": 8,
+    "notes": "cheat-combine-1-6f17417183ff.notes.json"
+  },
+  "cheat-combine-2": {
+    "file": "cheat-combine-2-e48e7822c460.mp3",
+    "hash": "e48e7822c460",
+    "seconds": 8,
+    "notes": "cheat-combine-2-e48e7822c460.notes.json"
+  },
+  "cheat-combine-3": {
+    "file": "cheat-combine-3-a05d4d29a034.mp3",
+    "hash": "a05d4d29a034",
+    "seconds": 8,
+    "notes": "cheat-combine-3-a05d4d29a034.notes.json"
+  },
+  "cheat-combine-4": {
+    "file": "cheat-combine-4-a73862c9450b.mp3",
+    "hash": "a73862c9450b",
+    "seconds": 8,
+    "notes": "cheat-combine-4-a73862c9450b.notes.json"
+  },
+  "cheat-combine-5": {
+    "file": "cheat-combine-5-f14e1ee6baf6.mp3",
+    "hash": "f14e1ee6baf6",
+    "seconds": 8,
+    "notes": "cheat-combine-5-f14e1ee6baf6.notes.json"
+  },
+  "cheat-combine-6": {
+    "file": "cheat-combine-6-e7dd1ab103da.mp3",
+    "hash": "e7dd1ab103da",
+    "seconds": 8,
+    "notes": "cheat-combine-6-e7dd1ab103da.notes.json"
+  },
+  "cheat-combine-7": {
+    "file": "cheat-combine-7-8749635ed69c.mp3",
+    "hash": "8749635ed69c",
+    "seconds": 8,
+    "notes": "cheat-combine-7-8749635ed69c.notes.json"
+  },
+  "cheat-time-1": {
+    "file": "cheat-time-1-3e0ddbf552b2.mp3",
+    "hash": "3e0ddbf552b2",
+    "seconds": 8,
+    "notes": "cheat-time-1-3e0ddbf552b2.notes.json"
+  },
+  "cheat-time-2": {
+    "file": "cheat-time-2-6390662196b5.mp3",
+    "hash": "6390662196b5",
+    "seconds": 8,
+    "notes": "cheat-time-2-6390662196b5.notes.json"
+  },
+  "cheat-time-3": {
+    "file": "cheat-time-3-06e5f8cfaea9.mp3",
+    "hash": "06e5f8cfaea9",
+    "seconds": 8,
+    "notes": "cheat-time-3-06e5f8cfaea9.notes.json"
+  },
+  "cheat-time-4": {
+    "file": "cheat-time-4-f404d44ac68c.mp3",
+    "hash": "f404d44ac68c",
+    "seconds": 8,
+    "notes": "cheat-time-4-f404d44ac68c.notes.json"
+  },
+  "cheat-time-5": {
+    "file": "cheat-time-5-54e5f3879b1c.mp3",
+    "hash": "54e5f3879b1c",
+    "seconds": 8,
+    "notes": "cheat-time-5-54e5f3879b1c.notes.json"
+  },
+  "cheat-time-6": {
+    "file": "cheat-time-6-6c91cd5764b6.mp3",
+    "hash": "6c91cd5764b6",
+    "seconds": 8,
+    "notes": "cheat-time-6-6c91cd5764b6.notes.json"
+  },
+  "cheat-time-7": {
+    "file": "cheat-time-7-4b6c0df9208d.mp3",
+    "hash": "4b6c0df9208d",
+    "seconds": 8,
+    "notes": "cheat-time-7-4b6c0df9208d.notes.json"
+  },
+  "cheat-time-8": {
+    "file": "cheat-time-8-baaadaa84ba2.mp3",
+    "hash": "baaadaa84ba2",
+    "seconds": 8,
+    "notes": "cheat-time-8-baaadaa84ba2.notes.json"
+  },
+  "cheat-time-9": {
+    "file": "cheat-time-9-826319822f62.mp3",
+    "hash": "826319822f62",
+    "seconds": 8,
+    "notes": "cheat-time-9-826319822f62.notes.json"
+  },
+  "cheat-time-10": {
+    "file": "cheat-time-10-c41632906fda.mp3",
+    "hash": "c41632906fda",
+    "seconds": 8,
+    "notes": "cheat-time-10-c41632906fda.notes.json"
+  },
+  "cheat-variation-1": {
+    "file": "cheat-variation-1-684a9ffdacf5.mp3",
+    "hash": "684a9ffdacf5",
+    "seconds": 8,
+    "notes": "cheat-variation-1-684a9ffdacf5.notes.json"
+  },
+  "cheat-variation-2": {
+    "file": "cheat-variation-2-13f7763e6cfc.mp3",
+    "hash": "13f7763e6cfc",
+    "seconds": 8,
+    "notes": "cheat-variation-2-13f7763e6cfc.notes.json"
+  },
+  "cheat-variation-3": {
+    "file": "cheat-variation-3-a4248fee41cf.mp3",
+    "hash": "a4248fee41cf",
+    "seconds": 8,
+    "notes": "cheat-variation-3-a4248fee41cf.notes.json"
+  },
+  "cheat-variation-4": {
+    "file": "cheat-variation-4-2b14a5709667.mp3",
+    "hash": "2b14a5709667",
+    "seconds": 8,
+    "notes": "cheat-variation-4-2b14a5709667.notes.json"
+  },
+  "cheat-variation-5": {
+    "file": "cheat-variation-5-fc8e0fc0e38c.mp3",
+    "hash": "fc8e0fc0e38c",
+    "seconds": 8,
+    "notes": "cheat-variation-5-fc8e0fc0e38c.notes.json"
+  },
+  "cheat-variation-6": {
+    "file": "cheat-variation-6-ec2a855004e2.mp3",
+    "hash": "ec2a855004e2",
+    "seconds": 8,
+    "notes": "cheat-variation-6-ec2a855004e2.notes.json"
+  },
+  "cheat-effects-1": {
+    "file": "cheat-effects-1-e9c8b3412809.mp3",
+    "hash": "e9c8b3412809",
+    "seconds": 8,
+    "notes": "cheat-effects-1-e9c8b3412809.notes.json"
+  },
+  "cheat-effects-2": {
+    "file": "cheat-effects-2-e413bea9c40b.mp3",
+    "hash": "e413bea9c40b",
+    "seconds": 8,
+    "notes": "cheat-effects-2-e413bea9c40b.notes.json"
+  },
+  "cheat-effects-3": {
+    "file": "cheat-effects-3-49b2ee791fe8.mp3",
+    "hash": "49b2ee791fe8",
+    "seconds": 8,
+    "notes": "cheat-effects-3-49b2ee791fe8.notes.json"
+  },
+  "cheat-effects-4": {
+    "file": "cheat-effects-4-a44daa4a96f9.mp3",
+    "hash": "a44daa4a96f9",
+    "seconds": 8,
+    "notes": "cheat-effects-4-a44daa4a96f9.notes.json"
+  },
+  "cheat-effects-5": {
+    "file": "cheat-effects-5-ba8ae2456a9d.mp3",
+    "hash": "ba8ae2456a9d",
+    "seconds": 8,
+    "notes": "cheat-effects-5-ba8ae2456a9d.notes.json"
+  },
+  "cheat-effects-6": {
+    "file": "cheat-effects-6-38f21208b53b.mp3",
+    "hash": "38f21208b53b",
+    "seconds": 8,
+    "notes": "cheat-effects-6-38f21208b53b.notes.json"
+  },
+  "cheat-effects-7": {
+    "file": "cheat-effects-7-2228b6e69026.mp3",
+    "hash": "2228b6e69026",
+    "seconds": 8,
+    "notes": "cheat-effects-7-2228b6e69026.notes.json"
+  },
+  "cheat-effects-8": {
+    "file": "cheat-effects-8-435b69589bb6.mp3",
+    "hash": "435b69589bb6",
+    "seconds": 8,
+    "notes": "cheat-effects-8-435b69589bb6.notes.json"
+  },
+  "cheat-effects-9": {
+    "file": "cheat-effects-9-f2224d687103.mp3",
+    "hash": "f2224d687103",
+    "seconds": 8,
+    "notes": "cheat-effects-9-f2224d687103.notes.json"
+  },
+  "cheat-effects-10": {
+    "file": "cheat-effects-10-42604c8f98fd.mp3",
+    "hash": "42604c8f98fd",
+    "seconds": 8,
+    "notes": "cheat-effects-10-42604c8f98fd.notes.json"
+  },
+  "cheat-effects-11": {
+    "file": "cheat-effects-11-b6affe7bdd0e.mp3",
+    "hash": "b6affe7bdd0e",
+    "seconds": 8,
+    "notes": "cheat-effects-11-b6affe7bdd0e.notes.json"
+  },
+  "cheat-signals-1": {
+    "file": "cheat-signals-1-6015eb43b9cb.mp3",
+    "hash": "6015eb43b9cb",
+    "seconds": 8,
+    "notes": "cheat-signals-1-6015eb43b9cb.notes.json"
+  },
+  "cheat-signals-2": {
+    "file": "cheat-signals-2-641cb0d9aa65.mp3",
+    "hash": "641cb0d9aa65",
+    "seconds": 8,
+    "notes": "cheat-signals-2-641cb0d9aa65.notes.json"
+  },
+  "cheat-signals-3": {
+    "file": "cheat-signals-3-ff54f764c569.mp3",
+    "hash": "ff54f764c569",
+    "seconds": 8,
+    "notes": "cheat-signals-3-ff54f764c569.notes.json"
+  },
+  "cheat-signals-4": {
+    "file": "cheat-signals-4-bd335dcff763.mp3",
+    "hash": "bd335dcff763",
+    "seconds": 8,
+    "notes": "cheat-signals-4-bd335dcff763.notes.json"
+  },
+  "cheat-signals-5": {
+    "file": "cheat-signals-5-73387a085371.mp3",
+    "hash": "73387a085371",
+    "seconds": 8,
+    "notes": "cheat-signals-5-73387a085371.notes.json"
+  },
+  "cheat-signals-6": {
+    "file": "cheat-signals-6-90788baf6b08.mp3",
+    "hash": "90788baf6b08",
+    "seconds": 8,
+    "notes": "cheat-signals-6-90788baf6b08.notes.json"
+  },
+  "cheat-signals-7": {
+    "file": "cheat-signals-7-18dd5c880f49.mp3",
+    "hash": "18dd5c880f49",
+    "seconds": 8,
+    "notes": "cheat-signals-7-18dd5c880f49.notes.json"
+  },
+  "example-empty-beat": {
+    "file": "example-empty-beat-9b7dc471477a.mp3",
+    "hash": "9b7dc471477a",
+    "seconds": 28,
+    "notes": "example-empty-beat-9b7dc471477a.notes.json"
+  },
+  "example-house": {
+    "file": "example-house-ef88a56d966b.mp3",
+    "hash": "ef88a56d966b",
+    "seconds": 28,
+    "notes": "example-house-ef88a56d966b.notes.json"
+  },
+  "example-ambient": {
+    "file": "example-ambient-0d08681a69d5.mp3",
+    "hash": "0d08681a69d5",
+    "seconds": 28,
+    "notes": "example-ambient-0d08681a69d5.notes.json"
+  },
+  "example-maqam": {
+    "file": "example-maqam-d0f836b73263.mp3",
+    "hash": "d0f836b73263",
+    "seconds": 28,
+    "notes": "example-maqam-d0f836b73263.notes.json"
+  },
+  "example-breakbeat": {
+    "file": "example-breakbeat-c64e6cb80050.mp3",
+    "hash": "c64e6cb80050",
+    "seconds": 28,
+    "notes": "example-breakbeat-c64e6cb80050.notes.json"
+  },
+  "teaser-house": {
+    "file": "teaser-house-2a794d17b27d.mp3",
+    "hash": "2a794d17b27d",
+    "seconds": 14,
+    "notes": "teaser-house-2a794d17b27d.notes.json"
+  },
+  "teaser-ambient": {
+    "file": "teaser-ambient-d320a84def63.mp3",
+    "hash": "d320a84def63",
+    "seconds": 14,
+    "notes": "teaser-ambient-d320a84def63.notes.json"
+  },
+  "teaser-maqam": {
+    "file": "teaser-maqam-4cac305b8871.mp3",
+    "hash": "4cac305b8871",
+    "seconds": 14,
+    "notes": "teaser-maqam-4cac305b8871.notes.json"
+  },
+  "usecase-halloween-party": {
+    "file": "usecase-halloween-party-c8eaad972bbe.mp3",
+    "hash": "c8eaad972bbe",
+    "seconds": 28,
+    "notes": "usecase-halloween-party-c8eaad972bbe.notes.json"
+  },
+  "made-suno-first": {
+    "file": "made-suno-first-2c1870bc285a.mp3",
+    "hash": "2c1870bc285a",
+    "seconds": 20,
+    "notes": "made-suno-first-2c1870bc285a.notes.json"
+  },
+  "made-suno-deeper": {
+    "file": "made-suno-deeper-44154d0f002f.mp3",
+    "hash": "44154d0f002f",
+    "seconds": 20,
+    "notes": "made-suno-deeper-44154d0f002f.notes.json"
+  },
+  "made-suno-slower": {
+    "file": "made-suno-slower-94cee8453357.mp3",
+    "hash": "94cee8453357",
+    "seconds": 20,
+    "notes": "made-suno-slower-94cee8453357.notes.json"
+  },
+  "made-udio-first": {
+    "file": "made-udio-first-b25be5bd1375.mp3",
+    "hash": "b25be5bd1375",
+    "seconds": 20,
+    "notes": "made-udio-first-b25be5bd1375.notes.json"
+  },
+  "made-udio-brighter": {
+    "file": "made-udio-brighter-48fe2f0f0754.mp3",
+    "hash": "48fe2f0f0754",
+    "seconds": 20,
+    "notes": "made-udio-brighter-48fe2f0f0754.notes.json"
+  },
+  "made-udio-breakdown": {
+    "file": "made-udio-breakdown-1b6a587dddd6.mp3",
+    "hash": "1b6a587dddd6",
+    "seconds": 20,
+    "notes": "made-udio-breakdown-1b6a587dddd6.notes.json"
+  },
+  "made-dnd-tavern": {
+    "file": "made-dnd-tavern-10ed21b99fa3.mp3",
+    "hash": "10ed21b99fa3",
+    "seconds": 20,
+    "notes": "made-dnd-tavern-10ed21b99fa3.notes.json"
+  },
+  "made-dnd-forest": {
+    "file": "made-dnd-forest-1cd2f5fc16ee.mp3",
+    "hash": "1cd2f5fc16ee",
+    "seconds": 20,
+    "notes": "made-dnd-forest-1cd2f5fc16ee.notes.json"
+  },
+  "made-dnd-dungeon": {
+    "file": "made-dnd-dungeon-267535567051.mp3",
+    "hash": "267535567051",
+    "seconds": 20,
+    "notes": "made-dnd-dungeon-267535567051.notes.json"
+  },
+  "made-game-level": {
+    "file": "made-game-level-181a9d66af78.mp3",
+    "hash": "181a9d66af78",
+    "seconds": 20,
+    "notes": "made-game-level-181a9d66af78.notes.json"
+  },
+  "made-game-boss": {
+    "file": "made-game-boss-1c86ff7b64d7.mp3",
+    "hash": "1c86ff7b64d7",
+    "seconds": 20,
+    "notes": "made-game-boss-1c86ff7b64d7.notes.json"
+  },
+  "made-game-village": {
+    "file": "made-game-village-202b379a19ef.mp3",
+    "hash": "202b379a19ef",
+    "seconds": 20,
+    "notes": "made-game-village-202b379a19ef.notes.json"
+  },
+  "set-market": {
+    "file": "set-market-a069ac7c2225.mp3",
+    "hash": "a069ac7c2225",
+    "seconds": 20,
+    "notes": "set-market-a069ac7c2225.notes.json"
+  },
+  "set-desert": {
+    "file": "set-desert-49aa5cab80fa.mp3",
+    "hash": "49aa5cab80fa",
+    "seconds": 20,
+    "notes": "set-desert-49aa5cab80fa.notes.json"
+  },
+  "set-palace": {
+    "file": "set-palace-edf2846786b0.mp3",
+    "hash": "edf2846786b0",
+    "seconds": 20,
+    "notes": "set-palace-edf2846786b0.notes.json"
+  },
+  "set-battle": {
+    "file": "set-battle-2902c9253e10.mp3",
+    "hash": "2902c9253e10",
+    "seconds": 20,
+    "notes": "set-battle-2902c9253e10.notes.json"
+  },
+  "set-night": {
+    "file": "set-night-d7578f61c03c.mp3",
+    "hash": "d7578f61c03c",
+    "seconds": 20,
+    "notes": "set-night-d7578f61c03c.notes.json"
+  },
+  "made-chip-overworld": {
+    "file": "made-chip-overworld-a42b9a7bb25c.mp3",
+    "hash": "a42b9a7bb25c",
+    "seconds": 20,
+    "notes": "made-chip-overworld-a42b9a7bb25c.notes.json"
+  },
+  "made-chip-dungeon": {
+    "file": "made-chip-dungeon-0b00d28d6cdb.mp3",
+    "hash": "0b00d28d6cdb",
+    "seconds": 20,
+    "notes": "made-chip-dungeon-0b00d28d6cdb.notes.json"
+  },
+  "made-chip-title": {
+    "file": "made-chip-title-355dd157616e.mp3",
+    "hash": "355dd157616e",
+    "seconds": 20,
+    "notes": "made-chip-title-355dd157616e.notes.json"
+  },
+  "made-synth-drive": {
+    "file": "made-synth-drive-55bf79aa7570.mp3",
+    "hash": "55bf79aa7570",
+    "seconds": 20,
+    "notes": "made-synth-drive-55bf79aa7570.notes.json"
+  },
+  "made-synth-sunset": {
+    "file": "made-synth-sunset-3428eccd71cb.mp3",
+    "hash": "3428eccd71cb",
+    "seconds": 20,
+    "notes": "made-synth-sunset-3428eccd71cb.notes.json"
+  },
+  "quick-late-night": {
+    "file": "quick-late-night-5dd6393df0c2.mp3",
+    "hash": "5dd6393df0c2",
+    "seconds": 20,
+    "notes": "quick-late-night-5dd6393df0c2.notes.json"
+  },
+  "quick-study": {
+    "file": "quick-study-80b1ec1fdabf.mp3",
+    "hash": "80b1ec1fdabf",
+    "seconds": 20,
+    "notes": "quick-study-80b1ec1fdabf.notes.json"
+  },
+  "made-lofi-rain": {
+    "file": "made-lofi-rain-003a12c742d6.mp3",
+    "hash": "003a12c742d6",
+    "seconds": 20,
+    "notes": "made-lofi-rain-003a12c742d6.notes.json"
+  },
+  "made-ambient-aurora": {
+    "file": "made-ambient-aurora-ecd579b78692.mp3",
+    "hash": "ecd579b78692",
+    "seconds": 20,
+    "notes": "made-ambient-aurora-ecd579b78692.notes.json"
+  },
+  "made-ambient-tide": {
+    "file": "made-ambient-tide-f43a3503d769.mp3",
+    "hash": "f43a3503d769",
+    "seconds": 20,
+    "notes": "made-ambient-tide-f43a3503d769.notes.json"
+  },
+  "made-meditate-breath": {
+    "file": "made-meditate-breath-1bb147fc33e8.mp3",
+    "hash": "1bb147fc33e8",
+    "seconds": 20,
+    "notes": "made-meditate-breath-1bb147fc33e8.notes.json"
+  },
+  "made-meditate-sleep": {
+    "file": "made-meditate-sleep-18201be7c824.mp3",
+    "hash": "18201be7c824",
+    "seconds": 20,
+    "notes": "made-meditate-sleep-18201be7c824.notes.json"
+  },
+  "made-horror-hallway": {
+    "file": "made-horror-hallway-8e77c9d40891.mp3",
+    "hash": "8e77c9d40891",
+    "seconds": 20,
+    "notes": "made-horror-hallway-8e77c9d40891.notes.json"
+  },
+  "made-horror-chase": {
+    "file": "made-horror-chase-c9147a03ef3a.mp3",
+    "hash": "c9147a03ef3a",
+    "seconds": 20,
+    "notes": "made-horror-chase-c9147a03ef3a.notes.json"
+  },
+  "made-horror-music-box": {
+    "file": "made-horror-music-box-2da3a24e2085.mp3",
+    "hash": "2da3a24e2085",
+    "seconds": 20,
+    "notes": "made-horror-music-box-2da3a24e2085.notes.json"
+  },
+  "made-cinema-rise": {
+    "file": "made-cinema-rise-b22fab3ba04a.mp3",
+    "hash": "b22fab3ba04a",
+    "seconds": 20,
+    "notes": "made-cinema-rise-b22fab3ba04a.notes.json"
+  },
+  "made-cinema-wonder": {
+    "file": "made-cinema-wonder-0d3f9432e411.mp3",
+    "hash": "0d3f9432e411",
+    "seconds": 20,
+    "notes": "made-cinema-wonder-0d3f9432e411.notes.json"
+  },
+  "made-cinema-tension": {
+    "file": "made-cinema-tension-55ec99c1ef2f.mp3",
+    "hash": "55ec99c1ef2f",
+    "seconds": 20,
+    "notes": "made-cinema-tension-55ec99c1ef2f.notes.json"
+  },
+  "made-video-vlog": {
+    "file": "made-video-vlog-a426bb86017e.mp3",
+    "hash": "a426bb86017e",
+    "seconds": 20,
+    "notes": "made-video-vlog-a426bb86017e.notes.json"
+  },
+  "made-video-explainer": {
+    "file": "made-video-explainer-3fee8a583b0f.mp3",
+    "hash": "3fee8a583b0f",
+    "seconds": 20,
+    "notes": "made-video-explainer-3fee8a583b0f.notes.json"
+  },
+  "made-video-intro": {
+    "file": "made-video-intro-a3023448e1b4.mp3",
+    "hash": "a3023448e1b4",
+    "seconds": 20,
+    "notes": "made-video-intro-a3023448e1b4.notes.json"
+  },
+  "made-podcast-upbeat": {
+    "file": "made-podcast-upbeat-183f197e12cd.mp3",
+    "hash": "183f197e12cd",
+    "seconds": 20,
+    "notes": "made-podcast-upbeat-183f197e12cd.notes.json"
+  },
+  "made-podcast-bed": {
+    "file": "made-podcast-bed-544c54e69680.mp3",
+    "hash": "544c54e69680",
+    "seconds": 20,
+    "notes": "made-podcast-bed-544c54e69680.notes.json"
+  },
+  "made-podcast-news": {
+    "file": "made-podcast-news-bd5572ff785b.mp3",
+    "hash": "bd5572ff785b",
+    "seconds": 20,
+    "notes": "made-podcast-news-bd5572ff785b.notes.json"
+  },
+  "made-stems-all": {
+    "file": "made-stems-all-ede93fb1ff5a.mp3",
+    "hash": "ede93fb1ff5a",
+    "seconds": 20,
+    "notes": "made-stems-all-ede93fb1ff5a.notes.json"
+  },
+  "made-stems-rhythm": {
+    "file": "made-stems-rhythm-e9ad7665ce2f.mp3",
+    "hash": "e9ad7665ce2f",
+    "seconds": 20,
+    "notes": "made-stems-rhythm-e9ad7665ce2f.notes.json"
+  },
+  "made-stems-bass": {
+    "file": "made-stems-bass-e2b66ba8ddad.mp3",
+    "hash": "e2b66ba8ddad",
+    "seconds": 20,
+    "notes": "made-stems-bass-e2b66ba8ddad.notes.json"
+  },
+  "made-chords-pop": {
+    "file": "made-chords-pop-4394a8e96123.mp3",
+    "hash": "4394a8e96123",
+    "seconds": 20,
+    "notes": "made-chords-pop-4394a8e96123.notes.json"
+  },
+  "made-chords-jazz": {
+    "file": "made-chords-jazz-0415d43d9bf0.mp3",
+    "hash": "0415d43d9bf0",
+    "seconds": 20,
+    "notes": "made-chords-jazz-0415d43d9bf0.notes.json"
+  },
+  "made-loop-funk": {
+    "file": "made-loop-funk-5298465e2858.mp3",
+    "hash": "5298465e2858",
+    "seconds": 20,
+    "notes": "made-loop-funk-5298465e2858.notes.json"
+  },
+  "made-loop-afro": {
+    "file": "made-loop-afro-7702579cc81f.mp3",
+    "hash": "7702579cc81f",
+    "seconds": 20,
+    "notes": "made-loop-afro-7702579cc81f.notes.json"
+  },
+  "made-youtube-chapters": {
+    "file": "made-youtube-chapters-a22ec7bbfeb0.mp3",
+    "hash": "a22ec7bbfeb0",
+    "seconds": 20,
+    "notes": "made-youtube-chapters-a22ec7bbfeb0.notes.json"
+  },
+  "made-youtube-tutorial": {
+    "file": "made-youtube-tutorial-f97112435ea8.mp3",
+    "hash": "f97112435ea8",
+    "seconds": 20,
+    "notes": "made-youtube-tutorial-f97112435ea8.notes.json"
+  },
+  "made-youtube-review": {
+    "file": "made-youtube-review-eb3871407fae.mp3",
+    "hash": "eb3871407fae",
+    "seconds": 20,
+    "notes": "made-youtube-review-eb3871407fae.notes.json"
+  },
+  "made-tiktok-hook": {
+    "file": "made-tiktok-hook-c15747987ef5.mp3",
+    "hash": "c15747987ef5",
+    "seconds": 20,
+    "notes": "made-tiktok-hook-c15747987ef5.notes.json"
+  },
+  "made-tiktok-loop": {
+    "file": "made-tiktok-loop-740fd53dca87.mp3",
+    "hash": "740fd53dca87",
+    "seconds": 20,
+    "notes": "made-tiktok-loop-740fd53dca87.notes.json"
+  },
+  "made-tiktok-reveal": {
+    "file": "made-tiktok-reveal-73100cfa042d.mp3",
+    "hash": "73100cfa042d",
+    "seconds": 20,
+    "notes": "made-tiktok-reveal-73100cfa042d.notes.json"
+  },
+  "made-claude-first": {
+    "file": "made-claude-first-df28ae33d4d7.mp3",
+    "hash": "df28ae33d4d7",
+    "seconds": 20,
+    "notes": "made-claude-first-df28ae33d4d7.notes.json"
+  },
+  "made-claude-change": {
+    "file": "made-claude-change-7f239a39e2c3.mp3",
+    "hash": "7f239a39e2c3",
+    "seconds": 20,
+    "notes": "made-claude-change-7f239a39e2c3.notes.json"
+  },
+  "made-mcp-boss": {
+    "file": "made-mcp-boss-681e384c3c4a.mp3",
+    "hash": "681e384c3c4a",
+    "seconds": 20,
+    "notes": "made-mcp-boss-681e384c3c4a.notes.json"
+  },
+  "made-mcp-written": {
+    "file": "made-mcp-written-63348f1312f9.mp3",
+    "hash": "63348f1312f9",
+    "seconds": 20,
+    "notes": "made-mcp-written-63348f1312f9.notes.json"
+  },
+  "made-keep-loop": {
+    "file": "made-keep-loop-ac2902f7686d.mp3",
+    "hash": "ac2902f7686d",
+    "seconds": 20,
+    "notes": "made-keep-loop-ac2902f7686d.notes.json"
+  },
+  "made-keep-full": {
+    "file": "made-keep-full-d47f35e01977.mp3",
+    "hash": "d47f35e01977",
+    "seconds": 20,
+    "notes": "made-keep-full-d47f35e01977.notes.json"
+  },
+  "made-menu-loop": {
+    "file": "made-menu-loop-d7268eb26ddf.mp3",
+    "hash": "d7268eb26ddf",
+    "seconds": 20,
+    "notes": "made-menu-loop-d7268eb26ddf.notes.json"
+  },
+  "made-menu-pause": {
+    "file": "made-menu-pause-7a37e0d86900.mp3",
+    "hash": "7a37e0d86900",
+    "seconds": 20,
+    "notes": "made-menu-pause-7a37e0d86900.notes.json"
+  },
+  "made-win-jingle": {
+    "file": "made-win-jingle-2bec8d7ca69e.mp3",
+    "hash": "2bec8d7ca69e",
+    "seconds": 20,
+    "notes": "made-win-jingle-2bec8d7ca69e.notes.json"
+  },
+  "made-win-short": {
+    "file": "made-win-short-574839ad7908.mp3",
+    "hash": "574839ad7908",
+    "seconds": 20,
+    "notes": "made-win-short-574839ad7908.notes.json"
+  },
+  "made-study-focus": {
+    "file": "made-study-focus-85c640e0e022.mp3",
+    "hash": "85c640e0e022",
+    "seconds": 20,
+    "notes": "made-study-focus-85c640e0e022.notes.json"
+  },
+  "made-study-rain": {
+    "file": "made-study-rain-6cda12b136dc.mp3",
+    "hash": "6cda12b136dc",
+    "seconds": 20,
+    "notes": "made-study-rain-6cda12b136dc.notes.json"
+  },
+  "made-ramadan-night": {
+    "file": "made-ramadan-night-6ae646e0d5dd.mp3",
+    "hash": "6ae646e0d5dd",
+    "seconds": 20,
+    "notes": "made-ramadan-night-6ae646e0d5dd.notes.json"
+  },
+  "made-ramadan-drums": {
+    "file": "made-ramadan-drums-d1991221f0db.mp3",
+    "hash": "d1991221f0db",
+    "seconds": 20,
+    "notes": "made-ramadan-drums-d1991221f0db.notes.json"
+  },
+  "made-swap-piano": {
+    "file": "made-swap-piano-a20d75f10ae1.mp3",
+    "hash": "a20d75f10ae1",
+    "seconds": 20,
+    "notes": "made-swap-piano-a20d75f10ae1.notes.json"
+  },
+  "made-swap-oud": {
+    "file": "made-swap-oud-999ab8ea616a.mp3",
+    "hash": "999ab8ea616a",
+    "seconds": 20,
+    "notes": "made-swap-oud-999ab8ea616a.notes.json"
+  },
+  "made-swap-strings": {
+    "file": "made-swap-strings-5bc51c57be2c.mp3",
+    "hash": "5bc51c57be2c",
+    "seconds": 20,
+    "notes": "made-swap-strings-5bc51c57be2c.notes.json"
+  },
+  "made-maqsum-beat": {
+    "file": "made-maqsum-beat-3c428c934206.mp3",
+    "hash": "3c428c934206",
+    "seconds": 20,
+    "notes": "made-maqsum-beat-3c428c934206.notes.json"
+  },
+  "made-maqsum-oud": {
+    "file": "made-maqsum-oud-64130855ed40.mp3",
+    "hash": "64130855ed40",
+    "seconds": 20,
+    "notes": "made-maqsum-oud-64130855ed40.notes.json"
+  },
+  "made-khaleeji-beat": {
+    "file": "made-khaleeji-beat-abd491880d8a.mp3",
+    "hash": "abd491880d8a",
+    "seconds": 20,
+    "notes": "made-khaleeji-beat-abd491880d8a.notes.json"
+  },
+  "made-khaleeji-oud": {
+    "file": "made-khaleeji-oud-93007324055b.mp3",
+    "hash": "93007324055b",
+    "seconds": 20,
+    "notes": "made-khaleeji-oud-93007324055b.notes.json"
+  },
+  "made-hijaz-ney": {
+    "file": "made-hijaz-ney-3ba028307185.mp3",
+    "hash": "3ba028307185",
+    "seconds": 20,
+    "notes": "made-hijaz-ney-3ba028307185.notes.json"
+  },
+  "made-hijaz-oud": {
+    "file": "made-hijaz-oud-e0051c528a9f.mp3",
+    "hash": "e0051c528a9f",
+    "seconds": 20,
+    "notes": "made-hijaz-oud-e0051c528a9f.notes.json"
+  },
+  "tool-chords-c-happy": {
+    "file": "tool-chords-c-happy-99f771627721.mp3",
+    "hash": "99f771627721",
+    "seconds": 20,
+    "notes": "tool-chords-c-happy-99f771627721.notes.json"
+  },
+  "tool-chords-c-dreamy": {
+    "file": "tool-chords-c-dreamy-f3151931ca42.mp3",
+    "hash": "f3151931ca42",
+    "seconds": 20,
+    "notes": "tool-chords-c-dreamy-f3151931ca42.notes.json"
+  },
+  "tool-chords-c-sad": {
+    "file": "tool-chords-c-sad-a915d46105bc.mp3",
+    "hash": "a915d46105bc",
+    "seconds": 20,
+    "notes": "tool-chords-c-sad-a915d46105bc.notes.json"
+  },
+  "tool-chords-c-tense": {
+    "file": "tool-chords-c-tense-2ca2b250538b.mp3",
+    "hash": "2ca2b250538b",
+    "seconds": 20,
+    "notes": "tool-chords-c-tense-2ca2b250538b.notes.json"
+  },
+  "tool-chords-e-happy": {
+    "file": "tool-chords-e-happy-aceda783b173.mp3",
+    "hash": "aceda783b173",
+    "seconds": 20,
+    "notes": "tool-chords-e-happy-aceda783b173.notes.json"
+  },
+  "tool-chords-e-dreamy": {
+    "file": "tool-chords-e-dreamy-63ff2bd5a29e.mp3",
+    "hash": "63ff2bd5a29e",
+    "seconds": 20,
+    "notes": "tool-chords-e-dreamy-63ff2bd5a29e.notes.json"
+  },
+  "tool-chords-e-sad": {
+    "file": "tool-chords-e-sad-2c535438e97c.mp3",
+    "hash": "2c535438e97c",
+    "seconds": 20,
+    "notes": "tool-chords-e-sad-2c535438e97c.notes.json"
+  },
+  "tool-chords-e-tense": {
+    "file": "tool-chords-e-tense-6031bc0e1c65.mp3",
+    "hash": "6031bc0e1c65",
+    "seconds": 20,
+    "notes": "tool-chords-e-tense-6031bc0e1c65.notes.json"
+  },
+  "tool-chords-g-happy": {
+    "file": "tool-chords-g-happy-8ef49e224a3f.mp3",
+    "hash": "8ef49e224a3f",
+    "seconds": 20,
+    "notes": "tool-chords-g-happy-8ef49e224a3f.notes.json"
+  },
+  "tool-chords-g-dreamy": {
+    "file": "tool-chords-g-dreamy-19169eadad64.mp3",
+    "hash": "19169eadad64",
+    "seconds": 20,
+    "notes": "tool-chords-g-dreamy-19169eadad64.notes.json"
+  },
+  "tool-chords-g-sad": {
+    "file": "tool-chords-g-sad-bb4726fb4721.mp3",
+    "hash": "bb4726fb4721",
+    "seconds": 20,
+    "notes": "tool-chords-g-sad-bb4726fb4721.notes.json"
+  },
+  "tool-chords-g-tense": {
+    "file": "tool-chords-g-tense-76aa81fa332e.mp3",
+    "hash": "76aa81fa332e",
+    "seconds": 20,
+    "notes": "tool-chords-g-tense-76aa81fa332e.notes.json"
+  },
+  "tool-loop-lofi-slow": {
+    "file": "tool-loop-lofi-slow-7b5c7e4591e9.mp3",
+    "hash": "7b5c7e4591e9",
+    "seconds": 20,
+    "notes": "tool-loop-lofi-slow-7b5c7e4591e9.notes.json"
+  },
+  "tool-loop-lofi-normal": {
+    "file": "tool-loop-lofi-normal-5b4170f229fd.mp3",
+    "hash": "5b4170f229fd",
+    "seconds": 20,
+    "notes": "tool-loop-lofi-normal-5b4170f229fd.notes.json"
+  },
+  "tool-loop-lofi-fast": {
+    "file": "tool-loop-lofi-fast-5e40508c20ec.mp3",
+    "hash": "5e40508c20ec",
+    "seconds": 20,
+    "notes": "tool-loop-lofi-fast-5e40508c20ec.notes.json"
+  },
+  "tool-loop-house-slow": {
+    "file": "tool-loop-house-slow-32aaa9b2aec0.mp3",
+    "hash": "32aaa9b2aec0",
+    "seconds": 20,
+    "notes": "tool-loop-house-slow-32aaa9b2aec0.notes.json"
+  },
+  "tool-loop-house-normal": {
+    "file": "tool-loop-house-normal-4bd477ffa6c5.mp3",
+    "hash": "4bd477ffa6c5",
+    "seconds": 20,
+    "notes": "tool-loop-house-normal-4bd477ffa6c5.notes.json"
+  },
+  "tool-loop-house-fast": {
+    "file": "tool-loop-house-fast-f5e3b638ec07.mp3",
+    "hash": "f5e3b638ec07",
+    "seconds": 20,
+    "notes": "tool-loop-house-fast-f5e3b638ec07.notes.json"
+  },
+  "tool-loop-trap-slow": {
+    "file": "tool-loop-trap-slow-8b0834dfce21.mp3",
+    "hash": "8b0834dfce21",
+    "seconds": 20,
+    "notes": "tool-loop-trap-slow-8b0834dfce21.notes.json"
+  },
+  "tool-loop-trap-normal": {
+    "file": "tool-loop-trap-normal-78a452abf798.mp3",
+    "hash": "78a452abf798",
+    "seconds": 20,
+    "notes": "tool-loop-trap-normal-78a452abf798.notes.json"
+  },
+  "tool-loop-trap-fast": {
+    "file": "tool-loop-trap-fast-9459c3bd7bc7.mp3",
+    "hash": "9459c3bd7bc7",
+    "seconds": 20,
+    "notes": "tool-loop-trap-fast-9459c3bd7bc7.notes.json"
+  },
+  "tool-loop-dnb-slow": {
+    "file": "tool-loop-dnb-slow-f6dabf3a389f.mp3",
+    "hash": "f6dabf3a389f",
+    "seconds": 20,
+    "notes": "tool-loop-dnb-slow-f6dabf3a389f.notes.json"
+  },
+  "tool-loop-dnb-normal": {
+    "file": "tool-loop-dnb-normal-089366be6a74.mp3",
+    "hash": "089366be6a74",
+    "seconds": 20,
+    "notes": "tool-loop-dnb-normal-089366be6a74.notes.json"
+  },
+  "tool-loop-dnb-fast": {
+    "file": "tool-loop-dnb-fast-4c7eb6d514a8.mp3",
+    "hash": "4c7eb6d514a8",
+    "seconds": 20,
+    "notes": "tool-loop-dnb-fast-4c7eb6d514a8.notes.json"
+  }
+}

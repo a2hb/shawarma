@@ -1,0 +1,207 @@
+/* The "Made for" pages (made/MadePage.tsx): the parts the Halloween frame (landing/useCase.css) does not have, in
+   the page's world (landing/worlds.css sets the --uc-* values): the smaller song cards, the Suno page's story and
+   side by side, questions, the song box and the other pages. Tokens only. */
+.ld-made .mf-main { flex-grow: 1; }
+.ld-made .uc-main > * + * { margin-top: var(--sp-20); }
+.ld-made .uc-main > .uc-code { margin-top: var(--sp-12); }
+.ld-made .uc-main > .mf-faq { margin-top: var(--sp-16); }
+.mf-sub { max-width: 34em; margin: calc(-1 * var(--sp-2)) 0 var(--sp-5) !important; color: var(--uc-mist); font-size: var(--fs-lg); line-height: var(--lh-loose); }
+
+/* ---- the other songs: smaller players ---- */
+.mf-songs > :only-child { grid-column: 1 / -1; }   /* a single follow-up track takes the whole row */
+.mf-songs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); margin: 0; padding: 0; list-style: none; }
+.uc-song { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.uc-song-card { position: relative; display: flex; flex-direction: column; flex: 1; padding: var(--sp-5); border-radius: var(--uc-card-radius); color: var(--uc-ink);
+  background: var(--uc-bubble); box-shadow: inset 0 0 0 var(--bw) var(--uc-line-strong); }
+.uc-song:has([data-playing='true']) .uc-song-card { box-shadow: inset 0 0 0 var(--bw-2) var(--uc-accent); }
+.uc-song-head { display: flex; align-items: center; justify-content: space-between; }
+.uc-song-emoji { font-size: var(--fs-4xl); line-height: var(--lh-none); }
+.uc-song-title { margin-top: var(--sp-4) !important; font: var(--fw-bold) var(--fs-2xl)/var(--lh-tight) var(--ui); }
+.uc-song-desc { margin-top: var(--sp-1) !important; color: var(--uc-mist); font-size: var(--fs-md); }
+.uc-song-wave { display: flex; align-items: flex-end; gap: var(--sp-0-5); height: var(--sz-8); margin: var(--sp-4) 0 var(--sp-1); }
+.uc-song-wave span { flex: 1; height: var(--h); border-radius: var(--r-2xs); background: var(--uc-bar-bg); opacity: var(--op-disabled); }
+.uc-song:has([data-playing='true']) .uc-song-wave span { opacity: 1; animation: uc-bar var(--world-dur-bar) ease-in-out infinite alternate; animation-delay: calc(var(--i) * var(--world-bar-step)); }
+.landing .uc-song-open { align-self: flex-start; margin-top: var(--sp-3); color: var(--uc-ink); font-size: var(--fs-md); font-weight: var(--fw-medium); text-underline-offset: var(--sp-1); }
+.uc-song-ask { position: relative; align-self: flex-start; max-width: 100%; margin-bottom: var(--sp-3) !important; padding: var(--sp-2-5) var(--sp-3-5); border-start-start-radius: var(--r-xl); border-start-end-radius: var(--r-xl); border-end-end-radius: var(--r-xl); border-end-start-radius: var(--sp-1);
+  background: var(--uc-bubble); box-shadow: inset 0 0 0 var(--bw) var(--uc-line-strong); font-size: var(--fs-md); line-height: var(--lh-snug); box-sizing: border-box; }
+.uc-song-ask span { display: block; margin-bottom: var(--sp-0-5); color: var(--uc-hi); font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+.uc-song-asked { align-self: flex-start; margin-top: var(--sp-3) !important; padding: var(--sp-2) var(--sp-3); border-start-start-radius: var(--r-lg); border-start-end-radius: var(--r-lg); border-end-end-radius: var(--r-lg); border-end-start-radius: var(--sp-1);
+  background: var(--uc-page-bg); box-shadow: inset 0 0 0 var(--bw) var(--uc-line-strong); font-size: var(--fs-md); line-height: var(--lh-snug); }
+.uc-song-asked span { display: block; margin-bottom: var(--sp-0-5); color: var(--uc-hi); font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+
+/* ---- the Suno page: three dated facts on the first screen, and when they were checked ---- */
+.mf-facts { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin: var(--sp-6) 0 0; padding: 0; list-style: none; }
+.mf-facts li { display: flex; flex-direction: column; gap: var(--sp-1-5); padding: var(--sp-4) var(--sp-5); border: var(--bw) solid var(--line); border-radius: var(--r-lg); background: var(--raised); }
+.mf-facts b { color: var(--brand-ember-text); font: var(--fw-medium) var(--fs-sm)/var(--lh-snug) var(--ui); }
+.mf-facts strong { font: var(--fw-medium) var(--fs-xl)/var(--lh-snug) var(--ui); letter-spacing: var(--ls-normal); }
+.mf-facts span { color: var(--text-dim); font-size: var(--fs-md); line-height: var(--lh-normal); }
+.mf-checked { position: relative; margin: var(--sp-4) 0 0 !important; color: var(--text-faint); font-size: var(--fs-sm); }
+.mf-since { display: block; color: var(--text-faint); font-size: var(--fs-sm); font-weight: var(--fw-regular); }
+@media (max-width: 720px) { .mf-facts { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- the Suno page: one song, changed twice ---- */
+.mf-story-sec { position: relative; margin-top: var(--sp-14); }
+.mf-story-sec h2 { margin: 0 0 var(--sp-6); font: var(--fw-bold) var(--fs-4xl)/var(--lh-tight) var(--ui); letter-spacing: var(--ls-section); }
+.mf-story { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-10); margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.mf-story .uc-song { justify-content: flex-end; }
+.mf-story .uc-song-card { flex: none; padding: var(--sp-6); background: var(--raised); box-shadow: inset 0 0 0 var(--bw) var(--line), var(--shadow-md); }
+.mf-story .uc-play-sm { --uc-play: var(--world-play-sm); }
+.mf-story .uc-song-title { font-size: var(--fs-3xl); }
+.mf-story .uc-song-wave { height: var(--sz-12); }
+.mf-story .uc-song-wave span { opacity: var(--op-muted); }
+.mf-story .uc-song + .uc-song::before { content: '→'; position: absolute; inset-inline-start: calc(-1 * var(--sp-8)); bottom: var(--sz-24); color: var(--brand-ember); font: var(--fw-bold) var(--fs-4xl)/var(--lh-none) var(--ui); }
+.uc-song-step { display: grid; place-items: center; width: var(--sz-8); height: var(--sz-8); margin-bottom: var(--sp-3); border-radius: 50%; background: var(--brand-cta); color: var(--brand-cta-ink);
+  font: var(--fw-bold) var(--fs-md)/var(--lh-none) var(--ui); }
+.mf-story .uc-song:first-child .uc-song-step { margin-bottom: auto; }
+.mf-story .uc-song:first-child .uc-song-card { margin-top: var(--sp-3); }
+.mf-story-cta { margin-top: var(--sp-8) !important; }
+
+/* ---- side by side ---- */
+.mf-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.mf-table th, .mf-table td { padding: var(--sp-5) var(--sp-5); border-top: var(--bw) solid var(--uc-line-strong); text-align: start; vertical-align: top; font-size: var(--fs-xl); line-height: var(--lh-snug); }
+.mf-table thead th { border-top: 0; padding-bottom: var(--sp-4); color: var(--uc-mist); font-size: var(--fs-md); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: var(--ls-wide); }
+.mf-table tbody th { width: 26%; padding-inline-start: 0; color: var(--uc-ink); font-weight: var(--fw-bold); }
+.mf-table td { color: var(--uc-mist); }
+.mf-table .mf-us { color: var(--uc-ink); font-weight: var(--fw-semibold); background: var(--uc-bubble); box-shadow: inset var(--bw-3) 0 0 var(--uc-accent); }
+.mf-table thead .mf-us { border-radius: var(--r-xl) var(--r-xl) 0 0; padding-top: var(--sp-4); color: var(--uc-ink); font-size: var(--fs-lg); }
+.mf-table thead .mf-us::before { content: ''; display: inline-block; width: var(--sz-2-5); height: var(--sz-2-5); margin-inline-end: var(--sp-2); border-radius: 50%; background: var(--brand-cta); }
+.mf-table tbody tr:last-child .mf-us { border-radius: 0 0 var(--r-xl) var(--r-xl); }
+
+/* ---- a section of its own (the agent guides): setup cards, a plain table, a link on ---- */
+.mf-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sz-80)), 1fr)); gap: var(--sp-4); }
+.mf-card { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; padding: var(--sp-5); border-radius: var(--uc-card-radius); background: var(--uc-bubble);
+  box-shadow: inset 0 0 0 var(--bw) var(--uc-line-strong); }
+.mf-card h3 { margin: 0; color: var(--uc-ink); font: var(--uc-h2-weight) var(--fs-2xl)/var(--lh-tight) var(--uc-h2-font); text-transform: var(--uc-h2-case); letter-spacing: var(--uc-h2-ls); }
+.mf-card p { margin: 0; color: var(--uc-mist); font-size: var(--fs-md); line-height: var(--lh-loose); }
+.mf-card ol { margin: 0; padding-inline-start: var(--sp-5); color: var(--uc-ink); font-size: var(--fs-md); line-height: var(--lh-loose); }
+.mf-card ol li + li { margin-top: var(--sp-1-5); }
+.ld-made .mf-lines { padding: var(--sp-4); border-radius: var(--r-lg); background: var(--uc-code-bg); color: var(--uc-ink); box-shadow: inset 0 0 0 var(--bw) var(--uc-line); font-size: var(--fs-sm); }
+.mf-plain td:first-child { width: 26%; }
+.mf-plain td:first-child code { color: var(--uc-ink); font: var(--fw-semibold) var(--fs-md)/var(--lh-snug) var(--mono); overflow-wrap: anywhere; }
+.mf-plain td { font-size: var(--fs-lg); }
+.mf-plain td:last-child { color: var(--uc-hi); font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+.mf-sec-link { margin-top: var(--sp-5) !important; font-size: var(--fs-lg); }
+.ld-made .mf-sec-link a { color: var(--uc-ink); font-weight: var(--fw-semibold); text-underline-offset: var(--sp-1); }
+.mf-sec-link a::after { content: ' →'; color: var(--uc-accent); }
+:root[lang='ar'] .mf-sec-link a::after { content: ' ←'; }
+@media (min-width: 960px) { :root[lang='ar'] .mf-story .uc-song + .uc-song::before { content: '←'; } }   /* stacked, the arrow points down in every language */
+:root[lang='ar'] .mf-table thead th { text-transform: none; }
+
+/* ---- why it fits: tips with a title ---- */
+.mf-points h3 { margin: 0 0 var(--sp-1); color: var(--uc-ink); font: var(--fw-bold) var(--fs-xl)/var(--lh-snug) var(--ui); }
+.mf-points p { color: var(--uc-mist); }
+.mf-steps li > span { display: grid; place-items: center; width: var(--sz-8); height: var(--sz-8); border-radius: 50%; background: var(--uc-accent); color: var(--uc-accent-ink);
+  font: var(--fw-bold) var(--fs-lg)/var(--lh-none) var(--ui); }
+
+/* ---- questions ---- */
+.mf-faq dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); margin: 0; }
+.mf-faq dl > div { padding: var(--sp-5) var(--sp-6); border-radius: var(--r-xl); background: var(--uc-bubble); box-shadow: inset 0 0 0 var(--bw) var(--uc-line); }
+.mf-faq dt { color: var(--uc-ink); font-weight: var(--fw-semibold); font-size: var(--fs-xl); line-height: var(--lh-snug); }
+.mf-faq dd { margin: var(--sp-2) 0 0; color: var(--uc-mist); font-size: var(--fs-lg); line-height: var(--lh-loose); }
+.ld-made .mf-credits { margin-top: var(--sp-8); color: var(--uc-mist); font-size: var(--fs-md); }
+.ld-made .mf-credits a { color: var(--uc-ink); }
+
+/* ---- the song box, at the end, in the world's glowing card ---- */
+.mf-end { padding: var(--sp-12) var(--sp-8) !important; }
+.mf-end h2 { margin-bottom: var(--sp-2) !important; font-size: var(--fs-5xl) !important; line-height: var(--lh-display) !important; }
+.ld-theme-pixel .mf-end h2 { line-height: var(--world-lh-pixel) !important; }   /* the pixel face fills its whole line */
+.mf-box { max-width: var(--sz-155); margin: var(--sp-6) auto 0; text-align: start; }
+.mf-badges { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.mf-badges img { max-width: 100%; height: auto; }
+.ld-code.mf-lines { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ld-code.mf-lines code { overflow-wrap: inherit; }
+.mf-box .ld-prompt-slot { margin: 0; max-width: none; }
+.mf-box .ld-prompt-input { min-height: var(--sz-24); }
+.mf-box .ld-prompt-note { text-align: center; margin-top: var(--sp-3) !important; }
+.mf-box .ld-cta-quiet { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2); margin-top: var(--sp-6); }
+.mf-box .ld-agree { margin-top: var(--sp-3) !important; color: var(--uc-mist); font-size: var(--fs-sm); text-align: center; }
+.mf-box .ld-agree a, .mf-box .ld-cta-label { color: var(--uc-mist); }
+.ld-made .uc-end .ld-make { height: var(--sz-12); padding: 0 var(--sp-6); font-size: var(--fs-lg); }
+
+/* ---- the other pages ---- */
+.ld-made .mf-others { padding-top: 0; }
+.ld-made .mf-others h2 { font-size: var(--fs-3xl); }
+.mf-others ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); margin: var(--sp-5) 0 0; padding: 0; list-style: none; }
+.mf-others li { display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-4); border-radius: var(--r-lg); box-shadow: inset 0 0 0 var(--bw) var(--uc-line-strong); }
+/* the whole card is the link */
+.mf-others li { position: relative; }
+.mf-others a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.mf-others li:hover { background: var(--uc-bubble); }
+.ld-made .mf-others a { color: var(--uc-ink); font-weight: var(--fw-bold); text-decoration: none; }
+.mf-others a:hover { text-decoration: underline; }
+.mf-others span { color: var(--uc-mist); font-size: var(--fs-sm); line-height: var(--lh-normal); }
+
+/* ---- the tools (made/Tool.tsx): two groups of choices, the pair playing, its chords or its beat ---- */
+.tl-heading { margin: 0; color: var(--uc-card-ink); font: var(--uc-h2-weight) var(--fs-2xl)/var(--lh-tight) var(--uc-h2-font); text-transform: var(--uc-h2-case); letter-spacing: var(--uc-h2-ls); }
+.tl-picks { display: flex; flex-wrap: wrap; gap: var(--sp-5) var(--sp-8); margin-top: var(--sp-5); }
+.tl-pick { min-width: 0; margin: 0; padding: 0; border: 0; }
+.tl-pick legend { margin-bottom: var(--sp-2-5); padding: 0; color: var(--uc-card-mist); font: var(--fw-bold) var(--fs-xs)/var(--lh-none) var(--ui); text-transform: uppercase; letter-spacing: var(--ls-wide); }
+.tl-choices { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.tl-choice { position: relative; display: block; cursor: pointer; }
+.tl-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tl-choice span { display: inline-flex; align-items: center; height: var(--control-touch); padding: 0 var(--sp-4); border-radius: var(--uc-cta-radius); box-shadow: inset 0 0 0 var(--bw) var(--uc-card-line);
+  color: var(--uc-card-ink); font: var(--fw-semibold) var(--fs-md)/var(--lh-none) var(--ui); white-space: nowrap; }
+.tl-choice:hover span { background: var(--uc-bubble); }
+.tl-choice input:checked + span { background: var(--uc-accent); color: var(--uc-accent-ink); box-shadow: var(--uc-cta-shadow); }
+.tl-choice input:focus-visible + span { outline: var(--bw-2) solid var(--uc-hi); outline-offset: var(--sp-0-5); }
+.tl-now { display: flex; align-items: center; gap: var(--sp-5); margin-top: var(--sp-6); padding-top: var(--sp-6); border-top: var(--bw) solid var(--uc-card-line); }
+.tl-now > div { flex: 1; min-width: 0; }
+/* the chords: four cells, each lit for its bar while the pair plays */
+/* played left to right, as they are written and as the beat grids run */
+.tl-chord-row { direction: ltr; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); margin: var(--sp-5) 0 0; padding: 0; list-style: none; }
+.tl-chord-row li { display: grid; gap: var(--sp-1-5); padding: var(--sp-4) var(--sp-2); border-radius: var(--r-md); background: var(--uc-bubble); box-shadow: inset 0 0 0 var(--bw) var(--uc-card-line);
+  color: var(--uc-card-ink); text-align: center; }
+.tl-chord-row b { font: var(--fw-bold) var(--fs-4xl)/var(--lh-none) var(--uc-title-font); color: inherit; overflow-wrap: anywhere; }
+.tl-chord-row span { color: inherit; opacity: var(--op-hint); font: var(--fw-semibold) var(--fs-sm)/var(--lh-none) var(--mono); }
+.tl-tool:has([data-tool-play][data-playing='true']) .tl-chord-row li { animation: tl-chord calc(var(--tl-bar) * 4) steps(1, end) infinite; animation-delay: calc(var(--n) * var(--tl-bar)); }
+@keyframes tl-chord { 0% { background: var(--uc-accent); color: var(--uc-accent-ink); } 25%, 100% { background: var(--uc-bubble); color: var(--uc-card-ink); } }
+/* the beat: one row a sound, 16 steps, the hits lit in time */
+.tl-steps { display: grid; gap: var(--sp-1-5); margin-top: var(--sp-5); }
+.tl-row { direction: ltr; display: grid; grid-template-columns: var(--tl-row-label) repeat(16, minmax(0, 1fr)); gap: var(--sp-1); align-items: center; }
+.tl-row > b { color: var(--uc-card-mist); font: var(--fw-bold) var(--fs-xs)/var(--lh-none) var(--ui); text-transform: uppercase; letter-spacing: var(--ls-wide); }
+.tl-row > :nth-child(6), .tl-row > :nth-child(10), .tl-row > :nth-child(14) { margin-left: var(--sp-1-5); }
+.tl-pad { height: var(--tl-pad-h); border-radius: var(--r-xs); background: var(--uc-bubble); box-shadow: inset 0 0 0 var(--bw) var(--uc-card-line); }
+.tl-pad.tl-on { background: var(--uc-accent); box-shadow: none; }
+.tl-tool:has([data-tool-play][data-playing='true']) .tl-pad.tl-on { animation: tl-hit var(--tl-bar) steps(1, end) infinite; animation-delay: calc(var(--s) * var(--tl-step)); }
+@keyframes tl-hit { 0% { background: var(--uc-hi); box-shadow: 0 0 var(--sp-3) var(--uc-hi); } 6.25%, 100% { background: var(--uc-accent); box-shadow: none; } }
+.tl-tool .uc-actions { padding-top: var(--sp-5); border-top: var(--bw) solid var(--uc-card-line); }
+
+@media (max-width: 960px) {
+  .mf-others ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mf-story { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .mf-story .uc-song + .uc-song::before { content: '↓'; inset-inline-start: auto; inset-inline-end: var(--sp-5); top: calc(-1 * var(--sp-8)); bottom: auto; font-size: var(--fs-3xl); }
+  .mf-story .uc-song:first-child .uc-song-step { margin-bottom: var(--sp-3); }
+}
+@media (max-width: 720px) {
+  .mf-songs { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .mf-faq dl { grid-template-columns: minmax(0, 1fr); }
+  .mf-end { padding: var(--sp-8) var(--sp-4) !important; }
+  .mf-end h2 { font-size: var(--fs-4xl) !important; }
+  .mf-box .ld-cta-quiet { flex-direction: column; align-items: stretch; }
+  .mf-box .ld-cta-quiet .ld-pill { width: 100%; }
+  .ld-made .uc-main > * + * { margin-top: var(--sp-14); }
+  /* the side by side as cards: each row its own block, both answers labelled */
+  .mf-table thead { display: none; }
+  .mf-table, .mf-table tbody, .mf-table tr, .mf-table th, .mf-table td { display: block; width: auto; }
+  .mf-table tr { padding: var(--sp-4) 0; border-top: var(--bw) solid var(--uc-line-strong); }
+  .mf-table th, .mf-table td { border: 0; padding: var(--sp-1) 0; font-size: var(--fs-lg); }
+  .mf-table tbody th { width: auto; margin-bottom: var(--sp-2); font-size: var(--fs-xl); }
+  .mf-table td::before { content: attr(data-who); display: block; color: var(--uc-mist); font-size: var(--fs-xs); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: var(--ls-wide); }
+  .mf-table td.mf-us { margin-top: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg) !important; }
+  .mf-plain td:first-child { width: auto; }
+}
+@media (max-width: 720px) {
+  .tl-picks { gap: var(--sp-4); }
+  .tl-choice span { padding: 0 var(--sp-3); }
+  .tl-chord-row { gap: var(--sp-1-5); }
+  .tl-chord-row li { padding: var(--sp-3) var(--sp-1); }
+  .tl-chord-row b { font-size: var(--fs-xl); }
+  .tl-row { grid-template-columns: repeat(16, minmax(0, 1fr)); gap: var(--sp-0-5); }
+  .tl-row > b { grid-column: 1 / -1; margin-top: var(--sp-1); font-size: var(--fs-2xs); }
+  .tl-row > :nth-child(6), .tl-row > :nth-child(10), .tl-row > :nth-child(14) { margin-left: var(--sp-1); }
+  .tl-pad { height: var(--tl-pad-h-sm); border-radius: var(--r-2xs); }
+}
+@media (max-width: 560px) { .mf-others ul { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  .uc-song:has([data-playing='true']) .uc-song-wave span, .tl-tool:has([data-playing='true']) .tl-chord-row li, .tl-tool:has([data-playing='true']) .tl-pad.tl-on { animation: none; }
+}

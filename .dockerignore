@@ -1,0 +1,20 @@
+# Build context for deploy/Dockerfile: sources only. Dependencies, builds, models and secrets are
+# made or fetched inside the build.
+**/node_modules
+**/dist
+**/dist-render
+**/test-results
+**/playwright-report
+**/.env
+**/.env.*
+!**/.env.example
+**/*.log
+**/.DS_Store
+.git
+.claude
+deploy/packs
+server/models
+server/eval/out
+app
+check-service
+shared

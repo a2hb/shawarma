@@ -1,0 +1,60 @@
+/* Settings and Upgrade on a phone: the laptop's dialog becomes the product's own sheet from the foot (the shape of
+   the ⋯ list.action-sheet in phone.css), on the page colour. The title and Close stay at the top, the rest scrolls
+   inside the sheet, and every control is --control-touch (44px) high or more. SettingsDialog and UpgradeDialog add
+   .sheet-backdrop and .big-sheet on a phone (usePhone); a laptop gets neither. */
+.modal-backdrop.sheet-backdrop { inset-block: var(--vv-top, 0) auto; height: var(--vv-h, 100dvh); align-items: flex-end; padding-block: 0 calc(var(--sp-2) + env(safe-area-inset-bottom));
+  padding-inline: max(var(--sp-2), env(safe-area-inset-left)) max(var(--sp-2), env(safe-area-inset-right)); }
+.modal-backdrop.sheet-backdrop > .modal.big-sheet { width: 100%; max-height: calc(var(--vv-h, 100dvh) - var(--sz-14)); overflow: hidden; gap: var(--sp-4); padding: var(--sp-2) var(--sp-5) var(--sp-5);
+  border-radius: var(--r-3xl); animation: sheet-up var(--dur-base) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .modal-backdrop.sheet-backdrop > .modal.big-sheet { animation: none; } }
+.big-sheet > .action-sheet-grab, .big-sheet > .modal-head, .big-sheet > .settings-nav { flex: none; }
+.big-sheet > .modal-head { gap: var(--sp-3); }
+.big-sheet > .modal-head h2 { min-width: 0; overflow-wrap: anywhere; }
+.sheet-backdrop .big-sheet .modal-head .btn-icon { flex: none; background: var(--sunken); color: var(--text); }
+/* what scrolls: the settings' body (settings.css), the upgrade's form; room at the sides for a focus ring */
+.big-sheet > form.modal-section { min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: calc(-1 * var(--sp-1)) calc(-1 * var(--sp-1-5)) 0; padding: var(--sp-1) var(--sp-1-5) var(--sp-0-5); }
+.big-sheet > form.modal-section > * { flex: none; }
+.big-sheet .settings-body { overscroll-behavior: contain; }
+
+/* every target 44px */
+.sheet-backdrop .big-sheet .btn:not(.topup-pack) { height: var(--control-touch); font-size: var(--fs-md); }
+.sheet-backdrop .big-sheet .btn-icon { width: var(--control-touch); }
+.sheet-backdrop .big-sheet input:not([type='checkbox'], [type='radio']), .sheet-backdrop .big-sheet select { height: var(--control-touch); }
+/* 16px or more keeps iOS from zooming the page when a field takes focus */
+.sheet-backdrop .big-sheet select { font-size: var(--fs-lg); }
+.big-sheet .modal-section h3 { margin: 0; }
+.big-sheet .modal-section p { font-size: var(--fs-md); line-height: var(--lh-normal); }
+.big-sheet .settings-nav { align-self: stretch; margin: 0; }
+.big-sheet .settings-tab { flex: 1 1 auto; min-width: 0; height: var(--control-touch); padding: 0 var(--sp-1-5); }
+.big-sheet .segmented { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-self: stretch; }
+.big-sheet .segmented button { height: var(--control-touch); padding: 0 var(--sp-2); font-size: var(--fs-md); white-space: nowrap; }
+@media (max-width: 420px) {
+  .big-sheet .segmented { grid-auto-columns: auto; }
+  .big-sheet .segmented button { padding: 0 var(--sp-1); font-size: var(--fs-sm); }
+  .big-sheet .settings-nav { gap: 0; }
+  .big-sheet .settings-tab { font-size: var(--fs-sm); }
+}
+.big-sheet .switch-row { min-height: var(--control-touch); }
+.big-sheet .switch-row input[role='switch'] { width: var(--sz-13); height: var(--sz-8); }
+.big-sheet .switch-row input[role='switch']::after { width: var(--sz-7); height: var(--sz-7); }
+.big-sheet .switch-row input[role='switch']:checked::after { transform: translateX(calc(var(--sz-5) * var(--dir-x))); }
+.big-sheet .settings-checks { gap: 0; }
+.big-sheet .learning-row { justify-content: space-between; }
+.sheet-backdrop .big-sheet .learning-row .btn { padding: 0 var(--sp-4); box-shadow: inset 0 0 0 var(--bw) var(--line); }
+/* the plan: its one action under the words, full width */
+.big-sheet .plan-head { display: contents; }
+.big-sheet .plan-head > .btn { order: 1; align-self: stretch; justify-content: center; }
+
+/* Upgrade: the main button first and both full width, the other plan as a row, the small print, then Pricing and Terms */
+.big-sheet .upgrade-option { min-height: var(--sz-16); padding: var(--sp-3) var(--sp-3-5); justify-content: center; }
+.big-sheet .upgrade-then { margin: 0; }
+.big-sheet .upgrade-actions { flex-direction: column-reverse; align-items: stretch; margin-block-start: var(--sp-1); }
+.big-sheet .upgrade-actions .btn { justify-content: center; }
+.big-sheet .upgrade-switch { order: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); align-self: stretch; min-height: var(--control-touch); margin: 0;
+  border-block-start: var(--bw) solid var(--line); text-align: start; text-decoration: none; }
+.big-sheet .upgrade-switch .phone-icon { flex: none; color: var(--text-faint); }
+[dir='rtl'] .big-sheet .upgrade-switch .phone-icon { transform: scaleX(-1); }
+.big-sheet .upgrade-fine { order: 2; font-size: var(--fs-sm); }
+.sheet-links { order: 3; align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.sheet-links a { display: flex; align-items: center; justify-content: center; height: var(--control-touch); border-radius: var(--r-pill); color: var(--text-dim); font-size: var(--fs-md); text-decoration: none;
+  box-shadow: inset 0 0 0 var(--bw) var(--line); }

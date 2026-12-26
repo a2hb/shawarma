@@ -1,0 +1,82 @@
+/* Admin, Settings (Settings.tsx): a title row with Save changes, underline tabs, then a card per group (two across on a
+   wide screen), one row per setting: its words at the start, its control at the end. Theme tokens only. */
+.aset { gap: var(--sp-5); }
+.aset-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; }
+.admin .aset-title { margin: 0; font: var(--fw-semibold) var(--fs-3xl)/var(--lh-tight) var(--ui); letter-spacing: var(--ls-tight); }
+.aset-sub { margin: var(--sp-1-5) 0 0; color: var(--text-dim); }
+.aset-save { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.aset-status { color: var(--text-dim); font-size: var(--fs-sm); }
+.aset-warn { margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); background: var(--tint-warn); }
+
+/* tabs: words in a row over a hairline, the open one underlined in ink */
+.aset-tabs { display: flex; gap: var(--sp-1); border-bottom: var(--bw) solid var(--line); overflow-x: auto; }
+.aset-tab { position: relative; display: inline-flex; align-items: center; gap: var(--sp-1-5); height: var(--sz-11); padding: 0 var(--sp-4); margin-bottom: calc(-1 * var(--bw));
+  border: 0; border-bottom: var(--bw-2) solid transparent; background: none; color: var(--text-dim); font: var(--fw-medium) var(--fs-md)/var(--lh-none) var(--ui); cursor: pointer; white-space: nowrap; }
+.aset-tab:hover { color: var(--text); }
+.aset-tab.on { color: var(--text); border-bottom-color: var(--text); }
+.aset-tab:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.aset-dot { width: var(--sz-1-5); height: var(--sz-1-5); border-radius: var(--r-pill); background: var(--brand-ember); }
+
+/* the cards */
+.aset-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--sz-115), 100%), 1fr)); gap: var(--sp-5); align-items: start; }
+.aset-card { display: flex; flex-direction: column; background: var(--raised); border: var(--bw) solid var(--line); border-radius: var(--r-xl); overflow: hidden; }
+.aset-card-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); border-bottom: var(--bw) solid var(--line); }
+.admin .aset-card-head h3 { margin: 0; font: var(--fw-semibold) var(--fs-md)/var(--lh-snug) var(--ui); }
+.aset-card-link { color: var(--text-dim); font-size: var(--fs-sm); text-decoration: none; }
+.aset-card-link:hover { color: var(--text); text-decoration: underline; text-underline-offset: var(--sp-1); }
+
+/* a row: the words, then the control */
+.aset-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5); border-bottom: var(--bw) solid var(--line); }
+.aset-row:last-child { border-bottom: 0; }
+.aset-row-list { flex-direction: column; align-items: stretch; gap: var(--sp-3); }
+.aset-words { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-0-5); }
+.aset-label { font-weight: var(--fw-medium); color: var(--text); }
+.aset-desc { margin: 0; max-width: var(--sz-90); color: var(--text-dim); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+.aset-env { margin-top: var(--sp-1); padding: var(--sp-0-5) var(--sp-2); border: 0; border-radius: var(--r-pill); background: var(--sunken); color: var(--text-dim); font: var(--fw-medium) var(--fs-2xs)/var(--lh-tight) var(--ui); cursor: pointer; }
+button.aset-env:hover { color: var(--text); background: var(--hover); }
+.aset-env:focus-visible, .aset-keep:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.aset-env.is-kept { background: var(--tint-ok); color: var(--on-tint-ok); cursor: default; }
+.aset-keep { padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-underline-offset: var(--sp-1); cursor: pointer; }
+.aset-keep:disabled { color: var(--text-faint); text-decoration: none; cursor: default; }
+.aset-control { flex: none; display: flex; align-items: center; gap: var(--sp-3); }
+.aset-switch { cursor: default; }
+
+/* a number with its unit */
+.aset-number { display: inline-flex; align-items: center; gap: var(--sp-2); height: var(--sz-9); padding: 0 var(--sp-3-5); border-radius: var(--r-pill); background: var(--bg);
+  box-shadow: inset 0 0 0 var(--bw) var(--line); }
+.aset-number:focus-within { box-shadow: inset 0 0 0 var(--bw) var(--text); }
+.admin .aset-number input { width: var(--sz-14); height: auto; padding: 0; background: transparent; box-shadow: none; text-align: end; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+.admin .aset-number input:focus-visible { box-shadow: none; }
+.aset-number input::-webkit-outer-spin-button, .aset-number input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.aset-number.is-usd { flex-direction: row; }
+.aset-unit { color: var(--text-dim); font-size: var(--fs-sm); white-space: nowrap; }
+.admin .aset-date { width: var(--sz-40); background: var(--bg); }
+
+/* a list of addresses */
+.aset-emails { display: flex; flex-direction: column; gap: var(--sp-3); max-width: var(--sz-130); }
+.aset-none { margin: 0; color: var(--text-faint); font-size: var(--fs-sm); }
+.aset-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.aset-chip { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: var(--control-md); padding-block: 0; padding-inline: var(--sp-3) var(--sp-1); border-radius: var(--r-pill);
+  background: var(--sunken); color: var(--text); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.aset-chip-x { display: grid; place-items: center; width: var(--sz-6); height: var(--sz-6); border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text-dim); font: var(--fs-md)/var(--lh-none) var(--ui); cursor: pointer; }
+.aset-chip-x:hover { background: var(--hover); color: var(--text); }
+.aset-chip-x:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.aset-owner { padding-inline-end: var(--sp-3); }
+.aset-add { display: flex; gap: var(--sp-2); }
+.admin .aset-add input { flex: 1; min-width: 0; background: var(--bg); }
+
+.aset-foot { margin: 0; color: var(--text-dim); font-size: var(--fs-sm); }
+
+@media (max-width: 720px) {
+  .aset-head { align-items: stretch; }
+  .aset-save { justify-content: space-between; }
+  .aset-save .btn { flex: 1; }
+  .aset-row { padding: var(--sp-3-5) var(--sp-4); }
+  .aset-card-head { padding: var(--sp-3-5) var(--sp-4); }
+  .aset-tab { padding: 0 var(--sp-3); }
+}
+/* a small phone: a number goes under its words, a switch stays beside them */
+@media (max-width: 420px) {
+  .aset-row:has(.aset-number, .aset-date) { flex-wrap: wrap; }
+  .aset-row:has(.aset-number, .aset-date) > .aset-words { flex-basis: 100%; }
+}

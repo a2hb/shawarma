@@ -1,0 +1,240 @@
+{
+ "en": [
+  {
+   "name": "review",
+   "group": "Listen and fix",
+   "hint": "Listen to the track and say what to fix",
+   "example": "/review drop",
+   "runs": "chat"
+  },
+  {
+   "name": "fix",
+   "group": "Listen and fix",
+   "hint": "Fix what the review found, then listen again",
+   "example": "/fix 2",
+   "runs": "chat"
+  },
+  {
+   "name": "vary",
+   "group": "Write",
+   "hint": "A new take on one part; the rest stays",
+   "example": "/vary drums",
+   "runs": "chat"
+  },
+  {
+   "name": "arrange",
+   "group": "Write",
+   "hint": "Turn a loop into a track with sections",
+   "example": "/arrange 2 min, big drop",
+   "runs": "chat"
+  },
+  {
+   "name": "board",
+   "group": "Write",
+   "hint": "A set of looping scenes for game night",
+   "example": "/board tavern, travel, fight, boss, rest",
+   "runs": "chat"
+  },
+  {
+   "name": "extend",
+   "group": "Write",
+   "hint": "Make it longer, continuing what it does",
+   "example": "/extend 16 bars",
+   "runs": "chat"
+  },
+  {
+   "name": "style",
+   "group": "Write",
+   "hint": "Same track in a new genre",
+   "example": "/style lo-fi",
+   "runs": "chat",
+   "needsArgs": true
+  },
+  {
+   "name": "sound",
+   "group": "Write",
+   "hint": "Find a sound and add it",
+   "example": "/sound warm pad",
+   "runs": "chat",
+   "needsArgs": true
+  },
+  {
+   "name": "tidy",
+   "group": "Write",
+   "hint": "Cleaner code, the same sound",
+   "example": "/tidy",
+   "runs": "chat"
+  },
+  {
+   "name": "explain",
+   "group": "Understand",
+   "hint": "What this code does, in plain words",
+   "example": "/explain",
+   "runs": "chat"
+  },
+  {
+   "name": "ideas",
+   "group": "Understand",
+   "hint": "Three next moves to pick from",
+   "example": "/ideas",
+   "runs": "chat"
+  },
+  {
+   "name": "deep",
+   "group": "Mode",
+   "hint": "Careful mode for this message",
+   "example": "/deep rewrite the bridge",
+   "runs": "chat",
+   "needsArgs": true,
+   "locked": "Pro"
+  },
+  {
+   "name": "export",
+   "group": "App",
+   "hint": "Download WAV + MP3, or one section",
+   "example": "/export drop",
+   "runs": "app"
+  },
+  {
+   "name": "save",
+   "group": "App",
+   "hint": "Save a version with a note",
+   "example": "/save before the drop rework",
+   "runs": "app"
+  },
+  {
+   "name": "play",
+   "group": "App",
+   "hint": "Play from a section",
+   "example": "/play drop",
+   "runs": "app"
+  },
+  {
+   "name": "tempo",
+   "group": "App",
+   "hint": "Set the tempo in BPM",
+   "example": "/tempo 124",
+   "runs": "app",
+   "needsArgs": true
+  }
+ ],
+ "ar": [
+  {
+   "name": "review",
+   "group": "اسمع وصلّح",
+   "hint": "اسمع اللحن وقل وش يحتاج تصليح",
+   "example": "/review drop",
+   "runs": "chat"
+  },
+  {
+   "name": "fix",
+   "group": "اسمع وصلّح",
+   "hint": "صلّح اللي لقته المراجعة، وبعدين اسمع مرة ثانية",
+   "example": "/fix 2",
+   "runs": "chat"
+  },
+  {
+   "name": "vary",
+   "group": "اكتب",
+   "hint": "نسخة جديدة من جزء واحد، والباقي يبقى",
+   "example": "/vary drums",
+   "runs": "chat"
+  },
+  {
+   "name": "arrange",
+   "group": "اكتب",
+   "hint": "حوّل اللوب إلى لحن فيه مقاطع",
+   "example": "/arrange 2 min, big drop",
+   "runs": "chat"
+  },
+  {
+   "name": "board",
+   "group": "اكتب",
+   "hint": "مجموعة مشاهد تتكرر لليلة اللعب",
+   "example": "/board tavern, travel, fight, boss, rest",
+   "runs": "chat"
+  },
+  {
+   "name": "extend",
+   "group": "اكتب",
+   "hint": "طوّله، ويكمّل على نفس الأسلوب",
+   "example": "/extend 16 bars",
+   "runs": "chat"
+  },
+  {
+   "name": "style",
+   "group": "اكتب",
+   "hint": "نفس اللحن بنوع موسيقي جديد",
+   "example": "/style lo-fi",
+   "runs": "chat",
+   "needsArgs": true
+  },
+  {
+   "name": "sound",
+   "group": "اكتب",
+   "hint": "دوّر على صوت وأضفه",
+   "example": "/sound warm pad",
+   "runs": "chat",
+   "needsArgs": true
+  },
+  {
+   "name": "tidy",
+   "group": "اكتب",
+   "hint": "كود أنظف، ونفس الصوت",
+   "example": "/tidy",
+   "runs": "chat"
+  },
+  {
+   "name": "explain",
+   "group": "افهم",
+   "hint": "وش يسوي هذا الكود، بكلام بسيط",
+   "example": "/explain",
+   "runs": "chat"
+  },
+  {
+   "name": "ideas",
+   "group": "افهم",
+   "hint": "ثلاث خطوات جاية تختار منها",
+   "example": "/ideas",
+   "runs": "chat"
+  },
+  {
+   "name": "deep",
+   "group": "الوضع",
+   "hint": "وضع الدقة لهذي الرسالة",
+   "example": "/deep rewrite the bridge",
+   "runs": "chat",
+   "needsArgs": true,
+   "locked": "Pro"
+  },
+  {
+   "name": "export",
+   "group": "التطبيق",
+   "hint": "نزّل WAV + MP3، أو مقطع واحد",
+   "example": "/export drop",
+   "runs": "app"
+  },
+  {
+   "name": "save",
+   "group": "التطبيق",
+   "hint": "احفظ نسخة مع ملاحظة",
+   "example": "/save before the drop rework",
+   "runs": "app"
+  },
+  {
+   "name": "play",
+   "group": "التطبيق",
+   "hint": "شغّل من مقطع",
+   "example": "/play drop",
+   "runs": "app"
+  },
+  {
+   "name": "tempo",
+   "group": "التطبيق",
+   "hint": "حدّد السرعة بالـ BPM",
+   "example": "/tempo 124",
+   "runs": "app",
+   "needsArgs": true
+  }
+ ]
+}

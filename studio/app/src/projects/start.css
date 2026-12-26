@@ -1,0 +1,215 @@
+/* The first screen with no track open (AskFirst): a page of its own over the app, below dialogs (Upgrade). */
+.start-page { position: fixed; inset: 0; z-index: var(--z-start); overflow: auto; background: var(--bg); display: flex; flex-direction: column; }
+.start-head { display: flex; align-items: center; justify-content: space-between; height: var(--sz-17); padding: 0 var(--sp-7); flex: none; }
+.start-head .wordmark { display: inline-flex; align-items: center; gap: var(--sp-2-5); }
+.start-main { width: min(var(--sz-220), 100%); margin: 0 auto; padding: 6vh var(--sp-7) var(--sp-12); display: flex; flex-direction: column; gap: var(--sp-3-5); }
+.start-main h1 { margin: 0; font: var(--fw-bold) var(--fs-5xl)/var(--lh-tight) var(--ui); letter-spacing: var(--ls-tighter); }
+.start-lede { max-width: var(--sz-130); font-size: var(--fs-lg); line-height: var(--lh-loose); color: var(--text-dim); }
+
+.start-cards { list-style: none; margin: var(--sp-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+.start-card { width: 100%; height: 100%; min-height: var(--sz-33); display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1-5); padding: var(--sp-5) var(--sp-5);
+  border: 0; border-radius: var(--r-2xl); background: var(--sidebar); color: var(--text); text-align: start; cursor: pointer; }
+.start-card:hover:not(:disabled) { background: var(--raised); box-shadow: inset 0 0 0 var(--bw) var(--line); }
+.start-card:disabled { cursor: default; }
+.start-card:disabled:not([aria-busy="true"]) { opacity: var(--op-muted); }
+.start-card-name { font: var(--fw-semibold) var(--fs-xl)/var(--lh-tight) var(--ui); letter-spacing: var(--ls-tight); }
+.start-card-sound { font-size: var(--fs-md); line-height: var(--lh-normal); color: var(--text-dim); }
+.start-card-foot { margin-top: auto; padding-top: var(--sp-2-5); width: 100%; display: flex; align-items: center; justify-content: space-between; font: var(--fs-xs)/var(--lh-none) var(--mono); color: var(--text-faint); }
+.start-card-go { display: inline-flex; align-items: center; height: var(--sz-7); padding: 0 var(--sp-3); border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); font: var(--fw-medium) var(--fs-sm)/var(--lh-none) var(--ui); }
+
+.start-empty { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-top: var(--sp-1-5); font-size: var(--fs-sm); }
+.start-error { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2-5); padding: var(--sp-3-5) var(--sp-5); border-radius: var(--r-xl); background: var(--sidebar); font-size: var(--fs-md); line-height: var(--lh-normal); }
+.start-trash { font-size: var(--fs-sm); }
+.btn-link { padding: 0; border: 0; background: none; color: var(--text); text-decoration: underline; text-underline-offset: var(--sp-1); cursor: pointer; font: inherit; }
+
+/* the question screen: the title, "Pick how to start.", four equal cards, and only the chosen card's panel under
+   them; today's track under the Describe it panel */
+.start-head-end { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.btn-link:disabled, .btn-link[aria-disabled='true'] { opacity: var(--op-disabled); cursor: default; }
+.start-back { font-size: var(--fs-md); }
+.ask-main { gap: var(--sp-4); }
+.ask-lede { margin: calc(-1 * var(--sp-2)) 0 0; color: var(--text-dim); font-size: var(--fs-lg); line-height: var(--lh-snug); }
+
+.ask-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); margin-block-start: var(--sp-2); }
+.ask-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1-5); min-width: 0; min-height: var(--sz-33); padding: var(--sp-4);
+  border: 0; border-radius: var(--r-2xl); background: var(--raised); color: var(--text); box-shadow: inset 0 0 0 var(--bw) var(--line); text-align: start; font: inherit;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; transition: box-shadow var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
+.ask-card:hover:not(:disabled):not([aria-pressed='true']) { box-shadow: inset 0 0 0 var(--bw) var(--line-strong); }
+.ask-card[aria-pressed='true'] { box-shadow: inset 0 0 0 var(--bw-2) var(--brand-ember), 0 0 0 var(--sp-1) var(--tint-err); }
+.ask-card:disabled, .ask-card[aria-disabled='true'] { cursor: default; opacity: var(--op-muted); }
+a.ask-card { text-decoration: none; }
+.ask-card:focus-visible { outline: var(--focus-ring); outline-offset: var(--sp-0-5); }
+.ask-card-icon { display: grid; place-items: center; width: var(--sz-9); height: var(--sz-9); margin-block-end: var(--sp-1-5); border-radius: var(--r-lg); background: var(--sunken); color: var(--text); }
+.ask-card-icon svg { width: var(--sz-5); height: var(--sz-5); }
+.ask-card[aria-pressed='true'] .ask-card-icon { color: var(--brand-ember); }
+.ask-card-name { font: var(--fw-semibold) var(--fs-lg)/var(--lh-tight) var(--ui); letter-spacing: var(--ls-tight); }
+.ask-card-text { color: var(--text-dim); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+
+/* the chosen card's panel: one white box, the home page's box shape */
+.ask-panel { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-5); border-radius: var(--r-2xl); background: var(--raised);
+  box-shadow: inset 0 0 0 var(--bw) var(--line), var(--shadow-prompt); }
+.ask-box:focus-within { box-shadow: inset 0 0 0 var(--bw) var(--line-strong), var(--shadow-prompt); }
+.ask-box textarea { display: block; width: 100%; box-sizing: border-box; min-height: var(--sz-15); padding: var(--sp-1) 0; border: 0; outline: 0; background: transparent; color: var(--text);
+  font: var(--fs-xl)/var(--lh-normal) var(--ui); resize: none; }
+.ask-box textarea::placeholder { color: var(--text-faint); }
+.ask-row { display: flex; align-items: center; gap: var(--sp-3); }
+.ask-row .idea-chips { flex: 1; min-width: 0; }
+.ask-make { flex: none; display: inline-flex; align-items: center; justify-content: center; height: var(--sz-12); margin-inline-start: auto; padding: 0 var(--sp-6); border: 0; border-radius: var(--r-pill);
+  background: var(--brand-cta); color: var(--brand-cta-ink); font: var(--fw-bold) var(--fs-lg)/var(--lh-none) var(--ui); white-space: nowrap; cursor: pointer; }
+.ask-make:disabled { opacity: var(--op-disabled); cursor: default; }
+.ask-make:focus-visible { outline: var(--focus-ring); outline-offset: var(--sp-0-5); }
+.ask-panel .week-yours, .ask-panel .week-out { margin: 0; }
+.week-yours { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0; color: var(--text-faint); font: var(--fw-medium) var(--fs-sm)/var(--lh-snug) var(--ui); }
+.week-out { color: var(--text-dim); font-size: var(--fs-sm); }
+/* Arabic mode inside the panel: a small switch on its own line; its pickers open under it */
+.arabic-mode.small { max-width: none; margin: 0; padding: 0; background: none; box-shadow: none; }
+.arabic-mode.small .arabic-switch { justify-content: flex-end; flex-direction: row-reverse; gap: var(--sp-3); min-height: var(--control-touch); font: var(--fw-regular) var(--fs-md)/var(--lh-snug) var(--ui); color: var(--text-dim); }
+.arabic-mode.small.on .arabic-grid { margin-block-start: var(--sp-3); }
+.ask-panel-title { margin: 0; font: var(--fw-bold) var(--fs-2xl)/var(--lh-tight) var(--ui); letter-spacing: var(--ls-tight); }
+.ask-panel-foot { display: flex; align-items: center; gap: var(--sp-4); margin-block-start: var(--sp-2); }
+.ask-panel-note { flex: 1; min-width: 0; margin: 0; color: var(--text-dim); font-size: var(--fs-md); line-height: var(--lh-normal); }
+
+/* Game night board: the scenes as chips that come off at a tap, "Add scene", and ideas to add */
+.scene-chips, .scene-ideas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.scene-chip { display: inline-flex; align-items: center; gap: var(--sp-1-5); height: var(--control-touch); padding-block: 0; padding-inline: var(--sp-4) var(--sp-3); border: 0; border-radius: var(--r-pill);
+  background: var(--text); color: var(--bg); font: var(--fw-medium) var(--fs-md)/var(--lh-none) var(--ui); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.scene-chip .ic { width: var(--sz-4); height: var(--sz-4); opacity: var(--op-hint); }
+.scene-chip:hover:not(:disabled) .ic { opacity: 1; }
+.scene-chip:disabled { opacity: var(--op-disabled); cursor: default; }
+.scene-chip:focus-visible, .scene-add:focus-visible { outline: var(--focus-ring); outline-offset: var(--sp-0-5); }
+.scene-add { height: var(--control-touch); padding: 0 var(--sp-4); border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text);
+  box-shadow: inset 0 0 0 var(--bw) var(--line-strong); font: var(--fw-medium) var(--fs-md)/var(--lh-none) var(--ui); cursor: pointer; }
+.scene-add:disabled { opacity: var(--op-disabled); cursor: default; }
+.scene-add-form { display: inline-flex; }
+/* 16px or more keeps iOS from zooming the page when a field takes focus */
+.scene-input { width: var(--sz-40); height: var(--control-touch); padding: 0 var(--sp-4); border: 0; border-radius: var(--r-pill); outline: 0; background: var(--bg); color: var(--text);
+  box-shadow: inset 0 0 0 var(--bw-2) var(--brand-ember); font: var(--fs-lg)/var(--lh-none) var(--ui); }
+.scene-ideas-label { color: var(--text-dim); font-size: var(--fs-md); }
+
+/* today's track: a dark bar under the Describe it panel (TodayBar.tsx) */
+/* dark in both themes (the home page's night colours), with a hairline that shows it on a dark page */
+.today-bar { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-2xl); background: var(--hm-night); color: var(--hm-moon);
+  box-shadow: inset 0 0 0 var(--bw) var(--hm-glass-line); }
+.today-play { flex: none; display: grid; place-items: center; width: var(--sz-12); height: var(--sz-12); padding: 0; border: 0; border-radius: 50%; background: var(--play-bg); color: var(--play-ink); cursor: pointer; }
+.today-play svg { width: var(--sz-5); height: var(--sz-5); }
+.today-play:disabled { opacity: var(--op-disabled); cursor: default; }
+.today-play:focus-visible, .today-make:focus-visible { outline: var(--focus-ring); outline-offset: var(--sp-0-5); }
+.today-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-0-5); }
+.today-text strong { font: var(--fw-medium) var(--fs-lg)/var(--lh-snug) var(--ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.today-text strong span { font-weight: var(--fw-bold); }
+.today-line { color: var(--hm-moon-dim); font-size: var(--fs-sm); line-height: var(--lh-snug); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.today-make { flex: none; height: var(--control-lg); padding: 0 var(--sp-5); border: 0; border-radius: var(--r-pill); background: var(--hm-moon); color: var(--hm-night);
+  font: var(--fw-medium) var(--fs-md)/var(--lh-none) var(--ui); white-space: nowrap; cursor: pointer; }
+.today-make:disabled { opacity: var(--op-disabled); cursor: default; }
+.ask-note { margin: 0; font-size: var(--fs-sm); color: var(--text-dim); }
+
+/* a laptop narrower than the four cards: two by two */
+@media (max-width: 860px) {
+  .ask-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* a phone: the cards two by two with their names only, the panel's buttons full width by the thumb, today's track in
+   one row */
+.start-phone-bar { min-height: calc(var(--control-touch) + var(--sp-2)); }
+.start-phone.start-ask .ask-main { padding: var(--sp-1) var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-bottom)); gap: var(--sp-3); }
+.start-phone.start-ask h1 { font-size: var(--fs-4xl); text-wrap: balance; }
+.start-phone .ask-lede { margin: calc(-1 * var(--sp-1)) 0 0; font-size: var(--fs-md); }
+.start-phone .ask-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); margin: 0; }
+.start-phone .ask-card { flex-direction: row; align-items: center; gap: var(--sp-2-5); min-height: var(--sz-14); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-xl); }
+.start-phone .ask-card-icon { width: var(--sz-8); height: var(--sz-8); margin: 0; flex: none; }
+.start-phone .ask-card-name { font-size: var(--fs-md); line-height: var(--lh-snug); }
+.start-phone .ask-card-text { position: absolute; width: var(--bw); height: var(--bw); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.start-phone .ask-panel { gap: var(--sp-2-5); padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+/* 16px or more keeps iOS from zooming the page when a field takes focus */
+.start-phone .ask-box textarea { min-height: var(--sz-12); font-size: var(--fs-xl); }
+.start-phone .ask-row { flex-direction: column; align-items: stretch; gap: var(--sp-2-5); }
+.start-phone .ask-row .idea-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--sp-4)); padding-inline: var(--sp-4); margin-block: calc(-1 * var(--sp-0-5)); padding-block: var(--sp-0-5); scrollbar-width: none; }
+.start-phone .ask-row .idea-chips::-webkit-scrollbar { display: none; }
+.start-phone .ask-make { width: 100%; height: var(--control-touch); margin: 0; }
+.start-phone .ask-panel-foot { flex-direction: column; align-items: stretch; gap: var(--sp-2); margin: 0; }
+.start-phone .ask-panel-note { font-size: var(--fs-sm); }
+.start-phone .ask-panel-title { font-size: var(--fs-xl); }
+.start-phone .today-bar { gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); }
+.start-phone .today-bar { flex-wrap: wrap; }
+.start-phone .today-text { flex: 999 1 var(--sz-40); }
+/* the name and its line are read whole: up to two lines each */
+.start-phone .today-text :is(strong, .today-line) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
+.start-phone .today-play { width: var(--sz-11); height: var(--sz-11); }
+.start-phone .today-make { height: var(--control-touch); padding: 0 var(--sp-3); flex: 1 0 auto; font-size: var(--fs-sm); }
+.start-phone .start-trash .btn-link { min-height: var(--control-touch); }
+.start-phone .start-back .btn-link { min-height: var(--control-touch); }
+
+/* the styles wall: every ready track as a card that plays at a tap, kind chips over them, and one bar at the foot
+   for the card that plays (Stop and "Make it mine") */
+.wall-main { width: min(max(var(--sz-220), 55vw), var(--sz-300), 100%); gap: var(--sp-3); padding-block-end: 0; flex: 1; }
+.wall-sub { margin: 0; font-size: var(--fs-lg); line-height: var(--lh-normal); color: var(--text-dim); }
+.wall-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-block: var(--sp-3) var(--sp-2); }
+.wall-chip { flex: none; height: var(--sz-8); padding: 0 var(--sp-3-5); border: 0; border-radius: var(--r-pill); background: var(--raised); color: var(--text);
+  box-shadow: inset 0 0 0 var(--bw) var(--line); font: var(--fw-medium) var(--fs-sm)/var(--lh-none) var(--ui); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.wall-chip:hover:not(.on) { background: var(--hover); }
+.wall-chip.on { background: var(--text); color: var(--bg); box-shadow: none; }
+.wall-chip:focus-visible { outline: var(--focus-ring); outline-offset: var(--sp-0-5); }
+.wall-grid { list-style: none; margin: var(--sp-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-4); }
+.wall-card { width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-0-5); padding: 0; border: 0; background: none; color: var(--text); text-align: start; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; }
+.wall-card:disabled { cursor: default; opacity: var(--op-muted); }
+.wall-card:focus-visible { outline: none; }
+.wall-card:focus-visible .wall-cover { outline: var(--focus-ring); outline-offset: var(--sp-0-5); }
+.wall-cover { position: relative; display: block; aspect-ratio: 1; margin-block-end: var(--sp-2); border-radius: var(--r-xl); overflow: hidden; background: var(--cover-house); }
+.wall-cover::before { content: ''; position: absolute; inset: 0; background-image: var(--grain-img); opacity: var(--cover-grain-op); mix-blend-mode: overlay; }
+.wall-cover-house { background: var(--cover-house); }
+.wall-cover-ambient { background: var(--cover-ambient); }
+.wall-cover-maqam { background: var(--cover-maqam); }
+.wall-cover-yours { background: var(--cover-yours); }
+.wall-cover-boss { background: var(--cover-boss); }
+.wall-cover-sleep { background: var(--cover-sleep); }
+.wall-cover-play { position: absolute; inset-inline-end: var(--sp-2); inset-block-end: var(--sp-2); display: grid; place-items: center; width: var(--sz-8); height: var(--sz-8); border-radius: 50%;
+  background: var(--cover-play-bg); box-shadow: var(--shadow-md); }
+.wall-cover-play::after { content: ''; width: var(--sz-3); height: var(--sz-3); background: var(--cover-play-ink); clip-path: polygon(20% 0, 100% 50%, 20% 100%); }
+.wall-card[data-playing='true'] .wall-cover-play::after { width: var(--sz-2-5); height: var(--sz-2-5); border-radius: var(--r-2xs); clip-path: none; }
+.wall-card.picked .wall-cover { outline: var(--bw-3) solid var(--brand-ember); outline-offset: var(--sp-0-5); }
+.wall-name { font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--ui); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.wall-sound { font-size: var(--fs-xs); line-height: var(--lh-snug); color: var(--text-dim); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.wall-main .start-empty { margin-block: var(--sp-8) var(--sp-2); }
+.wall-main .start-trash { margin-block: 0 var(--sp-6); }
+/* the foot: why a copy could not be made, and the bar; they stay in sight over the wall */
+.wall-foot { position: sticky; inset-block-end: 0; z-index: var(--z-raised); margin-block-start: auto; display: flex; flex-direction: column; gap: var(--sp-2);
+  padding-block: var(--sp-3) calc(var(--sp-4) + env(safe-area-inset-bottom)); pointer-events: none; }
+.wall-foot > * { pointer-events: auto; }
+.wall-foot .start-error { box-shadow: var(--shadow-md), inset 0 0 0 var(--bw) var(--line); background: var(--raised); }
+.wall-bar { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-2xl); background: var(--raised);
+  box-shadow: var(--shadow-lg), inset 0 0 0 var(--bw) var(--line); }
+.wall-bar-art { flex: none; width: var(--sz-12); height: var(--sz-12); border-radius: var(--r-md); }
+.wall-bar-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-0-5); }
+.wall-bar-text strong { font: var(--fw-medium) var(--fs-lg)/var(--lh-snug) var(--ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wall-bar-text span { font-size: var(--fs-sm); line-height: var(--lh-snug); color: var(--text-dim); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wall-bar .wall-stop { flex: none; height: var(--sz-10); padding: 0 var(--sp-4); font-size: var(--fs-md); }
+.wall-mine { flex: none; display: inline-flex; align-items: center; justify-content: center; height: var(--sz-10); padding: 0 var(--sp-5); border: 0; border-radius: var(--r-pill);
+  background: var(--brand-cta); color: var(--brand-cta-ink); font: var(--fw-bold) var(--fs-md)/var(--lh-none) var(--ui); white-space: nowrap; cursor: pointer; }
+.wall-mine:disabled { opacity: var(--op-disabled); cursor: default; }
+.wall-mine:focus-visible { outline: var(--focus-ring); outline-offset: var(--sp-0-5); }
+
+/* a phone: three cards across, the chips in one row that scrolls, and the bar in two rows (the name, then the buttons) */
+.start-phone .wall-main { padding: var(--sp-2) var(--sp-5) 0; }
+.start-phone .wall-main h1 { font-size: var(--fs-4xl); text-wrap: balance; }
+.start-phone .wall-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--sp-5)); padding-inline: var(--sp-5); scrollbar-width: none; }
+.start-phone .wall-chips::-webkit-scrollbar { display: none; }
+.start-phone .wall-chip { height: var(--sz-10); padding: 0 var(--sp-4); font-size: var(--fs-md); }
+.start-phone .wall-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-3); }
+.start-phone .wall-cover-play { inset-inline-end: var(--sp-1-5); inset-block-end: var(--sp-1-5); }
+.start-phone .wall-foot { margin-inline: calc(-1 * var(--sp-3)); padding-block-end: calc(var(--sp-3) + env(safe-area-inset-bottom)); }
+.start-phone .wall-bar { flex-wrap: wrap; padding: var(--sp-3); }
+.start-phone .wall-bar-text { flex-basis: calc(100% - var(--sz-12) - var(--sp-3)); }
+.start-phone .wall-bar .wall-stop { height: var(--control-touch); padding: 0 var(--sp-5); }
+.start-phone .wall-mine { flex: 1; height: var(--control-touch); }
+/* a phone held sideways: covers small enough that a name and Play are in the first view */
+@media (max-height: 500px) and (min-width: 560px) {
+  .start-phone .wall-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-block-start: 0; }
+  .start-phone .wall-chips { margin-block: 0; padding-block: var(--sp-0-5); }
+}
+@media (max-width: 860px) {
+  .start-page:not(.start-phone) .wall-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* the see-through song runtime over the question's Send (WebKit, before its first tap: runtime/client.ts primeOver)
+   lies above the question screen, so that tap lands in it */
+body:has(.start-page) .runtime-frame.prime { z-index: calc(var(--z-start) + var(--z-base)); }
+.start-phone .ask-row .idea-chip.week { order: -1; }

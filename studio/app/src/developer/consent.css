@@ -1,0 +1,47 @@
+/* The connector sign-in's question (/consent): one card in the middle, like the billing page. Tokens only. */
+/* its own scroll area: the app fixes html, body and #root to the window, so a card taller than it could not be reached */
+.consent { height: 100%; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; box-sizing: border-box; padding: var(--sp-6) var(--sp-4); background: var(--sidebar); color: var(--text); }
+.consent-card { width: min(var(--sz-115), 100%); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--sp-5); padding: var(--sp-8) var(--sp-7) var(--sp-7); border-radius: var(--r-3xl); overflow: clip; background: var(--bg); box-shadow: var(--shadow-lg); }
+.consent-pair { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); }
+.consent-tile { display: inline-grid; place-items: center; width: var(--sz-12); height: var(--sz-12); border-radius: var(--r-xl); background: var(--raised); box-shadow: inset 0 0 0 var(--bw) var(--line); color: var(--text); }
+.consent-tile-client { background: var(--accent); color: var(--accent-ink); box-shadow: none; font: var(--fw-bold) var(--fs-2xl)/var(--lh-none) var(--ui); }
+.consent-link { width: var(--sz-8); border-top: var(--bw-2) dotted var(--line-strong); }
+.consent-card h1 { margin: 0; text-align: center; font: var(--fw-bold) var(--fs-3xl)/var(--lh-tight) var(--ui); letter-spacing: var(--ls-tighter); text-wrap: balance; }
+.consent-lede { margin: calc(-1 * var(--sp-3)) 0 0; text-align: center; color: var(--text-dim); font-size: var(--fs-md); line-height: var(--lh-normal); }
+.consent-who { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-3-5); border-radius: var(--r-xl); background: var(--sidebar); }
+.consent .consent-avatar { width: var(--sz-9); height: var(--sz-9); font-size: var(--fs-md); }
+.consent-who-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-0-5); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+.consent-who-text strong { font-weight: var(--fw-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.consent-who-text span { color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* an address reads left to right and is cut at its end, on an Arabic page too */
+.consent-who-text .consent-email { align-self: flex-start; max-width: 100%; }
+.consent-switch { flex: none; padding: 0; border: 0; background: none; color: var(--text-dim); font: var(--fs-sm) var(--ui); text-decoration: underline; text-underline-offset: var(--sp-1); cursor: pointer; }
+.consent-switch:hover { color: var(--text); }
+/* a connector we know (Claude.ai, ChatGPT): the mark under the question; any other app: the warning */
+.consent-verified { display: inline-flex; align-items: center; gap: var(--sp-1); margin-inline-start: var(--sp-2); color: var(--ok); font-weight: var(--fw-medium); white-space: nowrap; }
+.consent-warn { margin: 0; padding: var(--sp-3) var(--sp-3-5); border-radius: var(--r-xl); background: var(--tint-warn); color: var(--text); font-size: var(--fs-sm); line-height: var(--lh-normal); }
+.consent-error { margin: 0; color: var(--err); font-size: var(--fs-sm); line-height: var(--lh-normal); }
+.consent-signin { display: flex; flex-direction: column; gap: var(--sp-2); }
+.consent-signin .btn { justify-content: center; height: var(--sz-10-5); font-size: var(--fs-md); text-decoration: none; }
+/* inside .landing (the email sheet's colours), whose links take the text colour */
+.landing .consent-signin a.btn-primary { color: var(--accent-ink); }
+.consent-list h2 { margin: 0 0 var(--sp-2); font: var(--fw-semibold) var(--fs-md)/var(--lh-snug) var(--ui); }
+.consent-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.consent-list li { display: flex; align-items: flex-start; gap: var(--sp-2-5); color: var(--text); font-size: var(--fs-md); line-height: var(--lh-normal); }
+.consent-list .ic { margin-top: var(--sp-0-5); }
+.consent-yes { color: var(--ok); }
+.consent-no { color: var(--err); }
+.consent-dim { color: var(--text-dim); }
+.consent-fine { margin: 0; color: var(--text-dim); font-size: var(--fs-sm); line-height: var(--lh-normal); }
+/* the answer stays in view while the rest scrolls under it (a short screen): the last row of the card, on its own paper,
+   with a fade where the text goes under */
+.consent-actions { position: sticky; inset-block-end: calc(-1 * var(--sp-6)); z-index: var(--z-base); display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2);
+  margin-block-end: calc(-1 * var(--sp-7)); padding-block-end: var(--sp-7); background: var(--bg); }
+.consent-actions::before { content: ''; position: absolute; inset-inline: 0; inset-block-end: 100%; height: var(--sp-5); background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+.consent-actions .btn { justify-content: center; height: var(--sz-10-5); font-size: var(--fs-md); }
+.consent :focus-visible { outline: var(--bw-2) solid var(--text); outline-offset: var(--sp-1); }
+@media (max-width: 560px) {
+  .consent { padding: var(--sp-4) var(--sp-3); align-items: start; }
+  .consent-card { padding: var(--sp-6) var(--sp-5) var(--sp-5); }
+  .consent-actions { inset-block-end: calc(-1 * var(--sp-4)); margin-block-end: calc(-1 * var(--sp-5)); padding-block-end: var(--sp-5); }
+}

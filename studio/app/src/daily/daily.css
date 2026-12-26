@@ -1,0 +1,26 @@
+/* The daily track's public page (/daily, /daily/<date>): the shared track page's look (songs.css) with the day line,
+   the request in a soft bubble, the change ideas as chips and "Yesterday and before" as rows. Tokens only, logical
+   properties only (the Arabic page runs right to left). */
+.daily-kicker { margin: 0 0 var(--sp-5); color: var(--text-dim); font-size: var(--fs-md); }
+.daily-label { margin: var(--sp-6) 0 var(--sp-2); color: var(--text-dim); font-size: var(--fs-sm); }
+.daily-request { display: inline-block; max-width: 100%; box-sizing: border-box; margin: 0 0 var(--sp-5); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-2xl); background: var(--sunken); box-shadow: inset 0 0 0 var(--bw) var(--line-strong); color: var(--text); font-size: var(--fs-lg); line-height: var(--lh-snug); overflow-wrap: anywhere; }
+.daily-main .btn { text-decoration: none; }
+.daily-ideas-label { margin-top: var(--sp-5); }
+.daily-ideas { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.daily-ideas .song-chip { height: var(--control-touch); padding: 0 var(--sp-4); font-size: var(--fs-md); text-decoration: none; border-color: var(--line-strong); }
+.daily-earlier { margin: var(--sp-10) 0 0; }
+.daily-earlier h2 { margin: 0 0 var(--sp-3); font: var(--fw-medium) var(--fs-2xl)/var(--lh-snug) var(--ui); }
+.daily-earlier ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--sp-2); }
+.daily-row { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2-5) var(--sp-4); border: var(--bw) solid var(--line); border-radius: var(--r-xl); background: var(--raised); }
+.daily-row-play { flex: none; width: var(--sz-11); height: var(--sz-11); border-radius: 50%; border: 0; background: var(--play-bg); color: var(--play-ink); cursor: pointer; display: grid; place-items: center; }
+.daily-row-play:hover { background: var(--play-bg-hover); }
+.daily-row > .t-orb { --orb-size: var(--sz-18); }
+.daily-row-play:disabled { opacity: var(--op-muted); cursor: default; }
+.daily-row-play svg { width: var(--sz-4); height: var(--sz-4); }
+.daily-row-words { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-0-5); color: var(--text); text-decoration: none; }
+.daily-row-words strong { font-weight: var(--fw-medium); font-size: var(--fs-lg); }
+.daily-row-words span { color: var(--text-dim); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.daily-row time { flex: none; color: var(--text-dim); font-size: var(--fs-sm); }
+/* the header and the footer on the content's edges, not the far sides of a wide screen */
+.daily-page > :is(.song-top, .song-foot) { padding-inline: max(var(--sp-6), calc((100% - var(--sz-180)) / 2 + var(--sp-6))); }
+@media (max-width: 640px) { .daily-page > :is(.song-top, .song-foot) { padding-inline: var(--sp-4); } }

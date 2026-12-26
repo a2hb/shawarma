@@ -1,0 +1,75 @@
+/* The tap controls in the player (TapTools.tsx): Tempo and Key as steps, a part's sound and level, the sound picker.
+   Values from tokens.css. The seek line's slider (player.css) is the level's too. */
+.tap-label { flex: none; color: var(--text-dim); font: var(--fw-regular) var(--fs-md)/var(--lh-tight) var(--ui); }
+.tap-steps { display: flex; gap: var(--sp-5); }
+.tap-step { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.tap-step-row { display: flex; align-items: center; gap: var(--sp-1); }
+.tap-step .btn-icon { flex: none; width: var(--control-md); height: var(--control-md); }
+/* the widest value it can show: the buttons never move under the finger */
+.tap-step-value { min-width: var(--sz-16); text-align: center; white-space: nowrap; color: var(--text); font: var(--fw-medium) var(--fs-md)/var(--lh-none) var(--ui); font-variant-numeric: tabular-nums; }
+.tap-undo { flex: none; }
+.tap-undo[data-off] { visibility: hidden; }
+.tap-sound { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.tap-sound-button { width: var(--sz-40); justify-content: space-between; }
+.tap-sound-button > span { min-width: 0; line-height: var(--lh-snug); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tap-level { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--sp-2); }
+.tap-level .player-seek-track { direction: ltr; }
+.tap-level-value { flex: none; min-width: var(--sz-10); text-align: end; color: var(--text-dim); font: var(--fs-md)/var(--lh-none) var(--ui); font-variant-numeric: tabular-nums; }
+
+/* the picker: every sound in sight, one tap to hear it */
+.tap-picker h3 { margin: 0; font: var(--fw-semibold) var(--fs-lg)/var(--lh-tight) var(--ui); overflow-wrap: anywhere; }
+.tap-picker p { margin: var(--sp-1) 0 var(--sp-3); color: var(--text-dim); font: var(--fs-md)/var(--lh-snug) var(--ui); }
+.tap-picker-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.tap-option { min-height: var(--control-md); padding: var(--sp-1) var(--sp-3); border: 0; border-radius: var(--r-md); background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 var(--bw) var(--line);
+  font: var(--fw-regular) var(--fs-md)/var(--lh-tight) var(--ui); text-align: start; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tap-option:hover { background: var(--hover); }
+.tap-option[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.tap-option:focus-visible { outline: var(--focus-ring); outline-offset: var(--sp-0-5); }
+.tap-picker-foot { display: flex; gap: var(--sp-2); margin-block-start: var(--sp-4); }
+
+/* ---- a laptop's player: the steps at the end of the head, one strip under the lanes for the picked part ---- */
+.player-head .tap-steps { margin-inline-start: auto; flex-wrap: wrap; justify-content: flex-end; row-gap: var(--sp-2); }
+/* a narrow panel: Tempo over Key, so the track's name keeps the row */
+@container work (max-width: 700px) { .player-head .tap-steps { flex: none; width: min-content; } }
+.tap-strip { position: relative; display: flex; align-items: center; gap: var(--sp-4); min-height: var(--control-md); }
+.tap-strip > .player-note { flex: 1; min-width: 0; margin: 0; }
+.tap-strip > .tap-undo { margin-inline-start: auto; }
+.tap-strip .tap-level { max-width: var(--sz-80); }
+.tap-strip .tap-level-input { height: var(--control-md); }
+/* many parts on a small laptop (player.css): Tempo and Key on one line, and less air, so every part stays on screen */
+@container work (max-height: 860px) {
+  .code-tab > .player:has(.player-lane:nth-child(12)) { gap: var(--sp-2); padding-block: var(--sp-3); }
+  .code-tab > .player:has(.player-lane:nth-child(12)) .tap-steps { flex-wrap: nowrap; gap: var(--sp-3); }
+  .code-tab > .player:has(.player-lane:nth-child(12)):has(.tap-steps) h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+}
+/* under a finger (a tablet): the parts' rows and their Mute and Solo are 44 px; many parts scroll */
+@media (pointer: coarse) {
+  .code-tab > .player { --lane-min: var(--control-touch); }
+  .code-tab > .player:not(.player-list) .player-lane { flex-basis: var(--control-touch); max-height: var(--control-touch); }
+  .code-tab > .player:not(.player-list) .player-lane .player-ms { height: var(--control-touch); }
+}
+.tap-picker-scrim { position: fixed; inset: 0; z-index: var(--z-drawer); }
+.tap-picker-panel { position: absolute; z-index: calc(var(--z-drawer) + var(--z-base)); inset-inline-start: 0; inset-block-end: calc(100% + var(--sp-2)); width: min(100%, var(--sz-105)); padding: var(--sp-4);
+  border-radius: var(--r-lg); background: var(--raised); box-shadow: var(--shadow-lg), 0 0 0 var(--bw) var(--line); }
+
+/* ---- a phone's track sheet: Tempo and Key side by side, each part on two lines; every control 44 px ---- */
+.player-list .tap-steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-3); margin-block-end: var(--sp-5); }
+.player-list .tap-step { flex-direction: column; align-items: stretch; gap: var(--sp-1); }
+.player-list .tap-step-row { justify-content: space-between; border-radius: var(--r-pill); background: var(--sunken); }
+.player-list .tap-step .btn-icon { width: var(--control-touch); height: var(--control-touch); background: transparent; box-shadow: none; }
+.player-list .tap-step-value { min-width: 0; }
+.player-list .tap-parts-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: var(--control-touch); }
+.player-list .tap-parts-head .player-ruler-label { margin: 0; }
+.player-list .tap-undo { height: var(--control-touch); }
+.player-list .player-lane.tapped { flex-wrap: wrap; row-gap: 0; padding-block: var(--sp-2); }
+.player-list .player-lane.tapped + .player-lane.tapped { border-block-start: var(--bw) solid var(--line); }
+.player-list .player-lane.tapped .player-lane-name { flex: 1 1 0; }
+.player-list .player-lane.tapped .player-ms { height: var(--control-touch); }
+.player-list .tap-part-row { flex: 1 0 100%; display: flex; align-items: center; gap: var(--sp-3); min-height: var(--control-touch); }
+.player-list .tap-sound { flex: 0 1 var(--sz-40); }
+.player-list .tap-sound-button { width: 100%; height: var(--control-touch); }
+.player-list :is(.player-seek-input, .tap-level-input) { height: var(--control-touch); }
+.action-sheet.tap-picker { padding: var(--sp-3) var(--sp-5) var(--sp-5); }
+.action-sheet .tap-option { min-height: var(--control-touch); }
+.action-sheet .tap-picker-foot { display: grid; grid-template-columns: 3fr 2fr; }
+.action-sheet .tap-picker-foot .btn { height: var(--sz-12); justify-content: center; }

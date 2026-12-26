@@ -1,0 +1,83 @@
+/* The public pages, prerendered (src/seo/client.ts). The app fixes html/body/#root to the viewport and
+   scrolls inside .landing; standalone pages let the document scroll instead (scroll restoration,
+   collapsing mobile toolbars, find-in-page). `html.site` (site/index.html) outranks app.css, which the
+   build may load after this file. */
+html.site, .site body, .site #root { height: auto; overflow: visible; }
+html.site { background: var(--bg); }
+.site .landing { height: auto; min-height: 100vh; overflow: visible; }
+
+/* Fallback faces for Geist and Geist Mono (measured in Chromium against Arial and Menlo), so text
+   keeps its size and line positions when the web font swaps in: no layout shift. */
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
+  /* the metrics of Geist against Arial, as for its light weights in tokens.css */
+  size-adjust: 103.2%;
+  ascent-override: 97.9%;
+  descent-override: 28.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  src: local('Menlo'), local('Courier New'), local('DejaVu Sans Mono');
+  size-adjust: 99.66%;
+  ascent-override: 101.3%;
+  descent-override: 29.1%;
+  line-gap-override: 0%;
+}
+/* The "Made for" pages' title faces (tokens.css), measured the same way (their other weights are in tokens.css), so
+   a title keeps its lines. */
+@font-face {
+  font-family: 'Uncial Antiqua Fallback';
+  src: local('Georgia'), local('Times New Roman'), local('DejaVu Serif');
+  size-adjust: 126.8%;
+  ascent-override: 78.1%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Press Start 2P Fallback';
+  src: local('Courier New'), local('Menlo'), local('DejaVu Sans Mono');
+  size-adjust: 166.6%;
+  ascent-override: 60%;
+  descent-override: 0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fredoka Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
+  size-adjust: 100.6%;
+  ascent-override: 96.5%;
+  descent-override: 23.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
+  size-adjust: 100.7%;
+  ascent-override: 100.3%;
+  descent-override: 28.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Chakra Petch Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
+  size-adjust: 100.1%;
+  ascent-override: 98.9%;
+  descent-override: 31%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Big Shoulders Display Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans');
+  size-adjust: 77.7%;
+  ascent-override: 126.2%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
+:root.site {
+  --ui: 'Geist', 'Geist Fallback', system-ui, sans-serif;
+  --mono: 'Geist Mono Variable', 'Geist Mono Fallback', ui-monospace, Menlo, monospace;
+}
+
+/* TikTok/Instagram's browser can't sign in with Google: the sheet that gets visitors to their real browser */

@@ -1,0 +1,16 @@
+/* Notices over the song panel: bottom-centre, above the status bar */
+.toast-area { position: fixed; inset-inline-end: 0; bottom: var(--sp-14); z-index: var(--z-toast); display: flex; justify-content: center; padding: 0 var(--sp-4); pointer-events: none; }
+/* as wide as the track panel: --work-w is not inherited (tokens.css), so it is taken from the grid itself */
+.app > .toast-area { --work-w: inherit; width: var(--work-w); }
+.toast { pointer-events: auto; display: flex; align-items: flex-start; gap: var(--sp-2-5); max-width: min(var(--sz-140), 100%); padding-block: var(--sp-2-5); padding-inline: var(--sp-3-5) var(--sp-2); border-radius: var(--r-xl);
+  background: var(--raised); border: var(--bw) solid var(--line); color: var(--text); font-size: var(--fs-sm); line-height: var(--lh-normal); box-shadow: var(--shadow-lg);
+  animation: toast-in var(--dur-fast) var(--ease-out); }
+.toast.toast-error { border-color: color-mix(in srgb, var(--err) 50%, transparent); }
+.toast.toast-error .toast-msg { color: var(--text); }
+.toast-msg { flex: 1; min-width: 0; overflow-wrap: anywhere; padding-top: var(--sp-px); }
+.toast-link { flex: none; padding: var(--sp-px) var(--sp-1); border: 0; background: none; color: var(--accent); font: var(--fw-semibold) var(--fs-sm) var(--ui); cursor: pointer; text-decoration: underline; text-underline-offset: var(--sp-0-5); }
+.toast-close { flex: none; width: var(--sz-5-5); height: var(--sz-5-5); border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text-dim); font-size: var(--fs-lg); line-height: var(--lh-none); cursor: pointer; }
+.toast-close:hover { background: var(--hover); color: var(--text); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(var(--sp-1-5)); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+@media (max-width: 860px) { .toast-area { width: 100%; } }

@@ -1,0 +1,9 @@
+/* The crash screen (CrashScreen.tsx): same paper and black pills as the rest of the app. */
+.crash { min-height: 100vh; box-sizing: border-box; max-width: var(--sz-120); margin: 0 auto; padding: var(--sp-18) var(--sp-6); display: flex; flex-direction: column; justify-content: center; text-align: center; font-family: var(--ui); color: var(--text); }
+.crash-mark { font-weight: var(--fw-bold); margin: 0 0 var(--sp-10); }
+.crash h1 { font-size: var(--fs-4xl); line-height: var(--lh-tight); margin: 0 0 var(--sp-3); letter-spacing: var(--ls-normal); }
+.crash p { margin: 0 0 var(--sp-3); color: var(--text-dim); line-height: var(--lh-normal); }
+.crash-what { font: var(--fs-sm)/var(--lh-normal) var(--mono); background: var(--panel); border: var(--bw) solid var(--line); border-radius: var(--r-md); padding: var(--sp-2-5) var(--sp-3); text-align: start; overflow-wrap: anywhere; }
+.crash-actions { display: flex; gap: var(--sp-2-5); justify-content: center; margin: var(--sp-3) 0; }
+.crash-actions .btn { height: var(--sz-10); padding: 0 var(--sp-5); }
+.crash-report { font-size: var(--fs-sm); }

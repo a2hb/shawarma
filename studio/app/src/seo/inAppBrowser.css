@@ -1,0 +1,10 @@
+/* In-app browsers (TikTok, Instagram; inAppBrowser.ts): html[data-inapp] hides Google, which can't work there,
+   and the way out to the real browser sits under each sign-in, on the landing and in the email sheet. */
+[data-inapp] .ld-google { display: none; }
+.inapp-way { display: flex; flex-direction: column; gap: var(--sp-2-5); max-width: 34em; }
+.ld-cta > .inapp-way { flex: 1 1 100%; margin: var(--sp-1) 0 var(--sp-2); }
+.inapp-why { margin: 0; color: var(--text-dim); font-size: var(--fs-md); }
+.inapp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2-5) var(--sp-4); }
+.inapp-hint { margin: 0; display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--text-dim); font-size: var(--fs-md); }
+.inapp-hint strong { color: var(--text); font-weight: var(--fw-semibold); }
+.inapp-pointer { flex: none; color: var(--text); }

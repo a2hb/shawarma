@@ -1,0 +1,27 @@
+{
+  "about": "Assistant check: fixed requests on one fixed song, each run with and without search_examples. Songs: the check service's long-song fixture.",
+  "songs": [
+    {
+      "id": "long-song",
+      "file": "fixtures/long-song.strudel.js"
+    }
+  ],
+  "requests": [
+    {
+      "song": "long-song",
+      "message": "Add rolling 808 hi-hats with occasional triplet rolls"
+    },
+    {
+      "song": "long-song",
+      "message": "Give the lead a ping-pong delay that feeds back a little"
+    },
+    {
+      "song": "long-song",
+      "message": "Add a sidechain pump on the pads from the kick"
+    },
+    {
+      "song": "long-song",
+      "message": "Make the bassline swing a bit more"
+    }
+  ]
+}

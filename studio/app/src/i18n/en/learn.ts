@@ -1,0 +1,83 @@
+// English words: learn (see ../index.ts). Keys start with "learn.". The /learn pages' shared words (the frame, the
+// guide list, code blocks, Listen, the use-case template, the commands list). Each guide's prose is a content file
+// per language (landing/learn/content/*.en.tsx).
+export const learn = {
+  // the frame (landing/learn/LearnPage.tsx)
+  'learn.crumbs': 'Breadcrumb',
+  'learn.crumbLearn': 'Learn',
+  'learn.moreGuides': 'More guides',
+  'learn.questions': 'Questions',
+  'learn.onThisPage': 'On this page',
+  'learn.you': 'You',
+  'learn.codeOf': '{name}: the code',
+  'learn.try.heading': 'Try it in Shawarma',
+  'learn.try.text': 'Shawarma is a music editor where every track is code. Your track keeps playing; type a change in the chat and hear it at once. Undo brings the earlier version back. Or edit the code yourself, as in this guide. The editor is free, with {replies} free changes in the chat every week; Pro starts with {days} days free.',
+  'learn.try.notify': 'Get notified',
+  'learn.try.start': 'Start free with Google',
+  'learn.try.pricing': 'See pricing',
+  // the guides, in reading order (their names are the crumbs too)
+  'learn.guide.tutorial': 'Tutorial',
+  'learn.guide.tutorialBlurb': 'From an empty page to a short track: sounds, rests, layers, notes, scales, tempo and effects.',
+  'learn.guide.drums': 'Drum patterns',
+  'learn.guide.drumsBlurb': 'Kicks, snares and hats in mini-notation: house, rock, boom bap, breakbeats, Euclidean rhythms and fills.',
+  'learn.guide.cheatSheet': 'Cheat sheet',
+  'learn.guide.cheatSheetBlurb': 'Every symbol of mini-notation and the functions you use most, on one page.',
+  'learn.guide.examples': 'Example tracks',
+  'learn.guide.examplesBlurb': 'Five complete tracks with their code and notes on how each one works.',
+  // code blocks and Listen buttons (landing/learn/Code.tsx, listen.ts)
+  'learn.listen': 'Listen',
+  'learn.stop': 'Stop',
+  'learn.listenTo': 'Listen: {name}',
+  'learn.stopName': 'Stop: {name}',
+  'learn.musicCode': 'Music code',
+  // the box under an example (landing/learn/ChangeExample.tsx): its line, what the changed track is called when the example has
+  // no name of its own, said to a screen reader when it is made, and when it cannot be made now
+  // the guides' live editor (landing/learn/LiveEditor.tsx)
+  'learn.live.title': 'Your code',
+  'learn.live.starter': 'Change this beat',
+  'learn.live.change': 'Change it',
+  'learn.live.hint': 'Or press Edit on any example, or tap its code. It opens here.',
+  'learn.live.saved': 'Your code from last time',
+  'learn.live.openSaved': 'Open',
+  'learn.live.loading': 'Opening the editor…',
+  'learn.live.notLoaded': 'The editor did not load. Check your connection and try again.',
+  'learn.live.edit': 'Edit',
+  'learn.live.editName': 'Edit: {name}',
+  'learn.live.editThis': 'Edit this code',
+  'learn.live.addName': 'Add {name} to the end of your code',
+  'learn.live.play': 'Play',
+  'learn.live.playName': 'Play your code',
+  'learn.live.stopName': 'Stop your code',
+  'learn.live.fold': 'Fold the editor',
+  'learn.live.unfold': 'Open the editor',
+  'learn.live.wrongLine': 'Something is wrong on line {line}.',
+  'learn.live.wrong': 'Something is wrong in the code. The details:',
+  'learn.live.stillPlays': 'You still hear the last version that worked.',
+  'learn.live.noSound': 'There is no sound called {name}. Check the spelling.',
+  'learn.live.stopped': 'The code took too long, so it was stopped. Change it and press Play.',
+  'learn.live.notKept': 'This browser does not keep your code. Copy it before you leave the page.',
+  'learn.live.go': 'Keep going in Shawarma',
+  'learn.live.back': 'Bring back my code',
+  'learn.live.notHere': 'Your code from the guide is not in this browser. Go back to the browser where you typed it: it is still there.',
+  'learn.change.title': 'Change this beat by asking',
+  'learn.change.guideBeat': 'Beat from the guides',
+  'learn.change.done': 'Your changed track is ready.',
+  'learn.change.gone': 'The free change is not available right now. Open this beat in Shawarma and ask there: {changes} free changes a week.',
+  'learn.openIn': 'Open in Shawarma',
+  // the cheat sheet's table (landing/learn/CheatSheet.tsx)
+  'learn.cheat.sounds': 'Sound names',
+  'learn.cheat.youWrite': 'You write',
+  'learn.cheat.does': 'What it does',
+  // the examples page (landing/learn/Examples.tsx)
+  'learn.examples.crumb': 'Examples',
+  'learn.examples.toc': 'Tracks on this page',
+  'learn.examples.listenFor': 'What to listen for',
+  'learn.examples.askFor': 'Things to ask for',
+  // the chat commands page (landing/learn/ChatCommands.tsx, seo/commandsList.ts)
+  'learn.commands.example': 'e.g. {example}',
+  'learn.commands.instant': 'Instant; doesn’t count as a change.',
+  'learn.commands.reply': 'Counts toward your changes in the chat.',
+  'learn.commands.failed': 'The commands could not be loaded. Reload the page, or type / in the app to see them.',
+  // the markdown copy of a page (seo/markdown.ts): its last line
+  'learn.md.page': 'The page: {url}',
+} as const;

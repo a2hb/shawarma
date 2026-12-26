@@ -1,0 +1,66 @@
+/* The guides' live editor (liveCode.ts, LiveEditor.tsx). From 1100 px: a column beside the text, in view while the text
+   scrolls, so the text never moves. Below that: a sheet at the bottom of the screen, folded to a bar. */
+.ld-live-btn { flex: none; }
+.ld-live-icon { flex: none; }
+.ld-live-word { min-width: 0; }
+.ld-live-word::after { content: attr(data-label); }
+.ld-learn:has([data-live-edit]) .ld-codefig pre.ld-code, .ld-sheet tr:has([data-live-edit]) td:first-child code { cursor: pointer; }
+.ld-sheet-listen { white-space: nowrap; }
+.ld-sheet-acts { display: inline-flex; gap: var(--sp-1); justify-content: flex-end; }
+.ld-sheet tr:has([data-live-edit]) td.ld-sheet-listen { width: calc(3 * var(--sz-8) + 2 * var(--sp-1)); text-align: end; }
+
+.ld-live { box-sizing: border-box; display: flex; flex-direction: column; background: var(--raised); color: var(--ld-ink); outline: none; }
+.ld-guide .ld-live p { margin: 0; }
+.ld-live-in, .ld-live-body { display: flex; flex-direction: column; min-height: 0; }
+.ld-live-body[hidden] { display: none; }
+.ld-live-head { display: flex; align-items: center; gap: var(--sp-3); }
+.ld-live .ld-live-title { flex: 1; min-width: 0; color: var(--ld-ink); font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--ui); }
+.ld-live .ld-live-hint { color: var(--ld-dim); font-size: var(--fs-md); line-height: var(--lh-normal); }
+.ld-live-play { flex: none; }
+.ld-live [aria-disabled='true'] { opacity: var(--op-disabled); cursor: default; }
+.ld-live-peek { direction: ltr; margin: 0; max-height: var(--sz-24); overflow: hidden; color: var(--ld-dim); font: var(--fs-sm)/var(--lh-loose) var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ld-live .ld-live-starter { max-height: none; padding: var(--sp-3); border-radius: var(--r-md); background: var(--ld-panel); color: var(--ld-ink); }
+.ld-live .editor { min-height: var(--sz-24); overflow: auto; margin-block: var(--sp-3); border-radius: var(--r-md); background: var(--ld-panel); font: var(--fs-md)/var(--lh-loose) var(--mono); direction: ltr; }
+.ld-live .editor .cm-content { padding-block: var(--sp-3); }
+.ld-live .editor .cm-gutters { background: transparent !important; }
+/* Play is over the code already: no second one in the line */
+.ld-live .editor .cm-section-widget { display: none; }
+.ld-live .editor :is(.cm-editor, .cm-content) { outline: none !important; }
+.ld-live .editor:has(.cm-focused) { outline: var(--focus-ring); outline-offset: calc(-1 * var(--bw-2)); }
+.ld-live-trouble { display: flex; flex-direction: column; gap: var(--sp-1); }
+.ld-live-trouble:not(:empty) { margin-bottom: var(--sp-3); }
+.ld-live-trouble p { color: var(--err); font-size: var(--fs-md); line-height: var(--lh-normal); }
+.ld-guide .ld-live-trouble code { direction: ltr; color: var(--ld-dim); font: var(--fs-sm)/var(--lh-normal) var(--mono); }
+.ld-live-foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ld-live-foot .ld-pill { flex: 1 1 auto; border: 0; cursor: pointer; }
+
+@media (min-width: 1100px) {
+  .ld-guide:has([data-live-edit]) { position: relative; --ld-live-w: var(--sz-90); }
+  /* the text gives the column its room from the start, so nothing moves when the editor comes */
+  .ld-guide:has([data-live-edit]) > :not(.ld-live-col) { max-width: min(var(--sz-190), calc(100% - var(--ld-live-w) - var(--sp-10))) !important; }
+  .ld-live-col { position: absolute; inset-block: var(--sp-10) 0; inset-inline-end: var(--sp-8); width: var(--ld-live-w); max-width: none; }
+  .ld-live { position: sticky; top: var(--sp-6); gap: var(--sp-3); max-height: calc(100vh - 2 * var(--sp-6)); padding: var(--sp-4); border-radius: var(--r-2xl); box-shadow: inset 0 0 0 var(--bw) var(--ld-hair); }
+  .ld-live .editor { max-height: 50vh; }
+  .ld-live-fold { display: none; }
+}
+
+@media not all and (min-width: 1100px) {
+  .ld-live-col { position: fixed; inset-inline: 0; bottom: 0; z-index: var(--z-raised); max-width: none !important; }
+  .ld-live-col:has([data-state='hint']) { display: none; }
+  .landing:has(.ld-live:not([data-state='hint'])) { padding-bottom: var(--ld-live-h, var(--sz-16)); }
+  .ld-live { gap: var(--sp-2); margin-bottom: var(--ld-live-kb, 0); max-height: calc(var(--ld-live-vh, 100vh) * .6); overflow: auto; padding-block: var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom)); padding-inline: var(--sp-5);
+    border-start-start-radius: var(--r-2xl); border-start-end-radius: var(--r-2xl); box-shadow: var(--shadow-lg), 0 0 0 var(--bw) var(--ld-hair); }
+  .ld-live[data-state='saved'] { flex-direction: row; align-items: center; }
+  .ld-live[data-state='saved'] .ld-live-peek { display: none; }
+  .ld-live[data-state='bar'] .ld-live-fold svg { transform: rotate(180deg); }
+  .ld-live .editor { max-height: calc(var(--ld-live-vh, 100vh) * .3); }
+}
+
+/* a row of the cheat sheet on a phone: its buttons in a column of 44 px beside the words */
+@media (max-width: 560px) {
+  .ld-sheet tr:has([data-live-edit]) td.ld-sheet-listen { width: auto !important; }
+  .ld-sheet tr:has([data-live-edit]) td:not(.ld-sheet-listen) { padding-inline-end: calc(2 * var(--control-touch) + var(--sp-4)); }
+  .ld-sheet tr:has([data-live-add]) { min-height: calc(2 * var(--control-touch) + var(--sp-1)); }
+  .ld-sheet-acts { flex-wrap: wrap; width: calc(2 * var(--control-touch) + var(--sp-1)); }
+}
+@media (pointer: coarse) { .landing .ld-live-foot .ld-pill { min-height: var(--control-touch); } }

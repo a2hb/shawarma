@@ -1,0 +1,39 @@
+/* "Pass the track", the maker's side: the card in the chat, the two versions side by side in the laptop's Track
+   panel, and the bar on a phone's message box. */
+.friend-line { margin-block-start: var(--sp-2); }
+.back-card .track-card-text span b { color: var(--ok); font-weight: var(--fw-medium); }
+.friend-list { display: flex; flex-direction: column; gap: var(--sp-1-5); margin: 0; padding: 0; list-style: none; }
+.friend-list .btn { width: 100%; height: auto; min-height: var(--control-touch); justify-content: flex-start; gap: var(--sp-2); padding: var(--sp-1-5) var(--sp-3-5); text-align: start; white-space: normal; }
+.friend-list .btn strong { flex: none; font-weight: var(--fw-medium); }
+.friend-list .btn span { min-width: 0; color: var(--text-dim); font-size: var(--fs-sm); }
+.friend-list .btn[aria-pressed='true'] { box-shadow: inset 0 0 0 var(--bw-2) var(--text); }
+.friend-more { color: var(--text-faint); font-size: var(--fs-sm); }
+.friend-done .link-button { min-height: var(--control-touch); }
+.friend-quiet { display: flex; gap: var(--sp-4); margin: 0; color: var(--text-faint); font-size: var(--fs-sm); }
+.friend-quiet .link-button { min-height: var(--sz-8); }
+.app.phone .friend-bar .friend-quiet { justify-content: center; margin-block-start: var(--sp-1); grid-column: 1 / -1; }
+.app.phone .friend-bar .friend-quiet .link-button { min-height: var(--control-touch); padding-inline: var(--sp-2); }
+
+.side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.ver { --head-w: var(--sz-16); display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; padding: var(--sp-4); border-radius: var(--r-2xl); background: var(--raised); box-shadow: 0 0 0 var(--bw) var(--line); }
+.ver.on { box-shadow: 0 0 0 var(--bw-2) var(--text); }
+.ver-head { display: flex; align-items: center; gap: var(--sp-3); }
+.ver-head .player-play { flex: none; width: var(--sz-10); height: var(--sz-10); }
+.ver-head .player-play svg { width: var(--sz-4); height: var(--sz-4); }
+.ver-head div { display: flex; flex-direction: column; min-width: 0; }
+.ver-head strong { font: var(--fw-semibold) var(--fs-lg)/var(--lh-snug) var(--ui); }
+.ver-head span { color: var(--text-faint); font-size: var(--fs-sm); }
+.ver .song-parts { margin: 0; padding: 0; border: 0; background: transparent; }
+.ver .player-track { height: var(--sz-8); }
+.friend-choice { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-xl); background: var(--sunken); }
+.friend-choice-text { display: flex; flex-direction: column; gap: var(--sp-1); }
+.friend-choice-text strong { font: var(--fw-semibold) var(--fs-md)/var(--lh-snug) var(--ui); }
+.friend-choice-text span { color: var(--text-dim); font-size: var(--fs-sm); }
+@media (max-width: 1100px) { .side { grid-template-columns: minmax(0, 1fr); } }
+
+@container work (max-width: 640px) { .side { grid-template-columns: minmax(0, 1fr); } }
+
+/* a track in My tracks with a version from a friend not seen yet */
+.friend-dot { flex: none; display: inline-block; width: var(--sz-2); height: var(--sz-2); margin-inline-start: var(--sp-1-5); border-radius: var(--r-pill); background: var(--ok); vertical-align: middle; }
+/* Code view: the choice alone, over the code (the pictures are in the Player view) */
+.code-tab > .friend-choice { flex: none; margin: var(--sp-3) var(--sp-4) var(--sp-2); }

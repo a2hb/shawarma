@@ -1,0 +1,41 @@
+/* "A track for someone" inside the question screen's For someone card (someone/SomeonePanel.tsx): a progress bar,
+   the step count, the answers given as chips, big boxes to tap. The panel's box is projects/start.css .ask-panel.
+   Tokens only (tokens.test.ts). */
+
+.someone-progress { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-2); }
+.someone-progress span { height: var(--sz-1); border-radius: var(--r-pill); background: var(--sunken); }
+.someone-progress span.on { background: var(--brand-ember); }
+.someone-count { margin: 0; color: var(--text-dim); font: var(--fs-sm)/var(--lh-snug) var(--ui); }
+.someone-answers { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.someone-answer { display: inline-flex; align-items: center; gap: var(--sp-1-5); min-height: var(--control-md); padding: 0 var(--sp-3-5); border: 0; border-radius: var(--r-pill);
+  background: var(--sunken); color: var(--text); font: var(--fw-medium) var(--fs-md)/var(--lh-none) var(--ui); cursor: pointer; }
+.someone-answer .ic { width: var(--sz-4); height: var(--sz-4); color: var(--brand-ember); }
+.someone-answer:disabled { opacity: var(--op-disabled); cursor: default; }
+.someone-answer:focus-visible { outline: var(--focus-ring); outline-offset: var(--sp-0-5); }
+.someone-step { display: flex; flex-direction: column; gap: var(--sp-3); }
+.someone-q { margin: var(--sp-2) 0 0; font: var(--fw-bold) var(--fs-2xl)/var(--lh-tight) var(--ui); letter-spacing: var(--ls-tight); }
+
+/* the big boxes: four across on a laptop, two across on a phone */
+.someone-boxes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
+.someone-box { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--sp-1); min-width: 0; min-height: var(--sz-16); padding: var(--sp-3) var(--sp-4);
+  border: 0; border-radius: var(--r-xl); background: var(--raised); color: var(--text); box-shadow: inset 0 0 0 var(--bw) var(--line); text-align: start; font: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; }
+.someone-box:hover:not(:disabled):not([aria-pressed='true']) { box-shadow: inset 0 0 0 var(--bw) var(--line-strong); }
+.someone-box[aria-pressed='true'] { background: var(--tint-err); box-shadow: inset 0 0 0 var(--bw-2) var(--brand-ember); }
+.someone-box:disabled { opacity: var(--op-disabled); cursor: default; }
+.someone-box:focus-visible { outline: var(--focus-ring); outline-offset: var(--sp-0-5); }
+.someone-box-name { font: var(--fw-semibold) var(--fs-lg)/var(--lh-tight) var(--ui); }
+.someone-box-hint { color: var(--text-dim); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+.someone-boxes.with-hint .someone-box { min-height: var(--sz-18); }
+
+.someone-alert { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2-5); padding: var(--sp-3-5) var(--sp-4); border-radius: var(--r-xl); background: var(--sidebar);
+  font-size: var(--fs-md); line-height: var(--lh-normal); }
+.someone-alert p { margin: 0; }
+
+.start-phone .someone-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.start-phone .someone-box { min-height: var(--sz-13); padding: var(--sp-2) var(--sp-3); }
+.start-phone .someone-boxes.with-hint .someone-box { min-height: var(--sz-16); }
+.start-phone .someone-q { margin: 0; font-size: var(--fs-xl); }
+@media (max-width: 860px) {
+  .start-page:not(.start-phone) .someone-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,184 @@
+/* The player (Show code off): an audio player with the song's parts as track lanes. Values from tokens.css. */
+.player { --head-w: var(--sz-40); flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--sp-6); padding: var(--sp-8) var(--sp-6) var(--sp-6); background: var(--bg); }
+.player-head { display: flex; align-items: center; gap: var(--sp-5); }
+.player-play { flex: none; width: var(--sz-14); height: var(--sz-14); border: 0; border-radius: var(--r-pill); display: grid; place-items: center; cursor: pointer;
+  background: var(--play-bg); color: var(--play-ink); transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
+.player-play:hover { background: var(--play-bg-hover); }
+.player-play:active { transform: scale(0.96); }
+.player-play:focus-visible { outline: var(--focus-ring); outline-offset: var(--sp-1); }
+/* the track's orb around Play: as big as the window's height leaves room for */
+.player-head > .t-orb { --orb-size: clamp(var(--sz-24), 19svh, var(--sz-45)); }
+.player-title { min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+.player-album { color: var(--text-dim); font: var(--fw-medium) var(--fs-xs)/var(--lh-tight) var(--ui); }
+.player-title h2 { margin: 0; font: var(--fw-bold) var(--fs-3xl)/var(--lh-tight) var(--ui); letter-spacing: var(--ls-tight); overflow-wrap: anywhere; }
+.player-meta { display: flex; gap: var(--sp-3); color: var(--text-dim); font: var(--fs-sm)/var(--lh-tight) var(--ui); font-variant-numeric: tabular-nums; }
+.player-meta > * { white-space: nowrap; }
+
+/* the arrangement: a ruler of sections, then one lane per part; the playhead runs over both. Time runs left to right
+   in every language, so it stays left to right on Arabic pages too (as the seek line and the song's picture) */
+.player-arrange { direction: ltr; position: relative; display: flex; flex-direction: column; gap: var(--sp-1); }
+.player-row { display: grid; grid-template-columns: var(--head-w) minmax(0, 1fr); align-items: center; gap: var(--sp-3); }
+.player-row-head { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; }
+.player-track { position: relative; height: var(--sz-10); border-radius: var(--r-sm); background: var(--sunken); }
+.player-ruler .player-track { height: var(--sz-8); background: transparent; }
+.player-ruler-label { color: var(--text-faint); font: var(--fw-medium) var(--fs-xs)/var(--lh-tight) var(--ui); }
+.player-section { position: absolute; top: 0; bottom: 0; padding: 0 var(--sp-2); border: 0; border-left: var(--bw) solid var(--line); background: transparent; color: var(--text-dim);
+  font: var(--fw-medium) var(--fs-xs)/var(--lh-none) var(--ui); text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+/* its name (SectionName.tsx) on one line in the middle; a place too narrow for three letters and "…" shows none: the name
+   then wraps under the ::before, which is as tall as the place, and is cut */
+.player-section:has(> .section-name) { display: flex; flex-wrap: wrap; align-content: flex-start; }
+.player-section:has(> .section-name)::before { content: ''; height: 100%; }
+.section-name { flex: 1 1 0; align-self: center; min-width: calc(min(3, var(--letters)) * 1ch); overflow: hidden; text-overflow: ellipsis; line-height: var(--lh-tight); }
+.player-section:first-child { border-left-color: transparent; }
+.player-section:hover { color: var(--text); background: var(--hover); border-radius: var(--r-xs); }
+.player-section[aria-current='true'] { color: var(--text); }
+.player-lanes { display: flex; flex-direction: column; gap: var(--sp-1); }
+.player-lane-name { flex: 1; min-width: 0; font: var(--fw-medium) var(--fs-sm)/var(--lh-tight) var(--ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player-ms { flex: none; width: var(--sz-6); height: var(--sz-6); border: 0; border-radius: var(--r-xs); background: transparent; box-shadow: inset 0 0 0 var(--bw) var(--line);
+  color: var(--text-dim); font: var(--fw-semibold) var(--fs-2xs)/var(--lh-none) var(--ui); cursor: pointer; }
+.player-ms:hover { color: var(--text); box-shadow: inset 0 0 0 var(--bw) var(--line-strong); }
+.player-ms[aria-pressed='true'] { background: var(--text); color: var(--bg); box-shadow: none; }
+.player-ms.solo[aria-pressed='true'] { background: var(--warn); color: var(--accent-ink); }
+.player-block { position: absolute; top: var(--sp-1); bottom: var(--sp-1); margin: 0 var(--sp-0-5); border-radius: var(--r-xs);
+  background: color-mix(in srgb, var(--lane) 22%, transparent); box-shadow: inset 0 0 0 var(--bw) color-mix(in srgb, var(--lane) 70%, transparent);
+  transition: opacity var(--dur-fast) var(--ease-out); }
+.player-block-whole { left: 0; right: 0; }
+.player-lane.quiet .player-lane-name { color: var(--text-faint); }
+.player-lane.quiet .player-block { background: transparent; box-shadow: inset 0 0 0 var(--bw) var(--line); }
+.player-playhead { position: absolute; top: 0; bottom: 0; width: var(--bw-2); margin-left: calc(-1 * var(--bw));
+  left: calc(var(--head-w) + var(--sp-3) + (100% - var(--head-w) - var(--sp-3)) * var(--at)); background: var(--text); pointer-events: none; border-radius: var(--r-pill); }
+.player-note { color: var(--text-dim); font: var(--fs-sm)/var(--lh-snug) var(--ui); }
+
+/* a proposed change drawn in the lanes: quiet marks on what it adds, changes and takes out */
+/* the mark sits in the lane, at its right end, so the part's name keeps its room */
+.player-badge { position: absolute; z-index: var(--z-base); inset-inline-end: var(--sp-1-5); top: 50%; transform: translateY(-50%); padding: var(--sp-0-5) var(--sp-1-5); border-radius: var(--r-pill); background: var(--bg); box-shadow: inset 0 0 0 var(--bw) var(--line-strong); pointer-events: none;
+  color: var(--text-dim); font: var(--fw-medium) var(--fs-2xs)/var(--lh-none) var(--ui); }
+.player-lane.is-new .player-track, .player-lane.is-changed .player-track { box-shadow: inset 0 0 0 var(--bw) var(--line-strong); }
+.player-lane.is-new .player-badge { color: var(--text); }
+.player-lane.is-removed .player-lane-name { color: var(--text-faint); text-decoration: line-through; }
+.player-lane.is-removed .player-track { background: transparent; box-shadow: inset 0 0 0 var(--bw) var(--line); }
+.player-section.is-new { color: var(--text); box-shadow: inset 0 0 0 var(--bw) var(--line-strong); border-radius: var(--r-xs); }
+
+/* a change to decide on, at the foot of the player */
+/* Shawarma's change stays on screen at the foot of the player, however many parts push the lanes down */
+.player-change { position: sticky; bottom: 0; z-index: var(--z-raised); display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap; padding: var(--sp-4);
+  border-radius: var(--r-lg); background: var(--sidebar); box-shadow: var(--shadow-md); }
+.player-change-text { flex: 1 1 var(--sz-65); min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+.player-change-text strong { font: var(--fw-semibold) var(--fs-md)/var(--lh-snug) var(--ui); }
+.player-change-text span { color: var(--text-dim); font-size: var(--fs-sm); }
+.player-change-actions { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+/* the one review bar (ChangeStrip): Before / After, Undo, Try another. No Keep: the change is kept by itself */
+/* its four controls stay on the text's line in the player's panel (the text gives way first) */
+.player-change.review-bar .player-change-text { flex-basis: var(--sz-40); }
+.player-change-text span.review-kept { color: var(--ok); font-weight: var(--fw-medium); font-size: inherit; }
+/* Code view: the bar sits over the code, where the editor's own review bar was */
+.code-tab > .player-change { position: static; flex: none; margin: var(--sp-3) var(--sp-4) var(--sp-2); }
+
+@media (prefers-reduced-motion: reduce) { .player-play, .player-block { transition: none; } }
+
+/* the first sign-in's choice: code or player */
+.view-choice-options { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.view-choice-option { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1-5); padding: var(--sp-3-5); border: var(--bw) solid var(--line); border-radius: var(--r-lg);
+  background: var(--raised); color: var(--text); text-align: start; cursor: pointer; font: var(--fw-regular) var(--fs-sm)/var(--lh-snug) var(--ui); }
+.view-choice-option:hover { border-color: var(--text); }
+.view-choice-option strong { font: var(--fw-semibold) var(--fs-lg)/var(--lh-tight) var(--ui); margin-top: var(--sp-1-5); }
+.view-choice-option > span:last-child { color: var(--text-dim); }
+.view-choice-pic { width: 100%; height: var(--sz-21); border-radius: var(--r-md); background: var(--sidebar); display: flex; padding: var(--sp-3); gap: var(--sp-1-5); }
+.player-pic { align-items: flex-end; }
+.player-pic i { width: var(--sz-7); height: var(--sz-7); border-radius: 50%; background: var(--accent); margin-inline-end: var(--sp-1-5); }
+.player-pic b { flex: 1; height: var(--sz-6-5); border-radius: var(--r-sm); background: var(--raised); border: var(--bw) solid var(--line); }
+.code-pic { flex-direction: column; justify-content: center; }
+.code-pic b { height: var(--sz-1-5); border-radius: var(--r-xs); background: var(--text-faint); opacity: var(--op-muted); }
+.code-pic b:nth-child(1) { width: 40%; } .code-pic b:nth-child(2) { width: 75%; } .code-pic b:nth-child(3) { width: 60%; } .code-pic b:nth-child(4) { width: 30%; }
+@media (max-width: 560px) { .view-choice-options { grid-template-columns: 1fr; } }
+
+/* Show code off: the code tab holds only the player (the editor stays mounted, hidden), and "Music for my video"'s card above it */
+.code-tab.player-mode > :not(.player, .vf-card) { display: none !important; }
+/* the player fills the tab and does not scroll inside the page: the parts' rows shrink to fit it (down to one line of
+   text, never less: names were printed over each other; a part's full name shows on hover), so the change at its foot is always on screen. Only a window too small even for
+   the thinnest rows scrolls (never a part cut off under the change) */
+.code-tab > .player { --lane-min: var(--sz-4-5); flex: 1 1 0; min-height: 0; }
+.code-tab > .player > * { flex: none; }
+/* --lanes: how many rows there are (PlayerView). What holds them never gets smaller than they are together */
+.code-tab > .player > .player-arrange { --lanes-min: calc(var(--lanes) * (var(--lane-min) + var(--sp-0-5))); flex: 0 1 auto; min-height: var(--lanes-min); }
+.code-tab > .player > .player-arrange:has(> .player-ruler) { min-height: calc(var(--lanes-min) + var(--sz-8) + var(--sp-1)); }
+.code-tab > .player .player-ruler { flex: none; }
+.code-tab > .player .player-lanes { flex: 0 1 auto; min-height: var(--lanes-min); gap: var(--sp-0-5); }
+/* many parts on a small laptop: the air around them goes before their rows do */
+@container work (max-height: 860px) {
+  .code-tab > .player:has(.player-lane:nth-child(12)) { gap: var(--sp-3); padding-block: var(--sp-4); }
+  .code-tab > .player:has(.player-lane:nth-child(12)) .player-seek { margin-block: 0; }
+  .code-tab > .player:has(.player-lane:nth-child(12)) h2 { font-size: var(--fs-xl); }
+  /* and the rings around Play: the button alone, as before */
+  .code-tab > .player.is-full .t-orb { --orb-size: var(--sz-14); }
+  .code-tab > .player.is-full .t-orb > svg { display: none; }
+  .code-tab > .player.is-full .t-orb > .player-play::before { inset: 0; }
+  .code-tab > .player.is-full .t-orb > .player-play svg { width: var(--sz-5); height: var(--sz-5); }
+}
+.code-tab > .player .player-lane { flex: 1 1 var(--sz-10); min-height: var(--lane-min); max-height: var(--sz-10); align-items: stretch; }
+.code-tab > .player .player-lane .player-row-head { min-height: 0; }
+.code-tab > .player .player-lane .player-track { height: auto; }
+.code-tab > .player .player-lane .player-ms { height: auto; max-height: var(--sz-6); align-self: center; aspect-ratio: 1; min-height: 0; }
+
+/* the seek line under the title: drag or click to play from that bar (the times either side) */
+.player-seek { direction: ltr; display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-5) 0 var(--sp-2); }
+.player-seek-time { flex: none; min-width: var(--sz-9); color: var(--text-dim); font: var(--fw-medium) var(--fs-xs)/var(--lh-none) var(--ui); font-variant-numeric: tabular-nums; }
+.player-seek-time:last-child { text-align: right; }
+.player-seek-track { position: relative; flex: 1; display: flex; align-items: center; }
+:is(.player-seek-input, .tap-level-input) { width: 100%; height: var(--sz-5); margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+:is(.player-seek-input, .tap-level-input)::-webkit-slider-runnable-track { height: var(--sp-1-5); border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--seek-fill, var(--text)) calc(var(--seek) * 100%), var(--line-strong) calc(var(--seek) * 100%)); }
+:is(.player-seek-input, .tap-level-input)::-moz-range-track { height: var(--sp-1-5); border-radius: var(--r-pill); background: var(--line-strong); }
+:is(.player-seek-input, .tap-level-input)::-moz-range-progress { height: var(--sp-1-5); border-radius: var(--r-pill); background: var(--seek-fill, var(--text)); }
+:is(.player-seek-input, .tap-level-input)::-webkit-slider-thumb { -webkit-appearance: none; width: var(--sz-4); height: var(--sz-4); margin-top: calc((var(--sp-1-5) - var(--sz-4)) / 2);
+  border: 0; border-radius: 50%; background: var(--seek-fill, var(--text)); box-shadow: var(--shadow-md); }
+:is(.player-seek-input, .tap-level-input)::-moz-range-thumb { width: var(--sz-4); height: var(--sz-4); border: 0; border-radius: 50%; background: var(--seek-fill, var(--text)); box-shadow: var(--shadow-md); }
+:is(.player-seek-input, .tap-level-input):focus-visible { outline: var(--focus-ring); outline-offset: var(--sp-1); border-radius: var(--r-pill); }
+.player-seek-input { --seek-fill: var(--brand-ember); }
+.player-seek-tip { position: absolute; bottom: calc(100% + var(--sp-2)); left: calc(var(--x) * 100%); transform: translateX(-50%); padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-sm); background: var(--raised); box-shadow: var(--shadow-md); color: var(--text); white-space: nowrap; pointer-events: none;
+  font: var(--fw-semibold) var(--fs-2xs)/var(--lh-none) var(--ui); }
+
+/* a phone's track sheet (list): the title, Play with the seek line, then the parts as rows, sound first, with Mute and
+   Solo in words; the sheet scrolls, never the player inside it */
+.player.player-list { flex: none; overflow: visible; gap: 0; padding: 0; background: transparent; }
+.player-list .player-title h2 { font: var(--fw-semibold) var(--fs-2xl)/var(--lh-tight) var(--ui); }
+.player-list .player-meta { gap: var(--sp-1); margin: var(--sp-1) 0 0; color: var(--text-faint); }
+.player-list .player-meta span + span::before { content: '·'; margin-inline-end: var(--sp-1); }
+.player-list .player-seek { margin: var(--sp-5) 0 var(--sp-6); }
+.player-list .player-play { width: var(--sz-12); height: var(--sz-12); }
+.player-list .player-seek-time { min-width: 0; color: var(--text-faint); font: var(--fs-sm)/var(--lh-none) var(--ui); white-space: nowrap; }
+.player-list .player-ruler-label { margin: 0 0 var(--sp-1); font: var(--fs-sm)/var(--lh-tight) var(--ui); }
+.player-list .player-lanes { gap: 0; }
+.player-list .player-lane { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--control-touch); padding-block: var(--sp-1); }
+.player-list .player-lane-name { flex: 1; min-width: 0; overflow: visible; white-space: normal; overflow-wrap: anywhere; font: var(--fw-regular) var(--fs-lg)/var(--lh-snug) var(--ui); }
+.player-list .player-lane-what { color: var(--text-faint); }
+.player-list .player-lane.quiet .player-lane-name { color: var(--text-faint); text-decoration: line-through; }
+.player-list .player-ms, .player-list .player-ms.solo { flex: none; width: auto; height: var(--sz-8); padding: 0 var(--sp-2-5); border-radius: var(--r-pill); box-shadow: none;
+  color: var(--text-dim); font: var(--fw-regular) var(--fs-sm)/var(--lh-none) var(--ui); }
+.player-list .player-ms[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); }
+.player-list .player-note { margin: var(--sp-4) 0 0; }
+
+/* a laptop's player: no text under 14 px; a part's name is a button that picks the part, and the picked part shows
+   Mute and Only this in words (a part muted or alone keeps them, so it can be heard again) */
+.player:not(.player-list) { --head-w: var(--sz-55); }
+.player:not(.player-list) .player-album,
+.player:not(.player-list) .player-meta,
+.player:not(.player-list) .player-ruler-label,
+.player:not(.player-list) .player-section,
+.player:not(.player-list) .player-seek-time,
+.player:not(.player-list) .player-note { font-size: var(--fs-md); }
+.player:not(.player-list) .player-ruler-label { color: var(--text-dim); }
+.player-lane-pick { padding: 0; border: 0; background: transparent; color: var(--text); text-align: start; cursor: pointer; font: var(--fw-medium) var(--fs-md)/var(--lh-tight) var(--ui); }
+.player-lane-pick:hover { text-decoration: underline; text-underline-offset: var(--sp-1); }
+.player-lane-pick:focus-visible { outline: var(--focus-ring); outline-offset: var(--sp-0-5); border-radius: var(--r-xs); }
+.player:not(.player-list) .player-lane { cursor: pointer; }
+.player:not(.player-list) .player-ms { width: auto; height: var(--sz-7); padding: 0 var(--sp-2-5); border-radius: var(--r-pill); font: var(--fw-regular) var(--fs-md)/var(--lh-none) var(--ui); color: var(--text); }
+.code-tab > .player:not(.player-list) .player-lane .player-ms { aspect-ratio: auto; height: var(--sz-7); max-height: 100%; }
+.player:not(.player-list) .player-ms[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); }
+.player:not(.player-list) .player-ms.solo[aria-pressed='true'] { background: var(--warn); color: var(--accent-ink); }
+@container work (max-width: 640px) { .player:not(.player-list) { --head-w: var(--sz-45); } }
+/* a wide panel has the room for a part's whole name */
+@container work (min-width: 1100px) { .player:not(.player-list) { --head-w: var(--sz-80); } }
+/* the air under the change's bar is the panel's: no part's row shows through it (a shadow: it adds nothing to the scroll) */
+.code-tab > .player > .player-change::after { content: ''; position: absolute; inset-inline: 0; inset-block-end: 0; height: var(--sp-4); box-shadow: 0 var(--sp-4) 0 0 var(--bg); pointer-events: none; }

@@ -1,0 +1,39 @@
+/* Settings dialog: section tabs over a scrolling body */
+.modal { max-height: 84vh; }
+.settings-nav { display: flex; gap: var(--sp-0-5); padding: var(--sp-1); margin-top: calc(-1 * var(--sp-1-5)); border-radius: var(--r-pill); background: var(--sidebar); align-self: flex-start; }
+.settings-tab { height: var(--sz-7-5); padding: 0 var(--sp-4); border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text-dim); font: var(--fw-medium) var(--fs-md)/var(--lh-none) var(--ui); cursor: pointer; }
+.settings-tab:hover { color: var(--text); }
+.settings-tab.on { background: var(--raised); color: var(--text); box-shadow: var(--shadow-sm); }
+.settings-body { min-height: 0; overflow: auto; margin: calc(-1 * var(--sp-1)) calc(-1 * var(--sp-1-5)) 0; padding: var(--sp-1) var(--sp-1-5) var(--sp-0-5); }
+.settings-panel { display: flex; flex-direction: column; gap: var(--sp-5); }
+.settings-panel[hidden] { display: none; }
+
+.settings-grid { display: flex; flex-direction: column; gap: var(--sp-5); align-items: stretch; }
+.settings-field { display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; border: 0; margin: 0; padding: 0; min-width: 0; }
+.settings-field legend, .settings-label { padding: 0; margin-bottom: 0; font: var(--fw-medium) var(--fs-md)/var(--lh-tight) var(--ui); color: var(--text); }
+.settings-field legend { margin-bottom: var(--sp-2); }
+.settings-checks { gap: var(--sp-2-5); }
+.settings-check { font-size: var(--fs-md); align-self: stretch; }
+.settings-hint { font-size: var(--fs-sm); line-height: var(--lh-normal); }
+.settings-hint kbd { font-size: var(--fs-2xs); }
+.settings-reset { align-self: flex-start; }
+.settings-warning { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-xl); background: var(--sidebar); color: var(--text); font-size: var(--fs-sm); line-height: var(--lh-normal); }
+.settings-field .row { display: flex; align-items: center; gap: var(--sp-1-5); }
+.modal input.font-size { width: var(--sz-21); text-align: center; -moz-appearance: textfield; }
+.modal input.font-size::-webkit-inner-spin-button, .modal input.font-size::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.modal select { height: var(--sz-9); min-width: var(--sz-50); max-width: 100%; padding: 0 var(--sp-3-5); border: var(--bw) solid var(--line); border-radius: var(--r-pill); background: var(--raised); color: var(--text); font: var(--fs-sm) var(--ui); }
+/* Safari draws its own square box: ours, with our arrow */
+.modal select { appearance: none; -webkit-appearance: none; padding-inline-end: var(--sp-8); background-image: linear-gradient(45deg, transparent 50%, var(--text-dim) 50%), linear-gradient(-45deg, transparent 50%, var(--text-dim) 50%); background-position: calc(100% - var(--sp-4)) 50%, calc(100% - var(--sp-3)) 50%; background-size: var(--sp-1) var(--sp-1); background-repeat: no-repeat; }
+:root[dir='rtl'] .modal select { background-position: var(--sp-3) 50%, var(--sp-4) 50%; }
+.modal select:focus-visible { outline: var(--bw-2) solid var(--text); outline-offset: var(--sp-px); }
+
+
+/* Learning: the remembered choices */
+.learning-row { align-items: center; gap: var(--sp-2); }
+.learning-list { list-style: none; margin: var(--sp-1) 0 var(--sp-2); padding: 0; max-height: var(--sz-65); overflow: auto; border-top: var(--bw) solid var(--line); }
+.learning-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: var(--bw) solid var(--line); }
+.learning-item { display: flex; flex-direction: column; gap: var(--sp-0-5); min-width: 0; }
+.learning-request { overflow-wrap: anywhere; }
+
+/* keys to press: only where there is a keyboard to press them on */
+@media (pointer: coarse) and (hover: none) { .settings-keys { display: none; } }

@@ -1,0 +1,48 @@
+/* The parts pack: Downloads' first card on a laptop, a big sheet on a phone (shell/bigSheet.css). */
+.parts-card { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3); border-radius: var(--r-xl); background: var(--bg); border: var(--bw) solid var(--line); }
+.parts-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); }
+.parts-intro { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.parts-intro h3 { display: inline-flex; align-items: center; gap: var(--sp-2); margin: 0; font: var(--fw-medium) var(--fs-lg)/var(--lh-tight) var(--ui); letter-spacing: var(--ls-normal); }
+.parts-intro p { margin: 0; font-size: var(--fs-sm); line-height: var(--lh-normal); }
+.parts-pro { background: var(--raised); color: var(--text-dim); }
+.parts-main { flex: none; gap: var(--sp-2); }
+
+.parts-list { list-style: none; margin: 0; padding: 0; border-block-start: var(--bw) solid var(--line); }
+.parts-row { display: flex; align-items: center; gap: var(--sp-2-5); min-height: var(--sz-9); border-block-end: var(--bw) solid var(--line); }
+.parts-dot { flex: none; width: var(--sz-2); height: var(--sz-2); border-radius: var(--r-pill); background: var(--lane); }
+.parts-dot.plain { background: var(--line-strong); }
+.parts-file { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--fs-sm)/var(--lh-snug) var(--mono); color: var(--text); }
+.parts-what, .parts-size { flex: none; font-size: var(--fs-sm); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.parts-size { min-width: var(--sz-14); text-align: end; }
+.parts-note { margin: 0; font-size: var(--fs-sm); line-height: var(--lh-normal); }
+.parts-more { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-1); }
+.parts-more .btn { height: var(--sz-6-5); padding: 0 var(--sp-2); }
+.parts-more .btn.danger { color: var(--err); }
+
+/* the phone's sheet: tall, its list scrolls, one button at the foot */
+.parts-sheet-body { display: flex; flex-direction: column; gap: var(--sp-3); min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.parts-sheet-body > p:first-child { margin: 0; font-size: var(--fs-md); line-height: var(--lh-normal); }
+.parts-sheet-foot { display: flex; flex: none; }
+.parts-sheet-foot .parts-main { flex: 1; justify-content: center; }
+.big-sheet.parts-sheet { min-height: calc(var(--vv-h, 100dvh) - var(--sz-14)); }
+.big-sheet.parts-sheet .parts-sheet-body { flex: 1; }
+.big-sheet .parts-row { min-height: var(--control-touch); }
+.big-sheet .parts-file, .big-sheet .parts-size { font-size: var(--fs-md); }
+.sheet-backdrop .big-sheet .parts-more .btn { height: var(--control-touch); }
+
+/* the game files ("For games"): what the zip holds, one line each */
+.game-list { margin: 0; border-block-start: var(--bw) solid var(--line); }
+.game-row { display: flex; align-items: baseline; gap: var(--sp-3); padding-block: var(--sp-2); border-block-end: var(--bw) solid var(--line); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+.game-row dt { flex: none; width: calc(var(--sz-14) * 2); color: var(--text-dim); }
+.game-row dd { flex: 1; min-width: 0; margin: 0; color: var(--text); }
+.game-more { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.game-more .btn-ghost.danger { margin-inline-start: auto; color: var(--err); }
+.game-theme { display: flex; flex-direction: column; gap: var(--sp-2); padding-block-start: var(--sp-3); border-block-start: var(--bw) solid var(--line); }
+.game-theme h4 { margin: 0; font-size: var(--fs-md); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+.game-theme-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-2); }
+.game-theme label { display: flex; flex: 1 1 var(--sz-45); flex-direction: column; gap: var(--sp-1); min-width: 0; font-size: var(--fs-sm); color: var(--text-dim); }
+.game-theme .export-select { width: 100%; min-width: 0; max-width: none; height: var(--sz-9); margin: 0; }
+.big-sheet .game-theme .btn { height: var(--control-touch); }
+.game-sheet h2 { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.big-sheet .game-row { font-size: var(--fs-md); }
+.big-sheet .game-more .btn { height: var(--control-touch); }

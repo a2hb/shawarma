@@ -1,0 +1,46 @@
+{
+  "title": "The long road",
+  "bpm": 104,
+  "key": "D minor",
+  "tracks": {
+    "theme": {
+      "layers": [
+        "calm.mp3",
+        "tense.mp3",
+        "fight.mp3"
+      ],
+      "frames": 443077,
+      "pad": 4800,
+      "bars": 4,
+      "beats": 4,
+      "intro": {
+        "file": "intro.mp3",
+        "frames": 221538
+      }
+    }
+  },
+  "stingers": {
+    "win": {
+      "file": "stinger-win.mp3",
+      "frames": 170363,
+      "at": "beat",
+      "stop": true
+    },
+    "lose": {
+      "file": "stinger-lose.mp3",
+      "frames": 201845,
+      "at": "beat",
+      "stop": true
+    },
+    "pickup": {
+      "file": "stinger-pickup.mp3",
+      "frames": 114949,
+      "at": "now"
+    },
+    "levelup": {
+      "file": "stinger-levelup.mp3",
+      "frames": 160846,
+      "at": "beat"
+    }
+  }
+}

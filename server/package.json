@@ -1,0 +1,38 @@
+{
+  "name": "@shawarma/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "SHAWARMA_SERVE_APP=1 tsx src/index.ts",
+    "dev:polar": "tsx src/billing/devPolar.ts",
+    "test": "node ../scripts/db-up.mjs && vitest run",
+    "typecheck": "tsc -p .",
+    "shawarma": "tsx src/cli.ts",
+    "dev:oidc": "tsx src/auth/devOidc.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.133.0",
+    "@hono/node-server": "^1.13.0",
+    "@huggingface/transformers": "^4.3.1",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@polar-sh/sdk": "^1.0.2",
+    "@sentry/node": "^11.8.0",
+    "@shawarma/shared": "workspace:*",
+    "hono": "^4.6.0",
+    "jose": "^6.2.12",
+    "openid-client": "^6.8.8",
+    "pg": "^8.23.1",
+    "resend": "^6.34.0",
+    "tsx": "^4.19.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.23.1",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.4"
+  }
+}

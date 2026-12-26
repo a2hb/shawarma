@@ -1,0 +1,163 @@
+/* Account: allowance meter, upgrade dialog, billing success page. Theme tokens only. */
+.allowance { display: flex; flex-direction: column; gap: var(--sp-1-5); font-size: var(--fs-sm); color: var(--text-dim); min-width: 0; }
+.allowance-used { color: var(--text); font-weight: var(--fw-medium); }
+.allowance-bar { height: var(--sz-1); border-radius: var(--r-2xs); background: var(--hover); overflow: hidden; }
+.allowance-fill { height: 100%; background: var(--accent); border-radius: inherit; transition: width var(--dur-slow) var(--ease-out); }
+.allowance.high .allowance-fill { background: var(--warn); }
+.allowance.out .allowance-fill { background: var(--err); }
+.allowance-message { color: var(--text); line-height: var(--lh-normal); }
+@media (prefers-reduced-motion: reduce) { .allowance-fill { transition: none; } }
+
+/* account menu at the bottom of the sidebar (hosted mode) */
+.account { position: relative; }
+.account-button { width: 100%; justify-content: flex-start; gap: var(--sp-2-5); height: auto; min-height: var(--sz-10); padding: var(--sp-1-5) var(--sp-2); }
+.account-id { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1); }
+.account-id-row { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-width: 0; }
+.version-pill { font: var(--fw-medium) var(--fs-2xs)/var(--lh-none) var(--ui); padding: var(--sp-0-5) var(--sp-2); border-radius: var(--r-pill); color: var(--text-dim); background: var(--hover); border: var(--bw) solid var(--line); font-variant-numeric: tabular-nums; }
+.account-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; color: var(--text); }
+.avatar { width: var(--sz-6); height: var(--sz-6); border-radius: 50%; flex: none; object-fit: cover; }
+.avatar-initial { display: inline-grid; place-items: center; background: var(--raised); color: var(--text); font: var(--fw-semibold) var(--fs-xs)/var(--lh-none) var(--ui); border: var(--bw) solid var(--line); }
+.plan-badge { flex: none; font: var(--fw-semibold) var(--fs-2xs)/var(--lh-none) var(--ui); padding: var(--sp-1) var(--sp-1-5); border-radius: var(--r-sm); color: var(--text-dim); border: var(--bw) solid var(--line); }
+.plan-badge.pro { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.account-panel { position: absolute; inset-inline-start: 0; bottom: calc(100% + var(--sp-1-5)); z-index: var(--z-menu); width: max(100%, var(--sz-62)); display: flex; flex-direction: column; padding: var(--sp-1-5);
+  background: var(--raised); border: var(--bw) solid var(--line); border-radius: var(--r-xl); box-shadow: var(--shadow-lg); }
+.account-panel { max-height: calc(100dvh - var(--sz-24)); overflow-y: auto; }
+/* a laptop's track panel top bar: the picture alone, round, the menu opening below it at the end of the bar */
+.account.compact { flex: none; }
+.account.compact .account-button { width: var(--sz-8); min-height: var(--sz-8); height: var(--sz-8); padding: 0; justify-content: center; border-radius: var(--r-pill); }
+.account.compact .avatar { width: var(--sz-7); height: var(--sz-7); }
+.account.compact .avatar-initial { font-size: var(--fs-md); }
+.account.compact .account-panel { inset-inline-start: auto; inset-inline-end: 0; bottom: auto; top: calc(100% + var(--sp-1-5)); width: var(--sz-75); }
+.account.compact .account-who-text .version-pill { align-self: flex-start; }
+.account-panel > * + * { border-top: var(--bw) solid var(--line); }
+.account-who { display: flex; align-items: center; gap: var(--sp-2-5); min-width: 0; padding: var(--sp-2-5) var(--sp-2-5) var(--sp-3); }
+.account-who .avatar { width: var(--sz-8); height: var(--sz-8); }
+.account-who-text { display: flex; flex-direction: column; gap: var(--sp-0-5); min-width: 0; font-size: var(--fs-sm); line-height: var(--lh-snug); }
+.account-who strong { color: var(--text); font-weight: var(--fw-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-who span { color: var(--text-dim); font-size: var(--fs-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-plan { display: flex; flex-direction: column; gap: var(--sp-2-5); padding: var(--sp-3) var(--sp-2-5); }
+.account-plan-line { font-size: var(--fs-sm); color: var(--text-dim); line-height: var(--lh-normal); }
+.account-plan-line strong { color: var(--text); font-weight: var(--fw-semibold); }
+.account-plan .btn-primary { justify-content: center; width: 100%; }
+.account-error { padding: var(--sp-2-5); font-size: var(--fs-sm); }
+.account-items { display: flex; flex-direction: column; padding: var(--sp-1) 0; }
+.account-item { display: flex; align-items: center; width: 100%; min-height: var(--sz-8-5); padding: 0 var(--sp-2-5); border: 0; border-radius: var(--r-md); background: transparent;
+  color: var(--text); font: var(--fw-regular) var(--fs-md)/var(--lh-tight) var(--ui); text-align: start; text-decoration: none; cursor: pointer; }
+.account-item:hover:not(:disabled) { background: var(--hover); }
+.account-item:disabled { opacity: var(--op-muted); cursor: default; }
+.account-links { display: flex; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-2-5) var(--sp-2-5) var(--sp-1-5); font-size: var(--fs-xs); }
+.account-links a { color: var(--text-dim); text-decoration: none; white-space: nowrap; }
+.account-links a:hover { color: var(--text); text-decoration: underline; }
+.settings-plan { display: flex; flex-direction: column; gap: var(--sp-3); }
+.settings-plan > * { align-self: stretch; }
+.plan-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+.plan-head h3 { margin: 0; }
+/* Think deeper on a plan without it: a quiet button whose tap explains why (composer-hint) */
+button.toggle.locked { border: 0; background: transparent; color: var(--text-faint); font: inherit; font-size: var(--fs-sm); }
+button.toggle.locked[aria-expanded='true'] { background: var(--hover); color: var(--text); }
+
+.upgrade-options { align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); border: 0; margin: 0; padding: 0; }
+.upgrade-options legend { position: absolute; width: var(--bw); height: var(--bw); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.upgrade-option { position: relative; display: flex; flex-direction: column; gap: var(--sp-0-5); padding: var(--sp-2-5) var(--sp-3); border: var(--bw) solid var(--line); border-radius: var(--r-xl); cursor: pointer; color: var(--text); }
+.upgrade-option:hover { background: var(--hover); }
+.upgrade-option:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 var(--bw) var(--accent); }
+.upgrade-option:has(input:focus-visible) { outline: var(--bw-2) solid var(--accent); outline-offset: var(--sp-0-5); }
+.upgrade-option input { position: absolute; opacity: 0; pointer-events: none; }
+.upgrade-option strong { font: var(--fw-semibold) var(--fs-md)/var(--lh-tight) var(--ui); }
+.upgrade-option span { font-size: var(--fs-sm); color: var(--text-dim); }
+.upgrade-actions { display: flex; justify-content: flex-end; gap: var(--sp-2); }
+
+.billing-success { min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text); padding: var(--sp-6); }
+.billing-success-card { width: min(var(--sz-105), 100%); display: flex; flex-direction: column; gap: var(--sp-3); align-items: flex-start; padding: var(--sp-6); border: var(--bw) solid var(--line); border-radius: var(--r-2xl); background: var(--panel); }
+.billing-success-mark { display: inline-flex; align-items: center; gap: var(--sp-2-5); margin-bottom: var(--sp-2); }
+.billing-success-card h1 { font: var(--fw-medium) var(--fs-2xl)/var(--lh-tight) var(--ui); letter-spacing: var(--ls-tight); margin: 0; }
+.billing-success-card p { margin: 0; color: var(--text-dim); font-size: var(--fs-md); line-height: var(--lh-normal); }
+
+.account-billing-line { margin: 0; font-size: var(--fs-sm); line-height: var(--lh-normal); color: var(--text-dim); }
+.account-billing-line.alert { color: var(--err); }
+.account-dialog h3 { margin: 0 0 var(--sp-1); font: var(--fw-semibold) var(--fs-md)/var(--lh-snug) var(--ui); color: var(--text); }
+.account-dialog .modal-section p { margin: 0 0 var(--sp-2); }
+.account-delete { display: flex; flex-direction: column; gap: var(--sp-2); }
+.account-delete label { display: flex; flex-direction: column; gap: var(--sp-1-5); font-size: var(--fs-sm); color: var(--text-dim); }
+.account-delete strong { color: var(--text); overflow-wrap: anywhere; }
+
+:root[data-theme='dark'] :is(.settings-tab, .dev-tab).on { box-shadow: inset 0 0 0 var(--bw) var(--line-strong); }
+
+/* banners over the app: a failed payment, a trial about to be charged, updated Terms/Privacy */
+.app-banner { display: flex; align-items: center; gap: var(--sp-2-5); flex-wrap: wrap; padding: var(--sp-2) var(--sp-3); border-bottom: var(--bw) solid var(--line); background: var(--raised); color: var(--text); font-size: var(--fs-sm); }
+.app-banner.alert { background: color-mix(in srgb, var(--err) 14%, var(--raised)); }
+.app-banner > span { flex: 1; min-width: 12em; }
+.app-banner a { color: inherit; }
+.app-banner.alert .btn { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.app-banner .btn { height: var(--sz-6-5); padding: 0 var(--sp-2-5); }
+.upgrade-reason { margin: 0 0 var(--sp-2); color: var(--text); font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+.upgrade-then { margin: 0 0 var(--sp-2); color: var(--text); font-size: var(--fs-md); }
+.upgrade-switch { display: block; margin: 0 0 var(--sp-2); padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-md); text-decoration: underline; text-underline-offset: var(--sp-1); cursor: pointer; }
+.upgrade-fine { font-size: var(--fs-xs); }
+.upgrade-fine a { color: inherit; }
+.muted a { color: inherit; }
+/* taller than a short window: the dialog scrolls instead of running off the screen */
+.modal.account-dialog, .modal.trash-dialog { max-height: calc(88vh - var(--sz-6)); max-height: calc(88dvh - var(--sz-6)); overflow-y: auto; }
+
+/* top-ups any time on paid Pro, under the allowance */
+.account-topup { display: flex; align-items: center; gap: var(--sp-2); }
+.account-topup span { flex: 1; color: var(--text-dim); font-size: var(--fs-sm); }
+.account-topup .btn { height: var(--sz-7); padding: 0 var(--sp-3); }
+
+/* a phone: the menu's three foot links and its plan button are 44px targets */
+.app.phone .account-links { gap: 0; padding: var(--sp-1) 0 0; font-size: var(--fs-md); }
+.app.phone .account-links a { flex: 1; display: flex; align-items: center; justify-content: center; height: var(--control-touch); }
+.app.phone .account-plan .btn-primary { height: var(--control-touch); }
+
+/* a named test's ask card: the quiet way to put it off for this visit, under its two buttons */
+.test-ask-later { margin: 0; text-align: center; }
+.test-ask-later .link-button { color: var(--text-dim); font-size: var(--fs-sm); }
+/* "Take this track with you" (TakeTrackWall, TrackYours): the two offers reuse the upgrade dialog's option cards,
+   each with its price as the last line; the right-to-use line sits on the sunken panel. */
+.take-offers .upgrade-option { gap: var(--sp-1); }
+.take-price { margin-block-start: var(--sp-1); font: var(--fw-semibold) var(--fs-xl)/var(--lh-tight) var(--ui); color: var(--text); }
+.take-right { align-self: stretch; display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-3) var(--sp-3-5); border-radius: var(--r-xl); background: var(--sunken); }
+.take-right-title { font-size: var(--fs-sm); color: var(--text-dim); }
+.take-wall .take-right p { margin: 0; color: var(--text); font-size: var(--fs-md); line-height: var(--lh-normal); }
+.take-right a { color: inherit; }
+.take-wall .take-rule { margin: 0; color: var(--text-dim); font-size: var(--fs-sm); }
+.take-yours-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0; color: var(--text); font-size: var(--fs-md); }
+.take-paid { flex: none; padding: var(--sp-0-5) var(--sp-2-5); border-radius: var(--r-pill); background: var(--tint-ok); color: var(--ok); font-size: var(--fs-sm); white-space: nowrap; }
+.take-downloads { align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.take-downloads .btn { justify-content: center; gap: var(--sp-2); }
+.take-yours p[role='status'] { min-height: calc(var(--lh-normal) * 1em); margin: 0; }
+.big-sheet .take-right { order: 0; }
+/* the account's receipts for tracks paid for once (AccountDialog) */
+.account-receipts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-1-5); }
+.account-receipts li { display: flex; flex-direction: column; gap: var(--sp-0-5); font-size: var(--fs-md); color: var(--text); }
+.account-receipts small { color: var(--text-dim); font-size: var(--fs-xs); overflow-wrap: anywhere; }
+
+/* the usage card in the sidebar, above "Learn the code" (account/UsageCard.tsx): plan, % used, a bar, when it comes
+   back; the bar takes the warning colour from 80%. The folded rail shows the same share as a small ring. */
+.usage-card { display: flex; flex-direction: column; gap: var(--sp-2); margin: 0 var(--sp-2) var(--sp-2); padding: var(--sp-3) var(--sp-3-5); border-radius: var(--r-xl);
+  background: var(--raised); box-shadow: inset 0 0 0 var(--bw) var(--line); }
+.usage-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-2); }
+.usage-plan { font: var(--fw-semibold) var(--fs-md)/var(--lh-snug) var(--ui); color: var(--text); }
+.usage-used { font: var(--fw-semibold) var(--fs-sm)/var(--lh-snug) var(--ui); color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.usage-bar { position: relative; height: var(--sz-1-5); border-radius: var(--r-pill); background: var(--sunken); overflow: hidden; }
+.usage-fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: inherit; background: var(--brand-cta); }
+.usage-card[data-level='warn'] .usage-fill, .usage-card[data-level='full'] .usage-fill { background: var(--warn); }
+.usage-line { margin: 0; color: var(--text-dim); font: var(--fs-xs)/var(--lh-normal) var(--ui); }
+.usage-card[data-level='full'] .usage-line { color: var(--text); }
+.usage-pro { align-self: flex-start; height: var(--control-sm); padding: 0 var(--sp-3-5); border: 0; border-radius: var(--r-pill); background: var(--text); color: var(--bg);
+  font: var(--fw-semibold) var(--fs-sm)/var(--lh-none) var(--ui); cursor: pointer; }
+.usage-pro:hover { background: var(--accent-hover); color: var(--accent-ink); }
+.usage-pro:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.usage-ring { display: inline-flex; flex: none; width: var(--sz-4-5); height: var(--sz-4-5); margin-inline-start: var(--sp-1); }
+.usage-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.usage-ring circle { fill: none; stroke-width: 4; }
+.usage-ring-track { stroke: var(--line-strong); }
+.usage-ring-fill { stroke: var(--brand-ember); stroke-linecap: round; }
+.usage-ring[data-level='warn'] .usage-ring-fill, .usage-ring[data-level='full'] .usage-ring-fill { stroke: var(--warn); }
+.account-dialog .row { flex-wrap: wrap; }
+/* the menu starts under the drawer's own head; on a phone held sideways its items stand in two columns */
+.app.phone .account-panel { max-height: calc(100dvh - var(--sz-35)); }
+@media (max-height: 500px) {
+  .app.phone .account-panel { max-height: calc(100dvh - var(--sz-21)); }
+  .app.phone .account-items { display: grid; grid-template-columns: 1fr 1fr; }
+}

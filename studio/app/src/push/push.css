@@ -1,0 +1,31 @@
+/* The install card and the ask for messages over the chat box: the phone's docked card, as the limit card (chat.css
+   .chat-limit). Tokens only; logical properties (Arabic runs right to left). */
+.app-ask { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-2xl); background: var(--raised); box-shadow: var(--shadow-sm), 0 0 0 var(--bw) var(--line); }
+.app-ask-top { display: flex; align-items: center; gap: var(--sp-3); }
+.app-ask-top img { flex: none; width: var(--sz-12); height: var(--sz-12); border-radius: var(--r-lg); box-shadow: 0 0 0 var(--bw) var(--line); }
+.app-ask-top strong { font: var(--fw-medium) var(--fs-lg)/var(--lh-snug) var(--ui); }
+.app-ask p { margin: 0; color: var(--text-dim); font: var(--fs-md)/var(--lh-normal) var(--ui); }
+.app-ask-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--sp-2); counter-reset: app-ask; }
+.app-ask-steps li { display: flex; align-items: center; gap: var(--sp-2-5); font: var(--fs-md)/var(--lh-snug) var(--ui); counter-increment: app-ask; }
+.app-ask-steps li::before { content: counter(app-ask); flex: none; display: grid; place-items: center; width: var(--sz-6); height: var(--sz-6); border-radius: var(--r-pill); background: var(--sunken); color: var(--text-dim); font: var(--fw-medium) var(--fs-sm)/var(--lh-none) var(--ui); }
+.app-ask-steps .ic, .app-ask-where .ic { margin-inline: calc(-1 * var(--sp-1)); vertical-align: middle; }
+.app-ask-kinds { margin: 0; padding-inline-start: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-1); font: var(--fs-md)/var(--lh-snug) var(--ui); }
+.app-ask .app-ask-where, .app-ask .app-ask-note { color: var(--text); }
+.app-ask-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.app-ask-actions .btn { justify-content: center; }
+.app.phone .app-ask .btn { height: var(--sz-10); font-size: var(--fs-md); }
+/* a laptop: the card sits in the chat column's foot, as narrow as the box */
+.app:not(.phone) .app-ask { margin-block-end: var(--sp-2); }
+/* Settings: messages about my track */
+.push-settings .push-note { margin-block-start: var(--sp-2); }
+.push-settings .push-device { margin-block-start: var(--sp-3); }
+/* the stacked layout (a tablet held upright): the chat has under half of the window, so the card is one short row (what
+   it is, the steps beside it), and the chat stays in sight over it */
+@media (max-width: 860px) {
+  .app:not(.phone) .app-ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) var(--sp-4); }
+  .app:not(.phone) .app-ask-top img { width: var(--sz-9); height: var(--sz-9); }
+  .app:not(.phone) .app-ask > :is(.app-ask-steps, .app-ask-kinds) { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .app:not(.phone) .app-ask > :is(.app-ask-where, .app-ask-note, .ask-foot) { grid-column: 1 / -1; }
+  /* while a card asks, the ideas under it wait (as on a phone), so the card is whole */
+  .app:not(.phone) .composer:has(> :is(.app-ask, .chat-limit)) > .quick-chips { display: none; }
+}

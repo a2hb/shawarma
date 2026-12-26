@@ -1,0 +1,218 @@
+{
+  "_base": "kits/",
+  "808_bd": [
+    "808/bd.wav"
+  ],
+  "808_sd": [
+    "808/sd.wav"
+  ],
+  "808_hh": [
+    "808/hh.wav"
+  ],
+  "808_oh": [
+    "808/oh.wav"
+  ],
+  "808_cp": [
+    "808/cp.wav"
+  ],
+  "808_cb": [
+    "808/cb.wav"
+  ],
+  "808_rim": [
+    "808/rim.wav"
+  ],
+  "808_lt": [
+    "808/lt.wav"
+  ],
+  "808_mt": [
+    "808/mt.wav"
+  ],
+  "808_ht": [
+    "808/ht.wav"
+  ],
+  "808_cr": [
+    "808/cr.wav"
+  ],
+  "909_bd": [
+    "909/bd.wav"
+  ],
+  "909_sd": [
+    "909/sd.wav"
+  ],
+  "909_hh": [
+    "909/hh.wav"
+  ],
+  "909_oh": [
+    "909/oh.wav"
+  ],
+  "909_cp": [
+    "909/cp.wav"
+  ],
+  "909_rim": [
+    "909/rim.wav"
+  ],
+  "909_lt": [
+    "909/lt.wav"
+  ],
+  "909_mt": [
+    "909/mt.wav"
+  ],
+  "909_ht": [
+    "909/ht.wav"
+  ],
+  "909_cr": [
+    "909/cr.wav"
+  ],
+  "909_rd": [
+    "909/rd.wav"
+  ],
+  "darbuka_doum": [
+    "darbuka/doum.wav"
+  ],
+  "darbuka_tek": [
+    "darbuka/tek.wav"
+  ],
+  "darbuka_ka": [
+    "darbuka/ka.wav"
+  ],
+  "darbuka_slap": [
+    "darbuka/slap.wav"
+  ],
+  "riq_jingle": [
+    "riq/jingle.wav"
+  ],
+  "riq_doum": [
+    "riq/doum.wav"
+  ],
+  "riq_tek": [
+    "riq/tek.wav"
+  ],
+  "oud": {
+    "c2": [
+      "oud/c2.wav"
+    ],
+    "eb2": [
+      "oud/eb2.wav"
+    ],
+    "fs2": [
+      "oud/fs2.wav"
+    ],
+    "g2": [
+      "oud/g2.wav"
+    ],
+    "a2": [
+      "oud/a2.wav"
+    ],
+    "c3": [
+      "oud/c3.wav"
+    ],
+    "eb3": [
+      "oud/eb3.wav"
+    ],
+    "fs3": [
+      "oud/fs3.wav"
+    ],
+    "a3": [
+      "oud/a3.wav"
+    ],
+    "c4": [
+      "oud/c4.wav"
+    ],
+    "eb4": [
+      "oud/eb4.wav"
+    ]
+  },
+  "bongo_high": [
+    "bongo/high.wav"
+  ],
+  "bongo_low": [
+    "bongo/low.wav"
+  ],
+  "bongo_mute": [
+    "bongo/mute.wav"
+  ],
+  "conga_high": [
+    "conga/high.wav"
+  ],
+  "conga_open": [
+    "conga/open.wav"
+  ],
+  "conga_low": [
+    "conga/low.wav"
+  ],
+  "conga_mute": [
+    "conga/mute.wav"
+  ],
+  "ney": {
+    "a4": [
+      "ney/a4.wav"
+    ],
+    "d5": [
+      "ney/d5.wav"
+    ],
+    "a5": [
+      "ney/a5.wav"
+    ],
+    "c6": [
+      "ney/c6.wav"
+    ]
+  },
+  "voice": {
+    "c4": [
+      "voice/c4.wav"
+    ],
+    "d4": [
+      "voice/d4.wav"
+    ],
+    "g4": [
+      "voice/g4.wav"
+    ],
+    "db5": [
+      "voice/db5.wav"
+    ]
+  },
+  "voice_ah": {
+    "a2": [
+      "voice/ah.wav"
+    ]
+  },
+  "voice_eh": {
+    "a2": [
+      "voice/eh.wav"
+    ]
+  },
+  "voice_ee": {
+    "a2": [
+      "voice/ee.wav"
+    ]
+  },
+  "voice_oh": {
+    "a2": [
+      "voice/oh.wav"
+    ]
+  },
+  "voice_oo": {
+    "a2": [
+      "voice/oo.wav"
+    ]
+  },
+  "voice_words": [
+    "words/hey.wav",
+    "words/hey2.wav",
+    "words/ohno.wav",
+    "words/of.wav",
+    "words/ofme.wav",
+    "words/notmine.wav",
+    "words/youknowjust.wav",
+    "words/inthecorner.wav",
+    "words/miracle.wav",
+    "words/irreversible.wav",
+    "words/screen.wav"
+  ],
+  "rain": [
+    "rain/rain.wav"
+  ],
+  "rain_light": [
+    "rain/light.wav"
+  ]
+}

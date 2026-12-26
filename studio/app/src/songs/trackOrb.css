@@ -1,0 +1,13 @@
+/* A track's orb (songs/TrackOrb.tsx): its parts as rings around Play. Its size is --orb-size, set by where it stands. */
+.t-orb { position: relative; display: inline-grid; place-items: center; flex: none; width: var(--orb-size, var(--sz-24)); height: var(--orb-size, var(--sz-24)); border-radius: 50%; }
+.t-orb > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.t-orb-rest { fill: var(--t-orb-rest, var(--orb-rest)); }
+.t-orb-lane { fill: none; stroke: var(--t-orb-ring, var(--ring)); opacity: var(--op-trace); }
+.t-orb-ring { fill: none; stroke: var(--t-orb-ring, var(--ring)); stroke-linecap: round; }
+.t-orb-hand { stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+.t-orb-core { fill: var(--t-orb-core, var(--brand-ember)); }
+/* the whole orb is the Play button: a tap anywhere on it plays; its middle is what a Play button looks like everywhere */
+.t-orb > button:is(.player-play, .song-play, .daily-row-play) { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; background: transparent; }
+.t-orb > button::before { content: ''; position: absolute; inset: 32%; border-radius: 50%; background: var(--play-bg); }
+.t-orb > button:hover::before { background: var(--play-bg-hover); }
+.t-orb > button svg { position: relative; width: 16%; height: 16%; }

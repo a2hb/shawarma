@@ -1,0 +1,86 @@
+/* The editor's syntax colours and the pieces CodeMirror adds (search panel, completions, docs, vim).
+   Ink-first like the rest of the app: calls and names in ink, the mini-notation in a quiet green,
+   numbers in a quiet umber, everything else in greys. */
+/* code reads left to right in every language (Arabic pages too); people may still type Arabic in it */
+.editor { direction: ltr; }
+.editor .cm-selectionBackground, .editor .cm-focused .cm-selectionBackground { background: color-mix(in srgb, var(--text) 12%, transparent) !important; }
+.editor .cm-content { caret-color: var(--text); }
+.editor .cm-scroller { font-size: inherit; }
+.editor .cm-selectionMatch { background: color-mix(in srgb, var(--ok) 16%, transparent); }
+.editor .cm-searchMatch { background: var(--tint-warn); outline: var(--bw) solid var(--mark-line); border-radius: var(--r-2xs); }
+.editor .cm-searchMatch-selected { background: var(--mark); }
+
+/* wrapped long lines: break between words and chained calls (wrapPoints.ts), not inside a name, and the
+   rows after the first hang a little to the right so they read as one line of code */
+.editor .cm-lineWrapping { word-break: normal; overflow-wrap: break-word; }
+.editor .cm-lineWrapping .cm-line { padding-left: calc(var(--sp-2) + 2ch); text-indent: -2ch; }
+.editor .cm-lineWrapping .cm-line > * { text-indent: 0; }
+
+/* find / replace panel */
+.editor .cm-panels { background: var(--panel); color: var(--text); border-color: var(--line) !important; font: var(--fs-sm) var(--ui); }
+.editor .cm-panel.cm-search { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1-5); padding: var(--sp-2) var(--sp-10) var(--sp-2) var(--sp-2-5); }
+.editor .cm-panel.cm-search br { flex-basis: 100%; height: 0; content: ''; }
+.editor .cm-panel.cm-search input.cm-textfield { height: var(--sz-6-5); margin: 0; padding: 0 var(--sp-2); border: var(--bw) solid var(--line); border-radius: var(--r-sm); background: var(--bg); color: var(--text); font: var(--fs-sm) var(--mono); }
+.editor .cm-panel.cm-search input.cm-textfield:focus { outline: 0; border-color: var(--accent); }
+.editor .cm-panel.cm-search .cm-button { height: var(--sz-6-5); margin: 0; padding: 0 var(--sp-2-5); border: 0; border-radius: var(--r-sm); background: var(--raised); background-image: none; color: var(--text); font: var(--fw-medium) var(--fs-xs)/var(--lh-none) var(--ui); cursor: pointer; }
+.editor .cm-panel.cm-search .cm-button:hover { background: var(--hover); }
+.editor .cm-panel.cm-search label { display: inline-flex; align-items: center; gap: var(--sp-1); margin: 0 var(--sp-0-5); color: var(--text-dim); font-size: var(--fs-xs); }
+.editor .cm-panel.cm-search input[type='checkbox'] { accent-color: var(--accent); margin: 0; }
+.editor .cm-panel.cm-search button[name='close'] { top: var(--sp-2); right: var(--sp-2-5); width: var(--sz-5-5); height: var(--sz-5-5); border-radius: var(--r-sm); color: var(--text-dim); font-size: var(--fs-lg); }
+.editor .cm-panel.cm-search button[name='close']:hover { background: var(--hover); color: var(--text); }
+
+/* vim: block cursor and the command line */
+.editor .cm-fat-cursor { background: color-mix(in srgb, var(--accent) 55%, transparent) !important; color: var(--bg) !important; }
+.editor:not(:focus-within) .cm-fat-cursor { background: none !important; outline: var(--bw) solid var(--accent); }
+.editor .cm-vim-panel { padding: var(--sp-1) var(--sp-2-5); font: var(--fs-sm) var(--mono); }
+.editor .cm-vim-panel input { background: transparent; color: var(--text); border: 0; outline: 0; font: inherit; }
+
+/* completions and hover docs (Strudel's reference) */
+.cm-tooltip { border: var(--bw) solid var(--line) !important; border-radius: var(--r-lg); background: var(--raised) !important; color: var(--text); box-shadow: var(--shadow-lg); overflow: hidden; }
+.cm-tooltip-autocomplete > ul { font: var(--fs-sm) var(--mono) !important; max-height: 16em; }
+.cm-tooltip-autocomplete > ul > li { padding: var(--sp-1) var(--sp-2-5) !important; }
+.cm-tooltip-autocomplete > ul > li[aria-selected] { background: var(--sidebar) !important; color: var(--text) !important; }
+.cm-completionMatchedText { color: var(--accent); text-decoration: none !important; font-weight: var(--fw-semibold); }
+.cm-tooltip.cm-completionInfo, .strudel-tooltip { max-width: var(--sz-105); max-height: 50vh; overflow: auto; padding: var(--sp-2-5) var(--sp-3); font: var(--fs-sm)/var(--lh-normal) var(--ui); }
+.autocomplete-info-function-name { margin: 0 0 var(--sp-1); font: var(--fw-bold) var(--fs-md) var(--mono); color: var(--accent); }
+.autocomplete-info-function-synonyms { color: var(--text-faint); font-size: var(--fs-xs); }
+.autocomplete-info-function-description { color: var(--text); }
+.autocomplete-info-function-description code { font: var(--fs-xs) var(--mono); color: var(--ok); }
+.autocomplete-info-section-title { margin: var(--sp-2-5) 0 var(--sp-1); font: var(--fw-semibold) var(--fs-xs) var(--ui); color: var(--text-dim); }
+.autocomplete-info-params-list { margin: 0; padding-left: var(--sp-4); }
+.autocomplete-info-param-name { font: var(--fs-xs) var(--mono); color: var(--accent); }
+.autocomplete-info-param-type { margin-left: var(--sp-1-5); font: var(--fs-xs) var(--mono); color: var(--text-faint); }
+.autocomplete-info-param-desc { color: var(--text-dim); font-size: var(--fs-sm); }
+.autocomplete-info-example-code { margin: var(--sp-1) 0; padding: var(--sp-1-5) var(--sp-2); border-radius: var(--r-sm); background: var(--bg); font: var(--fs-xs) var(--mono); white-space: pre-wrap; color: var(--text); }
+
+/* a line jumped to from the console or the sections menu flashes briefly */
+.editor .cm-jump-line { animation: cm-jump var(--dur-slow) var(--ease-out); }
+@keyframes cm-jump { from { background: color-mix(in srgb, var(--text) 12%, transparent); } to { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .editor .cm-jump-line { animation: none; background: color-mix(in srgb, var(--text) 7%, transparent); } }
+
+/* the play controls on the arrange( line and each section's lines (sectionWidgets.ts) */
+.editor .cm-section-widget {
+  display: inline-flex; align-items: center; gap: var(--sp-px); margin-inline-start: 1.25em; padding-block: var(--sp-px); padding-inline: var(--sp-0-5) var(--sp-2);
+  border-radius: var(--r-pill); vertical-align: middle; font-family: var(--ui); font-size: var(--fs-xs); line-height: var(--sz-4-5);
+  color: var(--text-dim); background: var(--raised); box-shadow: inset 0 0 0 var(--bw) var(--line);
+  opacity: var(--op-widget); transition: opacity var(--dur-snap);
+}
+.editor .cm-line:hover .cm-section-widget, .editor .cm-section-widget:focus-within { opacity: 1; }
+.editor .cm-section-widget.cm-sw-active, .editor .cm-section-widget.cm-sw-playing { opacity: 1; color: var(--live-ink); background: var(--live); box-shadow: none; }
+.editor .cm-sw-btn {
+  font: inherit; font-size: var(--fs-2xs); color: inherit; background: transparent; border: 0; border-radius: var(--r-pill);
+  width: var(--sz-4-5); height: var(--sz-4-5); padding: 0; cursor: pointer; display: inline-grid; place-items: center;
+}
+.editor .cm-sw-btn:hover { background: var(--hover); color: var(--text); }
+.editor .cm-sw-active .cm-sw-btn:hover, .editor .cm-sw-playing .cm-sw-btn:hover { background: color-mix(in srgb, var(--shadow) 15%, transparent); color: inherit; }
+.editor .cm-sw-btn:focus-visible { outline: var(--focus-ring); outline-offset: var(--bw); }
+.editor .cm-sw-loop.cm-sw-on { color: var(--accent); }
+.editor .cm-sw-time { font-variant-numeric: tabular-nums; padding-inline-start: var(--sp-1); }
+
+/* errors on their line, the message under it (diagnostics.ts) */
+.editor .cm-diagnostic-line-error { background-color: color-mix(in srgb, var(--err) 14%, transparent); box-shadow: inset var(--bw-3) 0 0 var(--err); }
+.editor .cm-diagnostic-line-warning { background-color: color-mix(in srgb, var(--warn) 12%, transparent); box-shadow: inset var(--bw-3) 0 0 var(--warn); }
+.editor .cm-diagnostic-msg { font: var(--fs-xs) var(--mono); padding-block: var(--sp-px) var(--sp-0-5); padding-inline: var(--sp-3) var(--sp-2); white-space: pre-wrap; }
+.editor .cm-diagnostic-lead { font: var(--fs-sm)/var(--lh-snug) var(--ui); }
+.editor .cm-diagnostic-error { color: var(--err); background-color: color-mix(in srgb, var(--err) 10%, transparent); }
+.editor .cm-diagnostic-warning { color: var(--warn); background-color: color-mix(in srgb, var(--warn) 8%, transparent); }

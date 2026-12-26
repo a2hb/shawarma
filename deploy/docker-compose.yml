@@ -1,0 +1,225 @@
+# Shawarma on one machine (docs/SELF-HOSTING.md). Run it in this folder, next to a filled-in .env (copy
+# .env.production.example):
+#
+#   docker compose build server && docker compose build render && docker compose up -d
+#
+#   caddy ── edge ── server ── backend ── postgres
+#                      ├────── checks ─── check
+#                      └────── render ─── render
+#
+# edge has internet (TLS certificates; the server calls Google, Polar and Anthropic). backend, checks and render are
+# internal networks: Postgres, the check service and the render worker cannot reach the internet or anything but the
+# server, and nothing outside the machine can reach them. Only Caddy publishes ports.
+name: shawarma
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "5" }
+
+services:
+  caddy:
+    image: caddy:2.11.9@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SHAWARMA_DOMAIN: ${SHAWARMA_DOMAIN:?set SHAWARMA_DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # the sound packs, served at /packs/ (deploy/fetch-samples.mts fills it once)
+      - ./packs:/srv/packs:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [edge]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 128M }
+    logging: *logging
+
+  server:
+    image: shawarma:local
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        PUBLIC_URL: https://${SHAWARMA_DOMAIN}
+        VITE_OPERATOR_NAME: ${OPERATOR_NAME:-Example Operator}
+        VITE_SOURCE_URL: ${SOURCE_URL:-}
+    restart: unless-stopped
+    # on SIGTERM the server stops running chats and waits up to 45 s for exports being converted
+    stop_grace_period: 60s
+    env_file: .env
+    environment:
+      SHAWARMA_MODE: hosted
+      SHAWARMA_SERVE_APP: "1"
+      HOST: 0.0.0.0
+      PORT: "8787"
+      TRUST_PROXY: "1"
+      PUBLIC_URL: https://${SHAWARMA_DOMAIN}
+      DATABASE_URL: postgres://shawarma:${SHAWARMA_DB_PASSWORD:?set SHAWARMA_DB_PASSWORD in .env}@postgres:5432/shawarma
+      CHECK_KEY: ${CHECK_KEY:?set CHECK_KEY in .env}
+      # the render worker's key (render below)
+      RENDER_KEY: ${RENDER_KEY:-${CHECK_KEY}}
+      CHECK_SERVICE_URL: http://check:8792
+      RENDER_SERVICE_URL: http://render:8793
+      # the render worker fetches a render's own uploaded samples from here (render network, signed token)
+      SHAWARMA_RENDER_SAMPLES_ORIGIN: http://server:8787
+      SHAWARMA_DATA_DIR: /data/files
+      SHAWARMA_CACHE_DIR: /data/cache
+      # the app loads its sound packs from Caddy's /packs/, not Strudel's CDN
+      SHAWARMA_PACKS_URL: https://${SHAWARMA_DOMAIN}/packs
+      # .env also holds the Postgres superuser's password (for the postgres service) and the shawarma role's
+      # (already in DATABASE_URL): blanked here, so code that breaks out of the server or its ffmpeg children
+      # finds no superuser login in the environment
+      POSTGRES_PASSWORD: ""
+      SHAWARMA_DB_PASSWORD: ""
+    volumes:
+      - shawarma-data:/data
+    networks: [edge, backend, checks, render]
+    # runs as node on port 8787: it needs no Linux capabilities
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 4
+    deploy:
+      resources:
+        # the embedding model needs about 1.2 GB at peak
+        limits: { cpus: "1.5", memory: 1792M }
+    logging: *logging
+    depends_on:
+      postgres: { condition: service_healthy }
+      check: { condition: service_healthy }
+      render: { condition: service_healthy }
+
+  # Checks song code in sandboxed child processes, from the server's own image.
+  check:
+    image: shawarma:local
+    restart: unless-stopped
+    working_dir: /app/studio/check-service
+    command: ["node_modules/.bin/tsx", "--import", "./src/register.mjs", "src/server.ts"]
+    # only what it needs: not the .env file (no company keys in the process that runs song code)
+    environment:
+      CHECK_HOST: 0.0.0.0
+      CHECK_PORT: "8792"
+      CHECK_KEY: ${CHECK_KEY:?set CHECK_KEY in .env}
+      SHAWARMA_CACHE_DIR: /opt/check-cache
+      # only the cleanly licensed sample packs (studio/shared/src/soundPacks.ts); the browser learns it from /api/me
+      SOUND_PACKS: hosted
+      # children running checks at once, per pool (checks and pre-flights each have one): 4 at most
+      CHECK_WORKERS: "2"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    # it runs user and model song code: no Linux capabilities, and no way to gain any
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [checks]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8792/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 4
+    deploy:
+      resources:
+        # each song check runs in its own child process (about 100 MB idle, killed above 1 GB): up to 4
+        # running and 4 warm spares. A few memory-bombing songs at once can still hit this limit, and then
+        # the kernel kills the biggest child, which fails that one check.
+        limits: { cpus: "3.0", memory: 3G, pids: 256 }
+    logging: *logging
+
+  # Renders songs to audio files: a headless Chromium that plays a song with the app's own offline export and streams
+  # the samples back to the server, which converts and stores them (server/src/render). One render at a time. It gets
+  # only its key and the sound packs (read-only): no .env, no database, no user files, no internet.
+  render:
+    image: shawarma-render:local
+    build:
+      context: ..
+      dockerfile: deploy/render.Dockerfile
+      args:
+        APP_IMAGE: shawarma:local
+    restart: unless-stopped
+    # reaps the browser's processes
+    init: true
+    environment:
+      # its own key when RENDER_KEY is set in .env, else the check service's (the two never share a network)
+      RENDER_KEY: ${RENDER_KEY:-${CHECK_KEY:?set CHECK_KEY in .env}}
+      RENDER_PACKS_DIR: /packs
+      # the sample maps name the site's /packs; the worker serves the same files itself
+      RENDER_PACKS_PUBLIC_URL: https://${SHAWARMA_DOMAIN}/packs
+      # a hard limit per render; the server sends a shorter one per job (render/index.ts)
+      RENDER_MAX_MS: "900000"
+      HOME: /tmp
+    volumes:
+      - ./packs:/packs:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+    # Chromium's shared memory (the 64 MB default is too small for it)
+    shm_size: 256m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [render]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8793/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 4
+    deploy:
+      resources:
+        # about 90 MB idle (no browser between renders), 450-650 MB at peak for 30 s to 5 min songs
+        limits: { cpus: "1.0", memory: 1G, pids: 512 }
+    logging: *logging
+
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: postgres
+      SHAWARMA_DB_PASSWORD: ${SHAWARMA_DB_PASSWORD:?set SHAWARMA_DB_PASSWORD in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./postgres/init.sh:/docker-entrypoint-initdb.d/10-shawarma.sh:ro
+    networks: [backend]
+    shm_size: 128m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shawarma"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 6
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 640M }
+    logging: *logging
+
+networks:
+  # IPv6 on, so Docker publishes Caddy's ports on IPv6 with ip6tables instead of docker-proxy, which would hide every
+  # IPv6 visitor's address behind the gateway's
+  edge: { enable_ipv6: true }
+  backend: { internal: true }
+  checks: { internal: true }
+  render: { internal: true }
+
+volumes:
+  # samples, exports (/data/files: back this up) and caches (/data/cache)
+  shawarma-data: {}
+  # back this up too (pg_dump)
+  postgres-data: {}
+  caddy-data: {}
+  caddy-config: {}

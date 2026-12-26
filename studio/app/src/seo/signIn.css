@@ -1,0 +1,53 @@
+/* The email sign-in sheet (emailSignIn.ts): a card from the top on a phone, so it stands still while the soft keyboard
+   comes and goes and a tap on Send code lands where the finger aims; in the middle on a wider screen. Inside .landing,
+   so it takes the public pages' colours in light and dark. */
+/* a <dialog> shown with showModal(): the whole window is the shade, so the browser's own box and backdrop are reset */
+.signin-sheet { position: fixed; inset: 0; z-index: var(--z-top); display: flex; align-items: flex-start; justify-content: center;
+  width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: inherit; overflow: visible;
+  background: color-mix(in srgb, var(--shadow) 35%, transparent); }
+.signin-sheet:not([open]) { display: none; }
+.signin-sheet::backdrop { background: transparent; }
+.signin-card { width: 100%; max-width: var(--sz-120); max-height: 100%; overflow-y: auto; box-sizing: border-box;
+  padding: var(--sp-7) var(--sp-6) var(--sp-6); background: var(--bg); color: var(--text); border-radius: 0 0 var(--r-2xl) var(--r-2xl);
+  box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: var(--sp-4); }
+@media (min-width: 640px) {
+  .signin-sheet { align-items: center; }
+  .signin-card { border-radius: var(--r-2xl); }
+}
+.signin-card h2 { margin: 0; font: var(--fw-semibold) var(--fs-2xl)/var(--lh-tight) var(--ui); }
+.signin-step { display: flex; flex-direction: column; gap: var(--sp-2-5); margin: 0; }
+.signin-step[hidden] { display: none; }
+.signin-lede { margin: 0; color: var(--text-dim); font-size: var(--fs-lg); overflow-wrap: anywhere; }
+.signin-label { margin-top: var(--sp-1); color: var(--text); font-weight: var(--fw-medium); font-size: var(--fs-md); }
+.signin-step input { height: var(--sz-11-5); padding: 0 var(--sp-5); border: 0; border-radius: var(--r-pill); background: var(--raised); color: var(--text);
+  box-shadow: inset 0 0 0 var(--bw) var(--line); font: var(--fs-lg)/var(--lh-normal) var(--ui); min-width: 0; }
+.signin-step input::placeholder { color: var(--text-faint); opacity: 1; }
+.signin-step input:focus { outline: 0; box-shadow: inset 0 0 0 var(--bw-2) var(--text-faint); }
+.signin-step input#signin-code { letter-spacing: var(--ls-wide); font-family: var(--mono); }
+.signin-step .ld-pill { border: 0; cursor: pointer; margin-top: var(--sp-1); }
+.signin-step .ld-pill:disabled { cursor: progress; background: var(--accent-hover); }
+.signin-agree { margin: 0; color: var(--text-faint); font-size: var(--fs-md); }
+.signin-agree a { color: var(--text-dim); }
+.signin-row { display: flex; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+.signin-link { border: 0; background: none; padding: var(--sp-2) 0; color: var(--text); font: var(--fs-md)/var(--lh-normal) var(--ui);
+  text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: var(--sp-1); cursor: pointer; }
+.signin-link:disabled { color: var(--text-faint); text-decoration: none; cursor: default; }
+/* the sign-up sheet ("Keep your track"): the yes-tick, never ticked for the person, above Google and the code */
+.signin-yes { display: flex; align-items: flex-start; gap: var(--sp-3); margin-top: var(--sp-1); padding: var(--sp-3) var(--sp-3-5); border-radius: var(--r-lg);
+  box-shadow: inset 0 0 0 var(--bw) var(--line); cursor: pointer; }
+.signin-step .signin-yes input { flex: none; width: var(--sz-5); height: var(--sz-5); min-width: var(--sz-5); margin: var(--sp-0-5) 0 0; padding: 0;
+  border-radius: var(--r-xs); box-shadow: none; accent-color: var(--accent); }
+.signin-yes > span { display: flex; flex-direction: column; gap: var(--sp-0-5); }
+.signin-yes b { color: var(--text); font-weight: var(--fw-medium); font-size: var(--fs-lg); }
+.signin-yes small { color: var(--text-dim); font-size: var(--fs-md); line-height: var(--lh-normal); }
+.signin-step a.ld-pill-line { margin-top: 0; text-decoration: none; }
+.signin-or { margin: var(--sp-1) 0 0; color: var(--text-faint); font-size: var(--fs-sm); text-align: center; }
+/* an app's own browser: no Google there (inAppBrowser.css hides the button), so no "or" and no word about it */
+[data-inapp] .signin-or, [data-inapp] .signin-both { display: none; }
+.signin-error:empty { display: none; }
+.signin-error { margin: 0; padding: var(--sp-2-5) var(--sp-3-5); border-radius: var(--r-lg); background: var(--tint-err); color: var(--err); font-size: var(--fs-md); }
+.signin-close { align-self: center; border: 0; background: none; color: var(--text-dim); font: inherit; padding: var(--sp-2); cursor: pointer; }
+.signin-sheet :focus-visible { outline: var(--bw-2) solid var(--text); outline-offset: var(--sp-1); }
+
+/* inside the sheet, the way out sits under a hairline */
+.signin-card .inapp-way { margin-top: var(--sp-1); padding-top: var(--sp-4); border-top: var(--bw) solid var(--line); }

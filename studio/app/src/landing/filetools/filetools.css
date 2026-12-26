@@ -1,0 +1,84 @@
+/* The tools for the visitor's own sound files (FileTool.tsx), in the page's world (landing/worlds.css sets the --uc-*
+   values) and with the small tools' choice buttons (made/made.css .tl-*). Tokens only. */
+.ft-tool { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+.ft-tool p { margin: 0; }
+.ft-tool [hidden] { display: none; }
+.ft-drop { position: relative; display: grid; justify-items: center; gap: var(--sp-3); padding: var(--sp-8) var(--sp-4); border: var(--bw-2) dashed var(--uc-card-line); border-radius: var(--r-xl); text-align: center; cursor: pointer; }
+.ft-drop:hover, .ft-drop[data-over] { border-color: var(--uc-accent); background: var(--uc-bubble); }
+.ft-drop input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ft-drop:focus-within { outline: var(--bw-2) solid var(--uc-hi); outline-offset: var(--sp-1); }
+.ft-drop strong { color: var(--uc-card-ink); font: var(--uc-h2-weight) var(--fs-2xl)/var(--lh-tight) var(--uc-h2-font); text-transform: var(--uc-h2-case); letter-spacing: var(--uc-h2-ls); }
+.ft-stays { color: var(--uc-card-mist); font-size: var(--fs-md); line-height: var(--lh-normal); text-align: center; }
+.ft-stays b { color: var(--uc-card-ink); }
+.ft-example { text-align: center; }
+.ft-btn { min-height: var(--control-touch); padding: 0 var(--sp-5); border: 0; border-radius: var(--uc-cta-radius); background: transparent; box-shadow: inset 0 0 0 var(--bw) var(--uc-card-line);
+  color: var(--uc-card-ink); font: var(--fw-semibold) var(--fs-md)/var(--lh-snug) var(--ui); cursor: pointer; }
+.ft-btn:hover { background: var(--uc-bubble); }
+.ft-btn[data-playing='true'] { box-shadow: inset 0 0 0 var(--bw-2) var(--uc-accent); }
+.ft-tool button:disabled { opacity: var(--op-disabled); cursor: default; }
+.landing .ft-tool :is(button, a):focus-visible { outline: var(--bw-2) solid var(--uc-hi); outline-offset: var(--sp-1); }
+/* a file is open: the place to drop another is one quiet row */
+.ft-tool[data-open='true'] .ft-drop { padding: var(--sp-2); border-width: var(--bw); }
+.ft-tool[data-open='true'] :is(.ft-drop strong, .ft-drop .uc-fine, .ft-example) { display: none; }
+.landing .ft-tool[data-open='true'] .ft-drop .uc-cta { height: var(--control-touch); background: transparent; box-shadow: none; color: var(--uc-card-ink) !important; font-size: var(--fs-md); }
+/* the file that is open */
+.ft-name { color: var(--uc-card-mist); font-size: var(--fs-md); line-height: var(--lh-snug); overflow-wrap: anywhere; }
+/* what the tool found, in one line */
+.ft-found { color: var(--uc-card-ink); font: var(--fw-semibold) var(--fs-xl)/var(--lh-snug) var(--ui); }
+.ft-found:empty, .ft-now:empty { display: none; }
+.ft-found[data-verdict]:not([data-verdict='']) { padding: var(--sp-3) var(--sp-4); border-inline-start: var(--bw-3) solid var(--uc-accent); border-radius: var(--r-sm); background: var(--uc-bubble); }
+.ft-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+.ft-panel .uc-actions { margin-top: 0; }
+.ft-panel .tl-pick legend { line-height: var(--lh-snug); }
+.ft-panel .tl-choice span { height: auto; min-height: var(--control-touch); white-space: normal; box-sizing: border-box; }
+.ft-now { color: var(--uc-card-ink); font-size: var(--fs-lg); line-height: var(--lh-normal); }
+/* the file's shape, the part in use, the place that sounds */
+.ft-wave { --from: 0; --to: 1; --head: -1; position: relative; overflow: hidden; height: var(--sz-24); border-radius: var(--r-md); background: var(--uc-bubble); }
+.ft-wave > div { display: flex; align-items: center; gap: var(--bw); height: 100%; }
+.ft-wave span { flex: 1; min-width: 0; height: var(--h); border-radius: var(--r-2xs); background: var(--uc-accent); }
+.ft-region::before, .ft-region::after { content: ''; position: absolute; top: 0; bottom: 0; background: var(--uc-page-bg); opacity: var(--op-hint); }
+.ft-region::before { inset-inline-start: 0; width: calc(var(--from) * 100%); }
+.ft-region::after { inset-inline-end: 0; width: calc((1 - var(--to)) * 100%); }
+.ft-head { position: absolute; top: 0; bottom: 0; inset-inline-start: calc(var(--head) * 100%); width: var(--bw-2); background: var(--uc-card-ink); }
+.ft-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.ft-sliders.ft-one { grid-template-columns: minmax(0, 1fr); max-width: var(--sz-80); }
+.ft-sliders label > span { display: flex; justify-content: space-between; gap: var(--sp-2); color: var(--uc-card-mist); font-size: var(--fs-sm); }
+.ft-sliders output { color: var(--uc-card-ink); font-family: var(--mono); }
+.ft-sliders input { width: 100%; height: var(--control-touch); margin: 0; accent-color: var(--uc-accent); cursor: pointer; }
+/* the join, close up */
+.ft-join { margin: 0; }
+.ft-join svg { display: block; width: 100%; height: var(--sz-24); border-radius: var(--r-md); background: linear-gradient(90deg, transparent calc(50% - var(--bw)), var(--uc-card-line) 0 calc(50% + var(--bw)), transparent 0), var(--uc-bubble); }
+.ft-join path { fill: none; stroke: var(--uc-accent); stroke-width: var(--bw-2); vector-effect: non-scaling-stroke; }
+.ft-join .ft-join-start { stroke: var(--uc-card-ink); }
+.ft-join figcaption { margin-top: var(--sp-1-5); color: var(--uc-card-mist); font-size: var(--fs-sm); text-align: center; }
+.ft-check { display: flex; align-items: center; gap: var(--sp-2-5); min-height: var(--control-touch); color: var(--uc-card-ink); font-size: var(--fs-md); cursor: pointer; }
+.ft-check input { flex: none; width: var(--sz-5); height: var(--sz-5); margin: 0; accent-color: var(--uc-accent); }
+/* the new length */
+.ft-length { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-4); }
+.ft-time span { display: block; margin-bottom: var(--sp-1-5); color: var(--uc-card-mist); font-size: var(--fs-sm); }
+.ft-time input { box-sizing: border-box; width: var(--sz-30); height: var(--sz-12); padding: 0 var(--sp-3); border: var(--bw) solid var(--uc-card-line); border-radius: var(--r-md); background: var(--uc-bubble); color: var(--uc-card-ink);
+  font: var(--fw-bold) var(--fs-2xl)/var(--lh-none) var(--mono); text-align: center; }
+.ft-time input[aria-invalid='true'] { border-color: var(--uc-hi); border-style: dashed; }
+.ft-chip { min-width: var(--sz-14); min-height: var(--control-touch); padding: 0 var(--sp-3); border: 0; border-radius: var(--uc-cta-radius); background: transparent; box-shadow: inset 0 0 0 var(--bw) var(--uc-card-line); color: var(--uc-card-ink); font: var(--fw-semibold) var(--fs-md)/var(--lh-none) var(--ui); cursor: pointer; }
+.ft-chip:hover { background: var(--uc-bubble); }
+/* the stretches it plays, one after the other */
+.ft-pieces { display: flex; gap: var(--bw-2); height: var(--sz-4); }
+.ft-pieces i { flex: var(--n) 1 0; min-width: 0; border-radius: var(--r-2xs); background: var(--uc-accent); opacity: var(--op-muted); }
+.ft-pieces i:nth-child(odd) { opacity: 1; }
+/* the files and their numbers */
+.ft-files { width: 100%; border-collapse: collapse; color: var(--uc-card-ink); font-size: var(--fs-md); }
+.ft-files th, .ft-files td { padding: var(--sp-3) var(--sp-2); border-bottom: var(--bw) solid var(--uc-card-line); text-align: start; vertical-align: top; }
+.ft-files thead th { color: var(--uc-card-mist); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.ft-files tbody th { font-weight: var(--fw-semibold); overflow-wrap: anywhere; }
+.ft-files td { white-space: nowrap; font-family: var(--mono); font-size: var(--fs-sm); }
+
+@media (max-width: 560px) {
+  .ft-drop { padding: var(--sp-6) var(--sp-3); }
+  .ft-files thead { display: none; }
+  .ft-files, .ft-files tbody, .ft-files tr, .ft-files tbody th, .ft-files td { display: block; }
+  .ft-files tr { padding: var(--sp-3) 0; border-bottom: var(--bw) solid var(--uc-card-line); }
+  .ft-files tbody th, .ft-files td { padding: var(--sp-1) 0; border: 0; }
+  .ft-files td { display: flex; justify-content: space-between; gap: var(--sp-3); }
+  .ft-files td::before { content: attr(data-who); color: var(--uc-card-mist); font-family: var(--ui); }
+  .ft-panel .uc-actions > * { width: 100%; justify-content: center; text-align: center; }
+}

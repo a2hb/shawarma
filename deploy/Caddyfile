@@ -1,0 +1,126 @@
+# TLS and security headers in front of the Shawarma server. SHAWARMA_DOMAIN and ACME_EMAIL come from .env
+# (docker-compose.yml passes them in).
+{
+	email {$ACME_EMAIL}
+}
+
+www.{$SHAWARMA_DOMAIN} {
+	redir https://{$SHAWARMA_DOMAIN}{uri} permanent
+}
+
+{$SHAWARMA_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Cross-Origin-Opener-Policy "same-origin-allow-popups"
+		# The server sends its pages' Content-Security-Policy, Permissions-Policy and Referrer-Policy itself
+		# (server/src/http/securityHeaders.ts: one policy for the app, one for the song runtime frame), so the
+		# hosted e2e checks what production sends. These defaults (?: only where the response has none)
+		# cover everything else: API answers, redirects, the sound packs.
+		?Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+		?Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), display-capture=(), browsing-topics=()"
+		?Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# The sound packs hosted mode offers (deploy/fetch-samples.mts, deploy/packs), fetched by the song
+	# runtime (an opaque-origin frame, hence CORS). Sample and soundfont files never change: cached for a year.
+	handle_path /packs/* {
+		root * /srv/packs
+		@wav path *.wav *.WAV
+		@mp3 path *.mp3
+		@ogg path *.ogg
+		@flac path *.flac
+		@json path *.json
+		@js path *.js
+		@files not path *.json
+		header Access-Control-Allow-Origin "*"
+		header @files Cache-Control "public, max-age=31536000, immutable"
+		header @wav Content-Type "audio/wav"
+		header @mp3 Content-Type "audio/mpeg"
+		header @ogg Content-Type "audio/ogg"
+		header @flac Content-Type "audio/flac"
+		header @js Content-Type "text/javascript; charset=utf-8"
+		# the sample maps are rewritten when the packs are fetched again: an hour
+		header @json {
+			Content-Type "application/json"
+			Cache-Control "public, max-age=3600"
+		}
+		file_server
+	}
+
+	# Caddy replaces any X-Forwarded-For the client sent with the client's address, so the server's
+	# TRUST_PROXY=1 rate limits see the real client and cannot be spoofed.
+	# lb_try_duration holds a request for a moment instead of answering 502/503 while the server restarts.
+	# The health check marks the only upstream down (the whole site answers 503) only after 3 checks in a row
+	# fail, each allowed 10 s: a short pause of the server or its database does not take the site off for 30 s.
+	handle {
+		reverse_proxy server:8787 {
+			# chat replies stream (server-sent events)
+			flush_interval -1
+			health_uri /health
+			health_interval 10s
+			health_timeout 10s
+			health_fails 3
+			health_passes 1
+			lb_try_duration 15s
+			lb_try_interval 250ms
+		}
+	}
+
+	# When the server can't answer (502/503/504, after lb_try_duration above), pages get a branded "back in a
+	# moment" page that retries every 15 s instead of an empty error. Only pages: the app's API, the agent API (/v1, /mcp, OAuth) and sign-in
+	# calls keep their empty error body, which the editor reads as "offline"; the song runtime and the sound
+	# packs keep theirs too. The page is inline, so nothing extra ships with the stack.
+	handle_errors 502 503 504 {
+		@page not path /api/* /auth/* /packs/* /kits/* /runtime.html /assets/* /v1/* /mcp /oauth/token /oauth/register /oauth/revoke /.well-known/*
+		handle @page {
+			header Content-Type "text/html; charset=utf-8"
+			header Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'"
+			header Cache-Control "no-store"
+			header Retry-After "15"
+			respond <<HTML
+			<!doctype html>
+			<html lang="en">
+			<head>
+			<meta charset="utf-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1">
+			<meta http-equiv="refresh" content="15">
+			<meta name="robots" content="noindex">
+			<title>Back in a moment · Shawarma</title>
+			<style>
+			body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fafaf9;color:#161616;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+			main{max-width:440px;padding:32px 24px;text-align:center}
+			.mark{font-weight:700;letter-spacing:-.01em;margin:0 0 40px}
+			h1{font-size:28px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+			p{margin:0 0 12px;color:#6b6b69}
+			.dots{display:inline-flex;gap:6px;margin:20px 0 28px}
+			.dots i{width:8px;height:8px;border-radius:50%;background:#161616;opacity:.25;animation:b 1.2s infinite}
+			.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+			@keyframes b{50%{opacity:1}}
+			@media (prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.5}}
+			a{color:#161616;text-underline-offset:3px}
+			</style>
+			</head>
+			<body>
+			<main>
+			<p class="mark">Shawarma</p>
+			<h1>Back in a moment</h1>
+			<p>Shawarma can&rsquo;t answer right now, usually because it&rsquo;s restarting. Your tracks are safe.</p>
+			<p>This page tries again by itself every 15 seconds.</p>
+			<div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+			<p><a href="/">Try now</a> &middot; <a href="/contact">Contact us</a></p>
+			</main>
+			</body>
+			</html>
+			HTML 503
+		}
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

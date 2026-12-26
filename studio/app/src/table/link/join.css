@@ -1,0 +1,33 @@
+/* A player's page (link/JoinPage.tsx): one lamp, one button. The helper's has the board under it. */
+.tbj { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow-y: auto; background: radial-gradient(ellipse 80% 50% at 50% 30%, color-mix(in srgb, var(--tb-lamp, var(--tb-card)) var(--tb-glow), transparent), transparent 75%), var(--tb-night); }
+.tbj[data-heat='1'] { --tb-lamp: var(--tb-heat-1); }
+.tbj[data-heat='2'] { --tb-lamp: var(--tb-heat-2); }
+.tbj[data-heat='3'] { --tb-lamp: var(--tb-heat-3); }
+.tbj[data-heat='4'] { --tb-lamp: var(--tb-heat-4); }
+.tbj button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+.tbj button:disabled { opacity: var(--op-disabled); cursor: default; }
+.tbj :focus-visible { outline: var(--bw-2) solid var(--tb-ink); outline-offset: var(--sp-0-5); }
+.tbj > header { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); font-size: var(--fs-lg); }
+.tbj-hear { display: grid; align-content: center; justify-items: center; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5) var(--sp-16); text-align: center; }
+.tbj-lamp { inline-size: var(--sz-30); block-size: var(--sz-30); color: var(--tb-lamp, var(--tb-dim)); --tb-glyph-w: 0.9; transition: color var(--dur-slow) var(--ease-out); }
+.tbj[data-playing] .tbj-lamp { animation: tbj-lamp var(--tb-breath) var(--ease-in-out) infinite; }
+@keyframes tbj-lamp { 50% { opacity: var(--op-icon-dim); } }
+.tbj h1 { margin: 0; font-family: var(--tb-title-face); font-weight: var(--fw-regular); font-size: var(--fs-4xl); line-height: var(--lh-tight); text-wrap: balance; }
+:root[lang='ar'] .tbj h1 { font-family: var(--ui); font-weight: var(--fw-black); }
+.tbj-hear > p { margin: 0; max-inline-size: 34ch; font-size: var(--fs-lg); line-height: var(--lh-normal); color: var(--tb-dim); }
+.tbj .tb-go { min-block-size: var(--sz-15); min-inline-size: var(--sz-50); display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r-pill); background: var(--tb-ink); color: var(--tb-on-light); font-size: var(--fs-xl); font-weight: var(--fw-bold); }
+.tbj .tb-go.tb-soft { background: var(--tb-raise); color: var(--tb-ink); }
+.tbj .tb-fader { inline-size: min(100%, var(--sz-100)); text-align: start; }
+.tbj.helper { display: block; }
+.tbj.helper .tbj-hear { grid-template-columns: minmax(0, 1fr) auto; justify-items: start; text-align: start; gap: var(--sp-1) var(--sp-4); padding: var(--sp-2) var(--sp-4) var(--sp-4); }
+.tbj.helper h1 { font-size: var(--fs-2xl); }
+.tbj.helper .tbj-tap { grid-column: 2; grid-row: 1 / 3; }
+.tbj.helper .tbj-hear > .tb-fader { grid-column: 1 / 3; }
+.tbj.helper .tb-go { min-block-size: var(--sz-11); min-inline-size: 0; padding-inline: var(--sp-4); font-size: var(--fs-md); }
+.tbj-board.tb { display: flex; flex-direction: column; block-size: auto; overflow: visible; background: none; gap: var(--sp-3); padding: 0 var(--sp-4) var(--sp-8); inline-size: 100%; max-inline-size: var(--sz-300); margin-inline: auto; }
+/* (the board's rows are its own height and the page scrolls; it has no tabs, so its scenes always show) */
+.tbj-board.tb > * { flex: none; }
+.tbj-board.tb .tb-scenes { padding: 0; overflow: visible; visibility: visible; grid-auto-rows: auto; }
+.tbj-board.tb .tb-scene { min-block-size: var(--sz-30); }
+.tbj-board.tb::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .tbj[data-playing] .tbj-lamp { animation: none; } }

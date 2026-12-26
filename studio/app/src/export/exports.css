@@ -1,0 +1,46 @@
+/* Exports tab and the export popover's range picker. */
+.exports-tab { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-3); }
+.exports-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.exports-head h2 { margin: 0; font: var(--fw-medium) var(--fs-lg)/var(--lh-tight) var(--ui); letter-spacing: var(--ls-normal); }
+.exports-note { font-size: var(--fs-sm); line-height: var(--lh-normal); }
+.exports-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2-5); padding: var(--sp-4); border: var(--bw) dashed var(--line); border-radius: var(--r-xl); color: var(--text-dim); }
+.exports-empty p { margin: 0; }
+.export-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.export-item { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3); border-radius: var(--r-xl); background: var(--bg); border: var(--bw) solid var(--line); }
+.export-top, .export-bottom { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-width: 0; }
+.export-name { font: var(--fs-sm)/var(--lh-snug) var(--mono); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.export-meta { display: inline-flex; gap: var(--sp-2-5); flex: none; font-size: var(--fs-xs); color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.export-audio { width: 100%; height: var(--sz-8-5); }
+.export-files { display: inline-flex; flex-wrap: wrap; gap: var(--sp-1); min-width: 0; }
+.export-actions { display: inline-flex; gap: var(--sp-1); flex: none; }
+.export-actions .btn { height: var(--sz-6-5); padding: 0 var(--sp-2); }
+
+.export-options { min-width: var(--sz-70); display: flex; flex-direction: column; gap: var(--sp-2-5); }
+.export-range { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-1-5); }
+.export-range legend { padding: 0; margin-bottom: var(--sp-1-5); font-weight: var(--fw-medium); color: var(--text); }
+.export-range .check { display: flex; align-items: center; gap: var(--sp-2); }
+.export-range .hint { margin: 0; font-size: var(--fs-xs); }
+.export-range .err-text { margin: 0; font-size: var(--fs-xs); }
+.export-select, .cycle-fields input { height: var(--sz-7); background: var(--bg); color: var(--text); border: var(--bw) solid var(--line); border-radius: var(--r-sm); font: var(--fs-sm) var(--ui); padding: 0 var(--sp-2); }
+.export-select { margin-inline-start: var(--sp-6); max-width: calc(100% - var(--sz-6)); }
+.cycle-fields { margin-inline-start: var(--sp-6); font-size: var(--fs-sm); color: var(--text-dim); }
+.cycle-fields label { display: inline-flex; align-items: center; gap: var(--sp-1-5); }
+.cycle-fields input { width: var(--sz-16); font-family: var(--mono); }
+.export-select:focus, .cycle-fields input:focus { outline: 0; border-color: var(--accent); }
+/* an exact length: the usual ones, and the person's own */
+.export-lengths { margin-inline-start: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--text-dim); }
+.export-lengths .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1-5); }
+.export-lengths .btn[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.export-lengths input { width: var(--sz-16); height: var(--sz-7); background: var(--bg); color: var(--text); border: var(--bw) solid var(--line); border-radius: var(--r-sm); font: var(--fs-sm) var(--mono); padding: 0 var(--sp-2); }
+.export-lengths input:focus { outline: 0; border-color: var(--accent); }
+/* Video for TikTok: the export menu's section and the Exports tab's player (9:16) */
+.export-video { margin-top: var(--sp-3-5); padding-top: var(--sp-3); border-top: var(--bw) solid var(--line); display: flex; flex-direction: column; gap: var(--sp-2); }
+.export-video h3 { margin: 0; font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.export-video .btn { align-self: flex-start; }
+.export-video-player { display: block; width: var(--sz-45); aspect-ratio: 9 / 16; border-radius: var(--r-md); border: var(--bw) solid var(--line); background: var(--sidebar); margin: var(--sp-1-5) 0; }
+/* the credit line: saved in the file's tags, and offered to paste under a video */
+.export-credit { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3); border: var(--bw) solid var(--line); border-radius: var(--r-md); background: var(--bg); }
+.export-credit .switch-row { margin: 0; }
+.export-credit-label { font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.export-credit-text { font-size: var(--fs-md); font-weight: var(--fw-medium); }
+.export-credit p { margin: 0; font-size: var(--fs-sm); }

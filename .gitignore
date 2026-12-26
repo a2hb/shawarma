@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-render/
+.env
+test-results/
+playwright-report/
+*.log
+.claude/
+/server/models/
+# bench results only; the bench scripts, cases and graders are tracked in server/eval/bench/
+/server/eval/out/
+/deploy/packs/

@@ -1,0 +1,15 @@
+/* The rights certificate's page (CertificatePage.tsx) on the landing's document frame, and its card in Downloads. Tokens
+   only, logical properties only (Arabic runs right to left). */
+.cert-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--sp-6); margin: var(--sp-6) 0; border-block-start: var(--bw) solid var(--ld-hair); }
+.cert-facts > div { padding-block: var(--sp-3); border-block-end: var(--bw) solid var(--ld-hair); min-width: 0; }
+.cert-facts dt { color: var(--ld-dim); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+.cert-facts dd { margin: var(--sp-0-5) 0 0; color: var(--ld-ink); font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.cert-foot { color: var(--ld-dim); }
+.cert-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--sp-2); }
+.cert-row input { flex: 1 1 var(--sz-62); min-width: 0; height: var(--sz-11-5); padding: 0 var(--sp-5); border: 0; border-radius: var(--r-pill);
+  background: var(--raised); color: var(--ld-ink); box-shadow: inset 0 0 0 var(--bw) var(--ld-hair); font: var(--fs-lg)/var(--lh-normal) var(--mono); }
+@media (max-width: 560px) { .cert-facts { grid-template-columns: minmax(0, 1fr); } }
+
+/* Downloads' card: the public name's switch, on the parts card's frame */
+.cert-card .cert-name { font-size: var(--fs-sm); line-height: var(--lh-snug); }
+.cert-card .cert-name small { display: block; color: var(--text-dim); font-size: inherit; }

@@ -1,0 +1,21 @@
+/* "One track a week by email" (TrackMailBox.tsx), on the daily page and the library pages. Tokens and logical
+   properties only; the field and the button are touch-high everywhere and sit under each other on a phone. */
+.track-mail { margin: var(--sp-10) 0 0; padding: var(--sp-6); border-radius: var(--r-2xl); border: var(--bw) solid var(--line); background: var(--raised); color: var(--text); }
+.track-mail h2 { margin: 0 0 var(--sp-1); font: var(--fw-medium) var(--fs-2xl)/var(--lh-snug) var(--ui); }
+.track-mail p { margin: 0; color: var(--text-dim); font-size: var(--fs-md); line-height: var(--lh-normal); }
+.track-mail form { display: flex; gap: var(--sp-2); max-width: var(--sz-155); margin: var(--sp-4) 0 var(--sp-3); }
+.track-mail input { flex: 1 1 auto; min-width: 0; height: var(--control-touch); box-sizing: border-box; padding: 0 var(--sp-4); border: var(--bw) solid var(--line-strong); border-radius: var(--r-pill); background: var(--bg); color: var(--text); font: var(--fs-lg) var(--ui); }
+.track-mail input::placeholder { color: var(--text-dim); opacity: 1; }
+/* its place is kept until the server has said whether it is offered: the page does not move when it comes */
+.track-mail.waiting { visibility: hidden; }
+[dir="rtl"] .track-mail input:placeholder-shown { text-align: end; }
+.track-mail .btn { flex: none; justify-content: center; height: var(--control-touch); padding: 0 var(--sp-5); }
+.track-mail .track-mail-note { font-size: var(--fs-sm); }
+.track-mail .track-mail-note a { color: inherit; text-decoration: underline; }
+.track-mail .track-mail-error { margin-bottom: var(--sp-2); color: var(--err); }
+@media (max-width: 560px) {
+  .track-mail { padding: var(--sp-5) var(--sp-4); }
+  .track-mail form { flex-direction: column; }
+  .track-mail input { flex: none; }
+  .track-mail .btn { width: 100%; }
+}

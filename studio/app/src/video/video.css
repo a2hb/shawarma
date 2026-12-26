@@ -1,0 +1,98 @@
+/* "Music for my video": the phone's sheet (.vf-sheet, the PhoneSheet shape) and the laptop's card above the parts in
+   the Track tab (.vf-card). The timeline reuses the player's rows (player.css): Cuts, Sections, the parts. */
+.vf-form { display: flex; flex-direction: column; gap: var(--sp-5); padding-block-end: var(--sp-4); }
+.vf-sheet .phone-sheet-title { margin-block-end: 0; font-size: var(--fs-3xl); }
+.vf-lead { margin: 0; color: var(--text-dim); font: var(--fs-lg)/var(--lh-normal) var(--ui); }
+.vf-group { display: flex; flex-direction: column; gap: var(--sp-2); }
+.vf-label { margin: 0; color: var(--text-faint); font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--ui); }
+.vf-hint { margin: 0; color: var(--text-faint); font: var(--fs-sm)/var(--lh-snug) var(--ui); }
+.vf-problem { margin: 0; color: var(--err); font: var(--fs-md)/var(--lh-snug) var(--ui); }
+.vf-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.vf-chip { height: var(--sz-10); padding: 0 var(--sp-4); border-radius: var(--r-pill); font-size: var(--fs-md); }
+.vf-chip[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.vf-other { width: var(--sz-33); height: var(--sz-10); padding: 0 var(--sp-3); border: var(--bw) solid var(--line-strong); border-radius: var(--r-pill); background: var(--bg); color: var(--text); font: var(--fs-lg)/var(--lh-none) var(--ui); }
+.vf-drop { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); padding: var(--sp-6) var(--sp-4); border: var(--bw) dashed var(--line-strong); border-radius: var(--r-2xl); color: var(--text-dim); text-align: center; }
+.vf-drop p { margin: 0; font: var(--fs-md)/var(--lh-normal) var(--ui); }
+.vf-drop .btn { gap: var(--sp-2); height: var(--sz-11); padding-inline: var(--sp-5); border-radius: var(--r-pill); font-size: var(--fs-md); }
+.vf-picked { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--text); }
+
+/* state 2: the clip beside the words */
+.vf-fit { display: flex; gap: var(--sp-4); align-items: stretch; }
+.vf-clip { position: relative; flex: none; width: var(--sz-33); aspect-ratio: 9 / 16; border-radius: var(--r-md); border: var(--bw) solid var(--line); background: var(--sidebar);
+  display: flex; align-items: center; justify-content: center; color: var(--text-faint); overflow: hidden; }
+.vf-clip-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vf-clip-play { position: relative; display: flex; align-items: center; justify-content: center; width: var(--sz-10); height: var(--sz-10); padding: 0; border: 0; border-radius: var(--r-pill);
+  background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+.vf-clip[data-playing='true'] .vf-clip-play { opacity: var(--op-hint); }
+.vf-clip-tag { position: absolute; inset-block-end: var(--sp-2); inset-inline: var(--sp-2); display: flex; justify-content: space-between; color: var(--text-dim); font: var(--fs-xs)/var(--lh-none) var(--mono); }
+/* over the clip's own picture: each word on a small plate of the page colour, so it reads on any frame */
+.vf-clip-video ~ .vf-clip-tag span { padding: var(--sp-0-5) var(--sp-1); border-radius: var(--r-xs); background: color-mix(in srgb, var(--bg) 80%, transparent); color: var(--text); }
+.vf-fit-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-2); justify-content: center; }
+.vf-fit-side .pill { align-self: flex-start; height: var(--sz-6); padding: 0 var(--sp-2-5); font-size: var(--fs-sm); }
+.vf-name { font: var(--fw-semibold) var(--fs-2xl)/var(--lh-tight) var(--ui); letter-spacing: var(--ls-tight); overflow-wrap: anywhere; }
+.vf-words { color: var(--text-dim); font: var(--fs-md)/var(--lh-normal) var(--ui); }
+.vf-meta { display: block; }
+.vf-ai { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); justify-content: center; }
+.vf-ai strong { font: var(--fw-medium) var(--fs-lg)/var(--lh-snug) var(--ui); }
+.vf-ai p { margin: 0; color: var(--text-dim); font: var(--fs-md)/var(--lh-normal) var(--ui); }
+
+/* the timeline: Cuts, Sections and the parts, on the player's rows */
+.vf-time { --head-w: var(--sz-14); padding: var(--sp-3) var(--sp-3-5) var(--sp-3-5); border: var(--bw) solid var(--line); border-radius: var(--r-md); background: var(--raised); }
+.vf-time .player-track { height: var(--sz-7); }
+.vf-time .player-row-head { min-width: 0; }
+.vf-time .player-lane-name { font-size: var(--fs-md); font-weight: var(--fw-regular); }
+.vf-cuts .player-track.vf-cut-line { background: var(--sunken); cursor: copy; }
+.vf-cut { position: absolute; inset-block: 0; inset-inline-start: calc(var(--at) * 100%); width: var(--sz-4); padding: 0; border: 0; transform: translateX(-50%); cursor: pointer;
+  background: linear-gradient(var(--text-faint), var(--text-faint)) center / var(--bw-2) 100% no-repeat; }
+.vf-cut.hit { z-index: var(--z-base); background-image: linear-gradient(var(--brand-ember), var(--brand-ember)); }
+.vf-cut.hit::after { content: attr(data-time); position: absolute; inset-block-start: calc(-1 * var(--sp-0-5)); inset-inline-start: calc(50% + var(--sp-1)); padding: var(--sp-0-5) var(--sp-1-5);
+  border-radius: var(--r-sm); background: var(--brand-ember); color: var(--bg); font: var(--fw-medium) var(--fs-xs)/var(--lh-snug) var(--mono); white-space: nowrap; pointer-events: none; }
+.vf-section { inset-inline-start: calc(var(--at) * 100%); width: calc(var(--w) * 100%); overflow: hidden; white-space: normal; font-size: var(--fs-sm); }
+.vf-block { inset-inline-start: calc(var(--at) * 100%); width: calc(var(--w) * 100% - var(--sp-1)); }
+.vf-scale { direction: ltr; display: flex; justify-content: space-between; margin-block-start: var(--sp-2); margin-inline-start: calc(var(--head-w) + var(--sp-3)); color: var(--text-faint); font: var(--fs-xs)/var(--lh-none) var(--mono); }
+
+/* the foot's one action */
+.vf-foot { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2); text-align: center; }
+.vf-foot .btn { gap: var(--sp-2); }
+.vf-save { gap: var(--sp-2); }
+.vf-fallback { display: flex; flex-direction: column; gap: var(--sp-1); }
+.vf-fallback-title { font: var(--fw-medium) var(--fs-lg)/var(--lh-snug) var(--ui); }
+
+/* state 3: the video is ready */
+.vf-ready { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); text-align: center; }
+.vf-ready > strong { font: var(--fw-semibold) var(--fs-2xl)/var(--lh-tight) var(--ui); }
+.vf-made { width: var(--sz-45); max-height: var(--sz-80); aspect-ratio: 9 / 16; border-radius: var(--r-md); border: var(--bw) solid var(--line); background: var(--sidebar); object-fit: contain; }
+.vf-row-btns { align-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--sp-2); }
+.vf-row-btns .btn, .vf-wide { height: var(--control-touch); justify-content: center; border-radius: var(--r-pill); font-size: var(--fs-md); }
+.vf-mark { align-self: stretch; text-align: start; padding-block-end: var(--sp-4); border-block-end: var(--bw) solid var(--line); }
+.vf-mark small { display: block; color: var(--text-faint); font-size: var(--fs-sm); }
+p.vf-mark { margin: 0; color: var(--text); }
+.vf-alone { border: var(--bw) solid var(--line); background: var(--raised); color: var(--text); text-align: start; cursor: pointer; }
+.vf-alone .track-card-text { flex: 1; }
+.vf-alone-icon { flex: none; color: var(--text-faint); }
+.vf-wide { width: 100%; }
+
+/* the laptop's card, above the parts in the Track tab */
+.vf-card { position: relative; flex: none; display: flex; flex-direction: column; gap: var(--sp-4); margin: var(--sp-6) var(--sp-6) 0; padding: var(--sp-4); border: var(--bw) solid var(--line);
+  border-radius: var(--r-2xl); background: var(--bg); }
+.vf-close { position: absolute; inset-block-start: var(--sp-2); inset-inline-end: var(--sp-2); }
+.vf-card h2 { margin: 0; font: var(--fw-semibold) var(--fs-xl)/var(--lh-tight) var(--ui); }
+.vf-card .vf-lead { font-size: var(--fs-md); }
+.vf-card-add { display: flex; flex-direction: column; gap: var(--sp-3); }
+.vf-card-row { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; }
+.vf-card-row .vf-drop { padding: var(--sp-4); }
+.vf-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.vf-card-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-3); justify-content: center; padding-inline-end: var(--sp-8); }
+.vf-card .vf-name { font-size: var(--fs-xl); }
+.vf-card .vf-words { font-size: var(--fs-sm); }
+.vf-card .vf-clip { width: var(--sz-33); }
+.vf-card .vf-time { --head-w: var(--sz-24); border: 0; padding: 0; background: transparent; }
+.vf-card-ready { display: flex; gap: var(--sp-6); align-items: flex-start; }
+.vf-card-ready .vf-ready { flex: none; align-items: flex-start; text-align: start; }
+.vf-card-ready .vf-made { width: var(--sz-33); }
+.vf-card-ready .vf-row-btns { grid-template-columns: auto; justify-content: start; }
+/* the card takes no room from the parts under it: the tab scrolls, and the rows keep their height */
+.code-tab.player-mode:has(> .vf-card) { overflow-y: auto; overscroll-behavior: contain; }
+.code-tab.player-mode > .vf-card + .player { flex: none; min-height: auto; overflow: visible; }
+.code-tab.player-mode > .vf-card + .player :is(.player-arrange, .player-lanes, .player-lane) { flex-shrink: 0; }
+.code-tab.player-mode > .vf-card + .player { padding-block-start: var(--sp-5); }

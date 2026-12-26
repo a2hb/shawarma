@@ -1,0 +1,37 @@
+/* The page around the room (/table): the same night, so the room does not end at a line. */
+.tbp { background: var(--tb-night); color: var(--tb-ink); }
+body:has(.tbp) { background: var(--tb-night); }
+.tbp-room { block-size: calc(100dvh - var(--sz-30)); min-block-size: var(--sz-140); }
+.tbp { --tbp-edge: var(--sp-4); }
+/* the room runs from edge to edge, so the header, the text and the footer start on its line, not on the site's column */
+.landing.tbp > :is(.ld-nav, .ld-foot) { max-width: none; padding-inline: var(--tbp-edge); }
+.tbp-body { display: grid; gap: var(--sp-16); padding: var(--sp-5) var(--tbp-edge) var(--sp-24); }
+.tbp-body :is(p, ol) { max-inline-size: 72ch; }
+.tbp-ai { margin: 0; max-inline-size: 62ch; font-size: var(--fs-lg); line-height: var(--lh-normal); color: var(--tb-dim); }
+.tbp-body h2 { margin: 0 0 var(--sp-5); font-family: var(--tb-title-face); font-weight: var(--fw-regular); font-size: var(--fs-5xl); line-height: var(--lh-tight); }
+:root[lang='ar'] .tbp-body h2 { font-family: var(--ui); font-weight: var(--fw-black); }
+.tbp-body h3 { margin: 0 0 var(--sp-1-5); font-size: var(--fs-xl); font-weight: var(--fw-bold); line-height: var(--lh-snug); }
+.tbp-body p { margin: 0; font-size: var(--fs-lg); line-height: var(--lh-loose); color: var(--tb-dim); }
+.tbp-what { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-6) var(--sp-10); }
+.tbp-what li { padding-block-start: var(--sp-4); border-block-start: var(--bw-2) solid var(--tb-line-strong); }
+.tbp-body #discord + p { margin-block-end: var(--sp-6); }
+.tbp-use ol { margin: 0; padding-inline-start: var(--sp-5); display: grid; gap: var(--sp-1-5); font-size: var(--fs-lg); line-height: var(--lh-normal); color: var(--tb-dim); }
+.tbp-use ol li { padding: 0; border: 0; }
+.tbp-body .tbp-keys { display: none; margin-block-start: var(--sp-8); }
+.tbp-body a:not(.tbp-go) { color: var(--tb-ink); }
+.tbp-own { justify-items: start; display: grid; }
+.tbp-own h2 { margin-block-end: var(--sp-3); }
+.tbp-own h3 { margin-block: var(--sp-8) 0; }
+.tbp-body .tbp-own .tbp-go { color: var(--tb-on-light); }
+.tbp-own .tbp-from { margin-block-start: var(--sp-3); display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.tbp-from a { display: inline-flex; align-items: center; min-block-size: var(--sz-11); padding-inline: var(--sp-4); border: var(--bw) solid var(--tb-line-strong); border-radius: var(--r-pill); text-decoration: none; }
+.tbp-go { display: inline-flex; align-items: center; min-block-size: var(--sz-13); margin-block-start: var(--sp-5); padding-inline: var(--sp-6); border-radius: var(--r-pill); background: var(--tb-ink); color: var(--tb-on-light); font-size: var(--fs-lg); font-weight: var(--fw-bold); text-decoration: none; }
+.tbp-faq > div { padding-block: var(--sp-5); border-block-start: var(--bw) solid var(--tb-line); }
+.tb-is-full .tbp > :not(.tbp-room) { visibility: hidden; }
+/* a phone: a sheet covers the screen, not only the room, so it ends at the screen's own foot */
+@media (max-width: 700px) { .tbp-room > .tb:has(> .tb-over) { position: fixed; inset: 0; z-index: var(--z-modal); block-size: auto; } }
+@media (min-width: 700px) { .tbp { --tbp-edge: var(--sp-5); } }
+@media (min-width: 720px) { .tbp-what { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1366px) { .tbp-what { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .tbp-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-10); } .tbp-faq > :not(div) { grid-column: 1 / -1; } .tbp-use { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tbp-room { min-block-size: clamp(var(--sz-140), calc(100dvh - var(--sz-19)), var(--sz-180)); } .tbp-body .tbp-keys { display: block; } }
+@media (max-height: 500px) { .tbp-room { block-size: 100dvh; min-block-size: 0; } }

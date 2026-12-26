@@ -1,0 +1,171 @@
+/* Project dialogs (New, Rename, confirmations) and the draft-restore banner. Built on .modal from app.css. */
+.modal-wide { width: min(var(--sz-155), 94vw); }
+.modal-actions { display: flex; justify-content: flex-end; gap: var(--sp-2); }
+.modal-section strong { color: var(--text); font-weight: var(--fw-medium); }
+.modal p { margin: 0; line-height: var(--lh-normal); }
+
+.btn.btn-danger { background: var(--err); color: var(--err-ink); font-weight: var(--fw-medium); }
+.btn.btn-danger:hover:not(:disabled) { background: var(--err-hover); }
+.btn.danger { color: var(--err); }
+
+.new-project-form { display: flex; flex-direction: column; gap: var(--sp-4); }
+.field { display: flex; flex-direction: column; gap: var(--sp-1-5); font-size: var(--fs-sm); color: var(--text-dim); }
+.field input { width: 100%; box-sizing: border-box; font-family: var(--ui) !important; font-size: var(--fs-md) !important; }
+.field input:disabled { opacity: var(--op-muted); }
+
+.segmented { display: inline-flex; align-self: flex-start; gap: var(--sp-0-5); padding: var(--sp-1); border-radius: var(--r-pill); background: var(--sidebar); }
+.segmented button { height: var(--sz-7-5); padding: 0 var(--sp-4); border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text-dim); font: var(--fw-semibold) var(--fs-sm)/var(--lh-none) var(--ui); cursor: pointer; }
+.segmented button:hover { color: var(--text); }
+.segmented button.active { background: var(--raised); color: var(--text); }
+
+.template-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+/* the simple beat across the top, then the four songs two by two (no card left alone on a row) */
+.template-list > .template:first-child { grid-column: 1 / -1; }
+@media (max-width: 560px) { .template-list { grid-template-columns: minmax(0, 1fr); } }
+.template { position: relative; display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-2-5) var(--sp-3); border-radius: var(--r-xl); border: var(--bw) solid var(--line); background: var(--bg); cursor: pointer; }
+.template:hover { border-color: var(--text-faint); }
+.template.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.template:has(input:focus-visible) { outline: var(--bw-2) solid var(--accent); outline-offset: var(--sp-0-5); }
+.template input { position: absolute; opacity: 0; pointer-events: none; }
+.template-name { font-weight: var(--fw-medium); font-size: var(--fs-md); color: var(--text); }
+.template-desc { font-size: var(--fs-xs); line-height: var(--lh-snug); color: var(--text-dim); }
+
+.import-box { display: flex; flex-direction: column; gap: var(--sp-2-5); }
+.import-file { flex-wrap: wrap; }
+.import-file > .btn { position: relative; }
+.visually-hidden { position: absolute !important; width: var(--bw); height: var(--bw); padding: 0; margin: calc(-1 * var(--sp-px)); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.import-file .btn:has(input:focus-visible) { outline: var(--bw-2) solid var(--accent); outline-offset: var(--sp-0-5); }
+
+.pill { display: inline-flex; align-items: center; gap: var(--sp-1-5); height: var(--sz-6); padding: 0 var(--sp-2-5); border-radius: var(--r-pill); background: var(--raised); color: var(--text-dim); font-size: var(--fs-xs); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.chip-x { border: 0; background: transparent; color: var(--text-faint); cursor: pointer; padding: 0 var(--sp-0-5); font-size: var(--fs-md); line-height: var(--lh-none); }
+.chip-x:hover { color: var(--text); }
+
+.draft-banner { display: flex; align-items: center; gap: var(--sp-2-5); padding: var(--sp-2) var(--sp-3); background: var(--sidebar); color: var(--text); font-size: var(--fs-sm); border-bottom: var(--bw) solid var(--line); flex: none; }
+.draft-banner > span { flex: 1; min-width: 0; }
+.draft-banner .btn { height: var(--control-sm); }
+
+.sidebar-divider { height: var(--bw); margin: var(--sp-1) var(--sp-0-5); background: var(--line); }
+
+.trash-list { width: 100%; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-1-5); max-height: 50vh; overflow-y: auto; }
+.trash-item { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-2) var(--sp-2-5); border: var(--bw) solid var(--line); border-radius: var(--r-md); }
+.trash-what { display: flex; flex-direction: column; gap: var(--sp-0-5); min-width: 0; font-size: var(--fs-sm); }
+.trash-what strong { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trash-what .muted { font-size: var(--fs-xs); }
+
+/* Projects (ProjectsDialog) */
+.groups-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.groups-head p, .groups-head h3 { margin: 0; }
+.groups-head-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: flex-end; }
+.album-progress { margin: 0; font-variant-numeric: tabular-nums; }
+.groups-empty { color: var(--text-dim); padding: var(--sp-6) 0; text-align: center; }
+.groups-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--sz-55), 1fr)); gap: var(--sp-2-5); }
+.group-card { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1-5); padding: var(--sp-3-5); text-align: start; cursor: pointer;
+  border: var(--bw) solid var(--line); border-radius: var(--r-lg); background: var(--raised); color: var(--text); font: var(--fw-regular) var(--fs-sm)/var(--lh-snug) var(--ui); }
+.group-card:hover { border-color: var(--text); }
+.group-card strong { font: var(--fw-semibold) var(--fs-lg)/var(--lh-tight) var(--ui); }
+.group-memory { color: var(--text-dim); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.group-back { margin-block: 0 var(--sp-2); margin-inline: calc(-1 * var(--sp-2)) 0; }
+.projects-dialog .field { display: flex; flex-direction: column; gap: var(--sp-1-5); margin-bottom: var(--sp-3-5); font: var(--fw-medium) var(--fs-sm)/var(--lh-tight) var(--ui); }
+.projects-dialog .field textarea { resize: vertical; font: var(--fw-regular) var(--fs-md)/var(--lh-normal) var(--ui); padding: var(--sp-2-5) var(--sp-3); border: var(--bw) solid var(--line); border-radius: var(--r-md); background: var(--raised); color: var(--text); }
+.group-songs { margin: var(--sp-2) 0 0; padding-inline-start: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-1); }
+
+.projects-dialog .field input, .projects-dialog .field textarea { width: 100%; box-sizing: border-box; }
+
+/* the album's sounds (PaletteEditor): one row per role */
+.palette { display: flex; flex-direction: column; gap: var(--sp-3); }
+.palette-title { margin: 0 0 var(--sp-2); }
+.palette-roles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: var(--bw) solid var(--line); }
+.palette-role { border-bottom: var(--bw) solid var(--line); }
+.palette-row { display: grid; grid-template-columns: var(--sz-24) minmax(0, 1fr) auto auto auto; align-items: center; gap: var(--sp-2); padding: var(--sp-2) 0; }
+.palette-name { font: var(--fw-semibold) var(--fs-sm)/var(--lh-tight) var(--ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette-pick { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; height: var(--control-md); padding-block: 0; padding-inline: var(--sp-1) var(--sp-3); border: 0; border-radius: var(--r-pill);
+  background: var(--sunken); color: var(--text); font: var(--fs-sm)/var(--lh-none) var(--ui); cursor: pointer; text-align: start; }
+.palette-pick .ic { flex: none; width: var(--sz-6); height: var(--sz-6); padding: var(--sp-1-5); border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); }
+.palette-pick span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette-pick:hover { background: var(--hover); }
+.palette-pick.on { box-shadow: inset 0 0 0 var(--bw) var(--text); }
+.palette-cycle { display: inline-flex; align-items: center; gap: var(--sp-0-5); height: var(--control-md); padding: 0 var(--sp-0-5); border-radius: var(--r-pill); box-shadow: inset 0 0 0 var(--bw) var(--line);
+  color: var(--text-dim); font: var(--fs-xs)/var(--lh-none) var(--ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.palette-cycle button { width: var(--sz-6); height: var(--sz-6); border: 0; border-radius: var(--r-pill); background: transparent; color: var(--text); font: var(--fw-semibold) var(--fs-lg)/var(--lh-none) var(--ui); cursor: pointer; }
+.palette-cycle button:hover:not(:disabled) { background: var(--hover); }
+.palette-cycle button:disabled { opacity: var(--op-disabled); cursor: default; }
+.palette-keep { min-width: var(--sz-16); justify-content: center; }
+.palette-more[aria-expanded='true'] .ic { transform: rotate(180deg); }
+.palette-detail { display: flex; flex-direction: column; gap: var(--sp-3); padding-block: 0 var(--sp-3); padding-inline: var(--sz-24) 0; }
+.palette-pieces { display: flex; flex-wrap: wrap; gap: var(--sp-1-5); }
+.palette-piece { display: inline-flex; align-items: baseline; gap: var(--sp-1-5); height: var(--sz-7); padding: 0 var(--sp-2-5); border: 0; border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 var(--bw) var(--line); background: var(--raised); color: var(--text-dim); font: var(--fs-xs)/var(--sz-7) var(--mono); cursor: pointer; }
+.palette-piece strong { color: var(--text); font-family: var(--ui); }
+.palette-piece:hover:not(:disabled) { box-shadow: inset 0 0 0 var(--bw) var(--line-strong); }
+.palette-piece:disabled { cursor: default; }
+.palette-piece.swapped { box-shadow: inset 0 0 0 var(--bw) var(--text); }
+.palette-steer, .palette-add { display: flex; gap: var(--sp-2); }
+.palette-steer input, .palette-add input { flex: 1; min-width: 0; height: var(--control-md); padding: 0 var(--sp-3); border: 0; border-radius: var(--r-md);
+  box-shadow: inset 0 0 0 var(--bw) var(--line); background: var(--raised); color: var(--text); font: var(--fs-sm) var(--ui); outline: 0; }
+.palette-steer input:focus, .palette-add input:focus { box-shadow: inset 0 0 0 var(--bw) var(--line-strong); }
+.btn-ghost.danger { color: var(--err); }
+@media (max-width: 560px) {
+  .palette-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .palette-name { grid-column: 1 / -1; }
+  .palette-detail { padding-inline-start: 0; }
+}
+
+/* the album dialog: fields and the palette use the dialog's full width (the section aligns its items to the start) */
+.modal-wide.projects-dialog { width: min(var(--sz-180), 94vw); }
+.projects-dialog .modal-section > .field, .projects-dialog .modal-section > .palette, .projects-dialog .palette > .field { align-self: stretch; width: 100%; min-width: 0; }
+.projects-dialog .palette-roles, .projects-dialog .palette-add { width: 100%; }
+.projects-dialog .palette-steer input, .projects-dialog .palette-add input { font: var(--fs-sm) var(--ui); border-radius: var(--r-md); }
+
+/* Move to album…: a search box over a short list (New album…, No album, the albums) */
+.move-what { margin: 0 0 var(--sp-2); font-size: var(--fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.move-dialog .modal-section > *, .move-new > .field { align-self: stretch; }
+.modal .move-search { width: 100%; box-sizing: border-box; height: var(--control-md); padding: 0 var(--sp-3); border: 0; border-radius: var(--r-md); box-shadow: inset 0 0 0 var(--bw) var(--line);
+  background: var(--raised); color: var(--text); font: var(--fs-md) var(--ui); outline: 0; }
+.modal .move-search:focus { box-shadow: inset 0 0 0 var(--bw) var(--line-strong); }
+.move-list { list-style: none; margin: var(--sp-2) 0 0; padding: 0; max-height: var(--sz-65); overflow-y: auto; display: flex; flex-direction: column; gap: var(--sp-0-5); }
+.move-option { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--control-md); padding: 0 var(--sp-2-5); border-radius: var(--r-md); color: var(--text); font-size: var(--fs-md); cursor: pointer; }
+.move-option.active { background: var(--hover); }
+.move-option[aria-disabled='true'] { color: var(--text-faint); cursor: default; }
+.move-new-option { font-weight: var(--fw-medium); }
+.move-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.move-note { flex: none; padding: var(--sp-0-5) var(--sp-1-5); border-radius: var(--r-pill); box-shadow: inset 0 0 0 var(--bw) var(--line); color: var(--text-dim); font-size: var(--fs-2xs); }
+.move-empty { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); }
+
+/* Albums as a page (ProjectsDialog.tsx): it lies over the chat and the song panel; the sidebar stays, and the
+   editor and the song keep running under it */
+.app.albums-open { position: relative; }
+.app.albums-open > .albums-page { position: absolute; inset-block: 0; inset-inline: var(--sz-66) 0; z-index: var(--z-page); }
+.app.albums-open.no-sidebar > .albums-page, .app.albums-open.sidebar-shut > .albums-page { inset-inline-start: 0; }
+.albums-page { min-width: 0; min-height: 0; overflow: auto; background: var(--bg); padding: var(--sp-6) var(--sp-10) var(--sp-10); display: flex; flex-direction: column; gap: var(--sp-4); }
+.albums-page > * { box-sizing: border-box; width: 100%; max-width: var(--sz-300); margin-inline: auto; }
+.albums-crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); color: var(--text-dim); font-size: var(--fs-sm); }
+.albums-crumbs .link-button { color: var(--text-dim); text-decoration: none; }
+.albums-page .field input { height: var(--sz-10); padding: 0 var(--sp-3); border: var(--bw) solid var(--line); border-radius: var(--r-md); background: var(--raised); color: var(--text); font: var(--fw-regular) var(--fs-md) var(--ui); }
+.albums-page .field :is(input, textarea)::placeholder { color: var(--text-faint); }
+.albums-page .field input:focus, .albums-page .field textarea:focus { outline: 0; border-color: var(--text-faint); }
+.albums-page .field { display: flex; flex-direction: column; gap: var(--sp-1-5); margin-bottom: var(--sp-3-5); font: var(--fw-medium) var(--fs-sm)/var(--lh-tight) var(--ui); }
+.albums-crumbs .link-button:hover { color: var(--text); }
+.albums-crumb-here { color: var(--text); font-weight: var(--fw-semibold); }
+.albums-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-3); }
+.albums-title h1 { margin: 0; display: flex; align-items: center; font: var(--fw-bold) var(--fs-section)/var(--lh-tight) var(--ui); outline: 0; }
+.albums-title h1 .album-dot { width: var(--sz-3-5); height: var(--sz-3-5); margin-inline-end: var(--sp-3); }
+.albums-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--sp-10); align-items: start; }
+.albums-col { display: flex; flex-direction: column; min-width: 0; }
+.albums-col h3 { margin: var(--sp-2) 0 var(--sp-2); }
+.albums-saved { min-height: var(--sz-5); margin: calc(-1 * var(--sp-2)) 0 var(--sp-2); font-size: var(--fs-sm); }
+.albums-delete { display: flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-6); }
+.albums-page .album-colors { padding: 0; }
+.albums-page .album-swatch { width: var(--sz-7); height: var(--sz-7); padding: 0; border: 0; border-radius: var(--r-pill); cursor: pointer; }
+.albums-page .album-swatch.none { background: transparent; box-shadow: inset 0 0 0 var(--bw) var(--line-strong); }
+.albums-page .album-swatch[aria-checked='true'] { outline: var(--bw-2) solid var(--text); outline-offset: var(--sp-0-5); }
+.albums-page .album-swatch:focus-visible { outline: var(--bw-2) solid var(--text-faint); outline-offset: var(--sp-0-5); }
+.group-card strong { display: flex; align-items: center; }
+@media (max-width: 860px) {
+  .albums-columns { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .albums-page { padding: var(--sp-4) var(--sp-4) var(--sp-8); }
+}
+/* phones: 16px fields, so iOS does not zoom the page when one takes focus (dialogs too: they sit outside .app) */
+@media (max-width: 720px) {
+  .field input { font-size: var(--fs-lg) !important; }
+  .albums-page textarea, .projects-dialog .field textarea { font-size: var(--fs-lg); }
+}

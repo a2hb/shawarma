@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <!-- the signed-in app shell: never indexed (the public pages are prerendered from site/index.html) -->
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- the installed app on an iPhone (Add to Home Screen): its name and a full screen; src/push, main.tsx sets the Arabic twin -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Shawarma" />
+    <meta name="theme-color" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="/theme.js"></script>
+    <script src="/x.js"></script>
+    <script defer src="/vitals.js"></script>
+    <title>Shawarma</title>
+  </head>
+  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>

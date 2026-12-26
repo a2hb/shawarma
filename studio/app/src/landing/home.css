@@ -1,0 +1,287 @@
+/* The home page (Landing.tsx). The first view: the words and the track box, then the orb with its levels (beside the
+   words from 960 px, and on a phone held sideways). Under it: three jobs, the code, the ready tracks folded, the
+   price, the questions. It follows the theme. Sizes go by the screen's height as well as its width, so the box, the
+   button and the orb's levels are on the first screen. The values are tokens (tokens.css, "the home page"). The orb
+   is a clock: it turns the same way in every language. */
+.ld-home { position: relative; overflow-x: clip; --hm-edge: max(var(--hm-gut), calc((100% - var(--home-max)) / 2)); }
+.ld-home > .ld-nav, .ld-home > .ld-foot, .hm-hero, .hm-sec { box-sizing: border-box; width: 100%; max-width: none; padding-inline: var(--hm-edge); }
+.ld-home > .ld-nav { flex: none; position: relative; z-index: var(--z-menu); }
+.ld-home h1, .ld-home h2:not(.ld-foot h2), .ld-home h3 { margin: 0; text-wrap: balance; }
+.ld-home .ld-make { background: var(--hm-cta); color: var(--hm-white) !important; }
+.ld-home [data-listen], .ld-home [data-sting], .ld-home [data-swap] { touch-action: manipulation; }
+.landing .hm-link { display: inline-flex; align-items: center; min-height: var(--control-touch); color: var(--text); font-weight: var(--fw-medium); text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: var(--bw-2); text-underline-offset: var(--sp-1); }
+.landing .hm-link[hidden] { display: none; }
+.hm-link:hover { text-decoration-color: currentColor; }
+.hm-cover-house { background: var(--cover-house); }
+.hm-cover-ambient { background: var(--cover-ambient); }
+.hm-cover-maqam { background: var(--cover-maqam); }
+.hm-cover-yours { background: var(--cover-yours); }
+.hm-cover-boss { background: var(--cover-boss); }
+.hm-cover-sleep { background: var(--cover-sleep); }
+/* a media icon: the triangle points the same way in both directions */
+.hm-play-tri::after { content: ''; display: block; border-left: var(--sz-2-5) solid currentColor; border-top: var(--sz-1-5) solid transparent; border-bottom: var(--sz-1-5) solid transparent; }
+[data-playing='true'] > .hm-play-tri::after, .hm-hear[data-on='true'] > .hm-play-tri::after { width: var(--sz-2-5); height: var(--sz-2-5); border: 0; border-radius: var(--r-2xs); background: currentColor; }
+
+/* ---------- the header: every control a full touch target ---------- */
+.ld-home .ld-nav .ld-pill { height: var(--control-touch); font-weight: var(--fw-bold); }
+.ld-home .ld-navlink, .ld-home .ld-brand { min-height: var(--control-touch); }
+.ld-home .ld-navmenu > summary { width: var(--control-touch); height: var(--control-touch); }
+.ld-home .ld-brand-tile svg { transform: scale(calc(1 + var(--beat, 0) * var(--mark-beat))); transform-origin: 50% 100%; }
+
+/* ---------- 1. the first view ---------- */
+.hm-hero { display: grid; gap: var(--sp-4); padding-top: var(--sp-3); }
+@media (min-width: 720px) { .hm-hero { padding-top: var(--sp-5); } }
+.hm-hero h1 { font-size: var(--home-fs-title); font-weight: var(--hm-fw-hero); line-height: var(--lh-section); letter-spacing: var(--ls-tighter); }
+.hm-words { min-width: 0; }
+.ld-home .hm-lede { max-width: 46ch; margin: var(--sp-3) 0 var(--sp-5); color: var(--text-dim); font-size: var(--fs-xl); line-height: var(--lh-snug); text-wrap: balance; }
+.hm-hero .ld-error { max-width: var(--sz-190); box-sizing: border-box; margin: 0 0 var(--sp-4) !important; }   /* as wide as the box under it */
+@media (max-width: 960px) { .hm-hero .ld-error { max-width: none; } }
+/* the visitor's own track stands in the box's place: the line that asks for it goes */
+.hm-hero:has([data-try-song], [data-try-making]) .hm-lede { display: none; }
+.hm-hero:has([data-try-song], [data-try-making]) .ld-prompt-slot { margin-top: var(--sp-5); }
+
+/* the way in: one strong button. "Hear a track" until a sound was heard or the box is used; then "Make my track" */
+.hm-hear { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-3); height: var(--sz-12); margin: 0 0 var(--sp-4); padding: 0 var(--sp-7); border: 0; border-radius: var(--r-pill); background: var(--hm-cta); color: var(--hm-white); font: inherit; font-size: var(--fs-xl); font-weight: var(--fw-bold); cursor: pointer; touch-action: manipulation; }
+.ld-home[data-heard] .hm-hear, .ld-home:has(form[data-try]:focus-within, form[data-try] textarea:not(:placeholder-shown)) .hm-hear { background: transparent; color: var(--text); box-shadow: inset 0 0 0 var(--bw-2) var(--line-strong); }
+.ld-home:not([data-heard]) .hm-hero form[data-try]:not(:focus-within):has(textarea:placeholder-shown) .ld-make { background: var(--raised); color: var(--text) !important; box-shadow: inset 0 0 0 var(--bw-2) var(--line-strong); }
+.hm-hero:has([data-try-song], [data-try-making]) .hm-hear { display: none; }
+
+/* the track box: the sentence, one row of ideas, the button (beside the ideas where there is room) */
+.hm-hero .ld-prompt-slot { max-width: none; margin: 0; container-type: inline-size; }
+.hm-hero .ld-prompt { background: var(--raised); border-radius: var(--r-3xl); box-shadow: inset 0 0 0 var(--bw) var(--line-strong), var(--shadow-md); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hm-hero .ld-prompt:focus-within { box-shadow: inset 0 0 0 var(--bw) var(--text-dim), var(--shadow-md); }
+.hm-hero form.ld-prompt { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-2); }
+.hm-hero form.ld-prompt[hidden] { display: none; }
+.hm-hero .ld-prompt-input { height: var(--sz-16); min-height: 0; padding: var(--sp-2) var(--sp-3); font-size: var(--fs-xl); line-height: var(--lh-snug); }
+/* a narrow phone: the ideas' longest sentence is three lines, and it shows whole */
+@container (max-width: 420px) { .hm-hero .ld-prompt-input { height: var(--sz-22); } @supports (field-sizing: content) { .hm-hero .ld-prompt-input { field-sizing: content; height: auto; min-height: var(--sz-16); max-height: var(--sz-26); } } }
+.hm-hero .ld-prompt-input::placeholder { color: var(--text-dim); opacity: 1; }
+.hm-hero .ld-prompt-row { margin: 0; }
+.hm-hero form .ld-make { width: 100%; height: var(--sz-13); margin: 0; padding: 0 var(--sp-7); font-size: var(--fs-xl); }
+.hm-hero form .ld-prompt-error { margin: 0 var(--sp-3) var(--sp-1) !important; }
+.hm-hero .ld-prompt-note { margin-top: var(--sp-3) !important; }
+.hm-pick, .hm-ideas { display: flex; gap: var(--sp-1-5); min-width: 0; }
+.hm-ideas { flex: 1 1 auto; }
+.ld-home .hm-idea { position: relative; flex: 1 1 auto; gap: var(--sp-1-5); height: var(--control-touch); padding: 0 var(--sp-2-5); overflow: hidden; background: var(--glass-chip); color: var(--text) !important; cursor: pointer; }
+.ld-home .hm-idea:hover { background: var(--hover); }
+.ld-home .hm-idea > * { position: relative; }
+/* the idea that plays fills over its five seconds */
+.ld-home .hm-idea[data-playing='true'] { box-shadow: inset 0 0 0 var(--bw-2) var(--brand-ember); }
+.hm-idea[data-playing='true']::before { content: ''; position: absolute; inset: 0; background: var(--glow-ember); transform-origin: var(--x-start); animation: hm-fill var(--dur-style-preview) linear both; }
+@keyframes hm-fill { from { transform: scaleX(0); } }
+.hm-new { color: var(--brand-ember-text); font-size: var(--fs-sm); }
+.hm-more { flex: none; }
+.hm-more > summary { list-style: none; min-width: var(--control-touch); }
+.hm-more > summary::-webkit-details-marker { display: none; }
+.hm-more[open] > summary { box-shadow: inset 0 0 0 var(--bw) var(--text-dim); }
+.hm-more-panel { position: absolute; z-index: var(--z-popover); inset-inline: 0; top: calc(100% + var(--sp-2)); padding: var(--sp-4); border-radius: var(--r-3xl); background: var(--raised); box-shadow: inset 0 0 0 var(--bw) var(--line-strong), var(--shadow-lg); }
+.hm-more-panel p { margin-bottom: var(--sp-3); color: var(--text-dim); font-size: var(--fs-md); line-height: var(--lh-normal); }
+.hm-more-ideas { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ld-home .hm-more-ideas .hm-idea { flex: none; padding: 0 var(--sp-4); }
+/* what the open panel stands on does not look out round its corners */
+.hm-hero:has(.hm-more[open]) .ld-prompt-note { visibility: hidden; }
+@media (min-width: 960px) { .hm-hero:has(.hm-more[open]) .hm-levels { visibility: hidden; } }
+@container (max-width: 420px) { .hm-ideas .hm-idea:not([data-playing='true']) .hm-play-tri { display: none; } .ld-home .hm-idea { padding: 0 var(--sp-1-5); } .ld-home .hm-more > .hm-idea { padding: 0 clamp(var(--sp-1-5), 5cqi - var(--sp-2), var(--sp-3)); } }
+@container (min-width: 560px) {
+  .hm-hero form.ld-prompt { grid-template-columns: minmax(0, 1fr) auto; }
+  .hm-hero form.ld-prompt > .ld-prompt-input, .hm-hero form.ld-prompt > .ld-prompt-error { grid-column: 1 / -1; }
+  .hm-ideas { flex: none; }
+  .ld-home .hm-pick > * .hm-idea, .ld-home .hm-more > .hm-idea { height: var(--sz-13); padding: 0 var(--sp-3-5); }
+  .ld-home .hm-more-ideas .hm-idea { height: var(--control-touch); }
+}
+
+/* the orb: --r is its edge, out of 1 */
+.hm-orb { position: relative; justify-self: center; width: var(--home-orb-stack); aspect-ratio: 1; border-radius: 50%; cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; --r: calc(200 / 500); }
+.hm-orb[data-level='1'] { --r: calc(372 / 500); }
+.hm-orb[data-level='2'] { --r: calc(486 / 500); }
+.hm-orb[data-flat] { --r: calc(486 / 500); }
+.hm-orb[data-flat] .hm-orb-grip, .hm-deck .hm-levels[hidden] { display: none; }
+.hm-orb-rest { position: absolute; inset: 1.4%; border-radius: 50%; background: radial-gradient(circle, var(--orb-rest) 55%, var(--orb-rest-edge)); }
+.hm-orb-core { position: absolute; inset: 0; border-radius: 50%; background: var(--orb-core); transform: scale(calc(var(--r) * (1 + var(--beat, 0) * 0.018))); transition: transform var(--dur-slow) var(--ease-out); }
+.hm-orb[data-on='true'] .hm-orb-core, .hm-orb[data-held] .hm-orb-core { transition-duration: var(--dur-instant); }
+.hm-orb > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.nt { fill: none; stroke: var(--orb-mark); stroke-linecap: round; transition: stroke var(--dur-base), fill var(--dur-base); }
+circle.nt { stroke: none; fill: var(--orb-mark); }
+.hm-orb g[data-lv] { transition: opacity var(--dur-base); }
+.hm-orb g[data-s='on'] .nt, .hm-orb g[data-s='next'] .nt { stroke: var(--orb-mark-on); }
+.hm-orb g[data-s='on'] circle.nt, .hm-orb g[data-s='next'] circle.nt { stroke: none; fill: var(--orb-mark-on); }
+.hm-orb g[data-s='next'] { opacity: var(--op-disabled); }
+.hm-orb g[data-s='on'] .nt.hit { stroke: var(--hm-white); transition: none; }
+.hm-orb g[data-s='on'] circle.nt.hit { stroke: none; fill: var(--hm-white); }
+.hm-orb-hand { stroke: var(--hm-white); stroke-width: 3; opacity: 0; }
+.hm-orb[data-on='true'] .hm-orb-hand { opacity: var(--op-muted); }
+.hm-orb-go { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 17%; min-width: var(--sz-13); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: var(--hm-night); color: var(--hm-white); cursor: pointer; }
+.landing .hm-orb-go:focus-visible { outline-color: var(--hm-white); outline-offset: calc(-1 * var(--sp-1-5)); }
+.hm-orb-play::after { content: ''; display: block; margin-left: var(--sp-1); border-left: var(--sz-4) solid currentColor; border-top: var(--sz-2-5) solid transparent; border-bottom: var(--sz-2-5) solid transparent; }
+.hm-orb-go[data-playing='true'] .hm-orb-play::after { width: var(--sz-4); height: var(--sz-4); margin: 0; border: 0; border-radius: var(--r-2xs); background: currentColor; }
+.hm-orb-grip { position: absolute; left: calc(50% + 50% * var(--r) * 0.7071); top: calc(50% + 50% * var(--r) * 0.7071); translate: -50% -50%; display: grid; place-items: center; width: var(--sz-11); height: var(--sz-11); border-radius: 50%; background: var(--hm-white); color: var(--hm-night); box-shadow: var(--shadow-md); cursor: nwse-resize; touch-action: none; transition: left var(--dur-slow) var(--ease-out), top var(--dur-slow) var(--ease-out); }
+.hm-orb[data-held] .hm-orb-grip { transition: none; }
+.hm-orb-grip svg { width: var(--sz-5); height: var(--sz-5); }
+
+/* its levels, what is heard, its parts */
+.hm-deck { display: grid; justify-items: center; align-content: start; gap: var(--sp-3); min-width: 0; text-align: center; }
+.hm-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); box-sizing: border-box; width: 100%; max-width: var(--sz-95); margin: 0; padding: var(--sp-1); border: 0; border-radius: var(--r-pill); box-shadow: inset 0 0 0 var(--bw) var(--line-strong); }
+.hm-levels label { position: relative; display: grid; place-items: center; min-height: var(--control-touch); border-radius: var(--r-pill); font-weight: var(--fw-bold); line-height: var(--lh-tight); cursor: pointer; }
+.hm-levels label:hover { background: var(--hover); }
+.hm-levels label:has(:checked) { background: var(--orb-core); color: var(--hm-night); }
+.hm-levels label:has(:focus-visible) { outline: var(--focus-ring); outline-offset: var(--sp-0-5); }
+.ld-home .hm-tell { min-height: var(--sz-6); color: var(--text-dim); line-height: var(--lh-normal); text-wrap: balance; }
+.hm-parts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-1) var(--sp-5); margin: 0; padding: 0; list-style: none; line-height: var(--lh-normal); }
+/* the visitor's own track in one part: no levels, and a lone word far from the orb says nothing */
+.hm-deck:has(.hm-levels[hidden]) .hm-parts:not(:has(li + li)) { display: none; }
+.hm-parts li { color: var(--text-dim); transition: color var(--dur-base); }
+.hm-parts li[data-s='on'] { color: var(--text); font-weight: var(--fw-bold); }
+
+/* ---------- the sections ---------- */
+.hm-sec { padding-top: clamp(var(--sp-14), 6vw, var(--sp-24)); scroll-margin-top: var(--sp-4); }
+.hm-sec .hm-h { font-size: var(--fs-section); font-weight: var(--fw-bold); line-height: var(--lh-section); letter-spacing: var(--ls-section); }
+/* the footer's jumps (landing/footerLinks.ts HOME_ANCHORS) land with air above the heading */
+.ld-home #ld-title, .ld-home .hm-h, .hm-ready h2 { scroll-margin-top: var(--sp-6); }
+.hm-sounds { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ld-home .hm-sound { height: var(--control-touch); }
+.ld-home .hm-sound[data-playing='true'], .ld-home .hm-sound[data-lit], .ld-home .hm-ask[data-playing='true'] { background: var(--accent); color: var(--accent-ink) !important; }
+
+/* 2. three jobs: their last links stand on one line */
+.hm-doors { display: grid; margin-top: var(--sp-8); }
+.hm-door { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-4); padding-block: var(--sp-7); border-top: var(--bw) solid var(--line-strong); }
+.hm-door h3 { font-size: var(--fs-4xl); font-weight: var(--fw-bold); line-height: var(--lh-tight); letter-spacing: var(--ls-tight); }
+.hm-door > p { max-width: 46ch; line-height: var(--lh-normal); }
+.hm-covered { display: grid; gap: var(--sp-1); margin: 0; color: var(--text-dim); font-size: var(--fs-md); line-height: var(--lh-normal); }
+.hm-covered dt, .hm-covered dd { display: inline; margin: 0; }
+.hm-covered dt { margin-inline-end: var(--sp-2); color: var(--text); font-weight: var(--fw-bold); }
+.hm-door > .hm-link { margin-top: auto; }
+/* the game table plays with no account: its door has the button */
+.hm-door > .hm-open { margin-top: auto; height: auto; min-height: var(--control-touch); }
+
+/* 3. the code: a part's ring, its name and its line light together */
+.hm-code { display: grid; gap: var(--sp-6); }
+.ld-home .hm-sub { max-width: 50ch; margin-top: var(--sp-5); color: var(--text-dim); font-size: var(--fs-xl); line-height: var(--lh-normal); }
+.hm-code-rings { display: grid; justify-items: center; gap: var(--sp-4); }
+.hm-code-rings svg { width: min(100%, var(--sz-80)); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--orb-rest) 55%, var(--orb-rest-edge)); }
+.hm-code-rings g { cursor: pointer; }
+.hm-code-rings .lane { fill: none; stroke: transparent; pointer-events: stroke; transition: stroke var(--dur-fast); }
+.hm-code-rings g[data-lit] .lane { stroke: var(--brand-ember); }
+.hm-code-rings g[data-lit] .nt { stroke: var(--orb-mark-on); }
+.hm-code-rings g[data-lit] circle.nt { stroke: none; fill: var(--orb-mark-on); }
+.hm-code-parts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); }
+.ld-home .hm-code-parts .ld-pill { height: var(--control-touch); padding: 0 var(--sp-4); }
+.ld-home .hm-code-parts [aria-pressed='true'] { background: var(--accent); color: var(--accent-ink) !important; }
+.hm-lines { align-self: start; margin: 0; padding: var(--sp-4) 0; list-style: none; overflow: hidden; border-radius: var(--r-2xl); background: var(--sidebar); text-align: start; }
+.hm-lines li { padding-block: var(--sp-2); padding-inline: var(--sp-10) var(--sp-5); text-indent: calc(-1 * var(--sp-5)); border-inline-start: var(--sz-1) solid transparent; transition: background var(--dur-fast); }
+.hm-lines code { font: var(--fw-regular) var(--home-fs-code)/var(--lh-loose) var(--mono); overflow-wrap: anywhere; }
+/* its font is not in the page's first load: it comes when the code is one screen away (codeSwap.ts). Both are 0.6em wide, so nothing moves */
+[data-code]:not([data-near]) .hm-lines code { font-family: var(--mono-plain); }
+.hm-lines li[data-lit], .hm-lines li[data-changed] { background: var(--glow-saffron); border-inline-start-color: var(--brand-ember); }
+.hm-c-k { color: var(--syn-keyword); }
+.hm-lines li[data-lit] .hm-c-k, .hm-lines li[data-changed] .hm-c-k { color: inherit; }
+.hm-c-s { color: var(--syn-string); }
+.hm-c-n { color: var(--syn-number); }
+.hm-lines li[data-changed] [data-by] { padding-inline: var(--sp-1); border-radius: var(--r-xs); background: var(--brand-ember); color: var(--hm-night); }
+.hm-code-more { display: grid; align-content: start; gap: var(--sp-4); }
+.hm-asks { display: grid; justify-items: start; gap: var(--sp-2); }
+.ld-home .hm-ask { height: auto; min-height: var(--control-touch); padding-block: var(--sp-2); font-size: var(--fs-lg); line-height: var(--lh-snug); text-align: start; white-space: normal; }
+.hm-claude > summary { display: flex; align-items: center; min-height: var(--control-touch); cursor: pointer; }
+.hm-claude > summary::marker { content: ''; }
+.hm-claude > summary::-webkit-details-marker { display: none; }
+.hm-claude h3 { font-size: var(--fs-lg); font-weight: var(--fw-medium); text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: var(--bw-2); text-underline-offset: var(--sp-1); }
+.hm-claude p, .hm-claude li { color: var(--text-dim); line-height: var(--lh-normal); overflow-wrap: anywhere; }
+.hm-claude ol { display: grid; gap: var(--sp-1); margin: var(--sp-3) 0 0; padding-inline-start: var(--sp-5); }
+.hm-claude li b { color: var(--text); font-weight: var(--fw-medium); }
+
+/* 4. the ready tracks, folded; then today's track and a track for someone */
+.hm-ready { border-block: var(--bw) solid var(--line-strong); }
+.hm-ready > summary { position: relative; display: flex; align-items: center; min-height: var(--sz-18); padding-inline-end: var(--sp-12); list-style: none; cursor: pointer; }
+.hm-ready > summary::-webkit-details-marker { display: none; }
+.hm-ready h2 { font-size: var(--fs-4xl); font-weight: var(--fw-bold); line-height: var(--lh-tight); letter-spacing: var(--ls-tight); }
+.hm-ready > summary::after { content: '+'; position: absolute; inset-inline-end: var(--sp-2); font-size: var(--fs-4xl); line-height: var(--lh-none); }
+.hm-ready[open] > summary::after { content: '−'; }
+.hm-rows { display: grid; gap: var(--sp-1) var(--sp-8); margin: 0; padding: 0 0 var(--sp-6); list-style: none; }
+.hm-rows li { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--sz-18); }
+.hm-row { flex: 1; min-width: 0; grid-template-columns: var(--sz-13) minmax(0, 1fr); }
+.hm-row-secs { color: var(--text-dim); font-size: var(--fs-md); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hm-rows .hm-link { flex: none; font-size: var(--fs-md); }
+.hm-also { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-10); padding-top: var(--sp-4); color: var(--text-dim); }
+.hm-also p { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2-5); line-height: var(--lh-normal); }
+.hm-also p[hidden] { display: none; }
+.hm-also b { color: var(--text); }
+
+/* 5. the price; 6. the questions */
+.ld-home .hm-price-line { max-width: 58ch; margin-top: var(--sp-4); font-size: var(--fs-2xl); line-height: var(--lh-normal); }
+.hm-price-line a { text-underline-offset: var(--sp-1); }
+.ld-home .hm-price-make { width: auto; height: var(--sz-14); margin: var(--sp-6) 0 0; padding: 0 var(--sp-8); font-size: var(--fs-xl); }
+.hm-price .ld-cta { align-items: center; margin-top: var(--sp-6); }
+.ld-home .hm-price .ld-cta .ld-pill { height: var(--control-touch); }
+.hm-faq dl { display: grid; gap: var(--sp-7) var(--sp-12); margin: var(--sp-6) 0 0; }
+.hm-faq dt { font-size: var(--fs-xl); font-weight: var(--fw-bold); line-height: var(--lh-snug); }
+.hm-faq dd { max-width: 62ch; margin: var(--sp-2) 0 0; color: var(--text-dim); line-height: var(--lh-normal); }
+.ld-home > .ld-foot { margin-top: clamp(var(--sp-14), 6vw, var(--sp-24)); padding-bottom: var(--sz-24); }   /* room for the pill under its last line */
+
+/* ---------- "Now playing", once the first view is gone (miniPlayer.ts) ---------- */
+.hm-mini { position: fixed; z-index: var(--z-mini); bottom: var(--sp-3); left: 50%; translate: -50% 0; display: flex; align-items: center; gap: var(--sp-3); box-sizing: border-box; height: var(--hm-mini-pill); max-width: calc(100% - var(--sp-8)); padding: var(--sp-1-5); padding-inline-end: var(--sp-5); border-radius: var(--r-pill); background: var(--raised); box-shadow: inset 0 0 0 var(--bw) var(--line-strong), var(--shadow-lg); white-space: nowrap; }
+.hm-mini[hidden] { display: none; }
+.hm-mini b { overflow: hidden; text-overflow: ellipsis; }
+.hm-mini > span { color: var(--text-dim); font-size: var(--fs-md); }
+.hm-mini-btn { flex: none; display: grid; place-items: center; width: var(--control-touch); height: var(--control-touch); padding: 0; border: 0; border-radius: 50%; background: var(--mini-art, var(--cover-house)); color: var(--hm-white); cursor: pointer; }
+.hm-mini-btn::after { content: ''; margin-left: var(--sp-0-5); border-left: var(--sz-3) solid currentColor; border-top: var(--sz-1-75) solid transparent; border-bottom: var(--sz-1-75) solid transparent; }
+.hm-mini[data-on='true'] .hm-mini-btn::after { width: var(--sz-3); height: var(--sz-3); margin: 0; border: 0; border-radius: var(--r-2xs); background: currentColor; }
+
+/* =================== sizes =================== */
+@media (min-width: 720px) {
+  .hm-rows, .hm-faq dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .hm-hero { grid-template: 'words orb' auto 'deck orb' 1fr / minmax(0, 1fr) auto; column-gap: var(--sp-16); align-items: start; padding-block: var(--sp-4) 0; }
+  .hm-words { grid-area: words; padding-top: clamp(var(--sp-0-5), 5svh, var(--sp-24)); }
+  .hm-hero .ld-prompt-slot { max-width: var(--sz-190); }
+  .hm-orb { grid-area: orb; width: var(--home-orb); }
+  .hm-deck { grid-area: deck; justify-items: start; padding-top: clamp(var(--sp-1), 3svh, var(--sp-10)); text-align: start; }
+  .hm-levels { width: var(--sz-95); }
+  .hm-parts { justify-content: flex-start; }
+  .hm-hero:has([data-try-song]) .hm-words { padding-top: 0; }
+  .hm-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--sp-10); }
+  .hm-code { grid-template: 'say lines' auto 'rings lines' auto 'rings more' 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-6) var(--sp-16); }
+  .hm-code-say { grid-area: say; }
+  .hm-code-rings { grid-area: rings; justify-items: start; }
+  .hm-code-parts { justify-content: flex-start; }
+  .hm-lines { grid-area: lines; }
+  .hm-code-more { grid-area: more; }
+}
+@media (min-width: 1366px) {
+  .ld-home .hm-lede { font-size: var(--fs-2xl); }
+  .hm-hero .ld-prompt-input { height: var(--sz-18); font-size: var(--fs-2xl); }
+  .hm-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* the narrowest phones: the name, Sign in and the menu share one row */
+@media (max-width: 420px) {
+  .ld-home .ld-nav .ld-pill { padding: 0 var(--sp-3); }
+  .ld-home .ld-brand { gap: var(--sp-2); font-size: var(--fs-xl); }
+  .ld-home .ld-navmenu { margin-inline-end: calc(-1 * var(--sp-3)); }
+  .hm-rows li { gap: var(--sp-2); }
+}
+/* a small phone: closer together, so the orb still shows under the box */
+@media (max-height: 700px) {
+  .hm-hero { gap: var(--sp-2); padding-top: var(--sp-2); }
+  .hm-hear { height: var(--control-touch); margin-bottom: var(--sp-2); }
+  .ld-home .hm-lede { margin-block: var(--sp-2) var(--sp-2-5); }
+  .hm-hero .ld-prompt-note { margin-top: var(--sp-2) !important; }
+}
+/* a low screen: the promise and "Hear a track" share a row */
+@media (max-height: 500px), (min-width: 960px) and (max-height: 860px) {
+  .hm-words { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-4); align-items: center; align-content: start; }
+  .hm-words > :not(.hm-lede, .hm-hear) { grid-column: 1 / -1; }
+  .hm-hear { margin: 0; }
+}
+/* a phone held sideways: the orb beside the words, the levels under both */
+@media (max-height: 500px) {
+  .ld-home > .ld-nav { height: var(--sz-14); }
+  .hm-hero { grid-template: 'words orb' auto 'deck deck' auto / minmax(0, 1fr) auto; column-gap: var(--sp-6); padding-top: var(--sp-2); }
+  .hm-words { grid-area: words; padding: 0; }
+  .hm-hear { height: var(--control-touch); padding: 0 var(--sp-5); font-size: var(--fs-md); }
+  .hm-orb { grid-area: orb; width: var(--home-orb-flat); }
+  .hm-deck { grid-area: deck; justify-items: center; text-align: center; }
+  .hm-parts { justify-content: center; }
+  .ld-home .hm-lede { margin-block: var(--sp-1-5) var(--sp-2); font-size: var(--fs-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-home *, .ld-home *::before, .ld-home *::after { animation: none !important; transition: none !important; }
+}

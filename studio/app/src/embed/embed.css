@@ -1,0 +1,93 @@
+/* The embed player: the card fills the iframe (152 tall; small: 80). Tokens only. */
+@import '../tokens.css';
+
+* { box-sizing: border-box; }
+/* the host page's colour scheme stays: a frame whose scheme differs from its page gets an opaque backdrop (no round corners) */
+:root, :root[data-theme='dark'] { color-scheme: normal; }
+html, body { margin: 0; height: 100%; background: transparent; color: var(--text); font-family: var(--ui); overflow: hidden; }
+p { margin: 0; }
+
+.ep { position: relative; height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-4); align-items: center; padding: var(--sp-3-5);
+  border: var(--bw) solid var(--line); border-radius: var(--r-xl); background: var(--bg); overflow: hidden; }
+
+.ep-cover { position: relative; width: var(--sz-30); height: var(--sz-30); border-radius: var(--r-lg); background: var(--cover-house); overflow: hidden; }
+.ep-cover::after { content: ''; position: absolute; inset: 0; background-image: var(--grain-img); opacity: var(--cover-grain-op); mix-blend-mode: overlay; pointer-events: none; }
+.ep-play { position: absolute; z-index: var(--z-raised); inset: 0; margin: auto; width: var(--sz-12); height: var(--sz-12); padding: 0; border-radius: 50%; border: 0;
+  background: var(--cover-play-bg); color: var(--cover-play-ink); display: grid; place-items: center; box-shadow: var(--shadow-md); cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out); }
+.ep-play:hover:not(:disabled) { transform: scale(1.06); }
+.ep-play:focus-visible { outline: var(--bw-2) solid var(--text); outline-offset: var(--sp-0-5); }
+.ep-play:disabled { cursor: progress; opacity: var(--op-muted); }
+.ep-ic { width: var(--sz-5); height: var(--sz-5); }
+/* a play triangle points right in every language, and sits a touch right of the middle */
+.ep-ic-play { transform: translateX(var(--sp-px)); }
+.ep-ic-pause { display: none; }
+.ep[data-state='playing'] .ep-ic-play { display: none; }
+.ep[data-state='playing'] .ep-ic-pause { display: block; }
+.ep[data-state='loading'] .ep-play { animation: ep-pulse var(--dur-slow) var(--ease-in-out) infinite alternate; }
+@keyframes ep-pulse { to { transform: scale(0.94); } }
+
+.ep-main { min-width: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.ep-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); }
+.ep-names { min-width: 0; }
+.ep-title { font-size: var(--fs-xl); font-weight: var(--fw-bold); line-height: var(--lh-tight); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ep-by { font-size: var(--fs-sm); color: var(--text-dim); margin-top: var(--sp-0-5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ep-mark { flex: none; display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--text-faint); text-decoration: none; }
+.ep-mark:hover { color: var(--text); }
+.ep-mark i { width: var(--sz-2); height: var(--sz-2); border-radius: 50%; background: var(--brand-cta); display: inline-block; }
+
+.ep-wave { display: flex; align-items: center; gap: var(--sp-0-5); height: var(--sz-9); cursor: pointer; }
+.ep-wave b { flex: 1 1 0; min-width: var(--sp-0-5); border-radius: var(--r-pill); background: var(--line-strong); }
+.ep-wave b.on { background: var(--text); }
+.ep-wave b.head { background: var(--brand-ember); }
+.ep[data-state='preparing'] .ep-wave { cursor: default; opacity: var(--op-muted); }
+
+.ep-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.ep-time:empty { display: none; }
+.ep-foot > :only-child, .ep-time:empty + * { margin-inline-start: auto; }
+.ep-time { font-family: var(--mono); font-size: var(--fs-xs); color: var(--text-faint); white-space: nowrap; }
+.ep-make { display: inline-flex; min-width: 0; max-width: 100%; align-items: center; gap: var(--sp-1-5); height: var(--sz-8); padding: 0 var(--sp-3-5); border-radius: var(--r-pill);
+  background: var(--accent); color: var(--accent-ink); font-size: var(--fs-sm); font-weight: var(--fw-semibold); text-decoration: none; white-space: nowrap; overflow: hidden; }
+.ep-make span { opacity: var(--op-muted); font-weight: var(--fw-medium); }
+.ep-make:focus-visible { outline: var(--bw-2) solid var(--text); outline-offset: var(--sp-0-5); }
+
+/* a wide phone: the name keeps its room, and the wave its edge */
+@media (max-width: 560px) {
+  .ep-title { font-size: var(--fs-lg); }
+  .ep-wave { gap: var(--sp-px); }
+  .ep-wave b { min-width: var(--sp-px); }
+}
+
+/* a phone-wide frame (a phone page; the Share box's preview keeps the full player): a smaller cover, the mark gives its place (the frame is 152 tall), the link takes the row */
+@media (max-width: 420px) {
+  .ep { gap: var(--sp-3); padding: var(--sp-3); }
+  .ep-cover { width: var(--sz-18); height: var(--sz-18); border-radius: var(--r-md); }
+  .ep-play { width: var(--sz-10); height: var(--sz-10); }
+  .ep-title { font-size: var(--fs-lg); }
+  .ep-mark { display: none; }
+  .ep-wave { gap: var(--sp-px); height: var(--sz-7); }
+  .ep-wave b { min-width: var(--sp-px); }
+  .ep-make { flex: 1 1 auto; justify-content: center; }
+  .ep-make span { display: none; }
+}
+
+/* the small size: one bar, 80 tall */
+.ep-small { padding: var(--sp-2-5); gap: var(--sp-3); border-radius: var(--r-lg); }
+.ep-small .ep-cover { width: var(--sz-14); height: var(--sz-14); border-radius: var(--r-md); }
+.ep-small .ep-play { width: var(--sz-9); height: var(--sz-9); }
+.ep-small .ep-ic { width: var(--sz-4); height: var(--sz-4); }
+.ep-small .ep-main { display: grid; grid-template-columns: minmax(0, var(--sz-50)) minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); }
+.ep-small .ep-top, .ep-small .ep-foot { display: contents; }
+.ep-small .ep-mark, .ep-small .ep-time { display: none; }
+.ep-small .ep-title { font-size: var(--fs-md); }
+.ep-small .ep-wave { height: var(--sz-7); }
+@media (max-width: 420px) {
+  .ep-small .ep-main { grid-template-columns: minmax(0, 1fr) auto; }
+  .ep-small .ep-wave { display: none; }
+  .ep-small .ep-make { flex: none; }
+}
+
+/* not shared any more */
+.ep-gone { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--sp-1-5); padding: var(--sp-4) var(--sp-5); }
+.ep-gone .ep-title { font-size: var(--fs-lg); }
+.ep-gone .ep-make { margin-top: var(--sp-1); }

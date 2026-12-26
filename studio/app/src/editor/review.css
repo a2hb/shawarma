@@ -1,0 +1,30 @@
+/* Shawarma's change in the editor (review.ts): the bar while it writes, the merge view's colours, a kept change's marks. */
+.cm-panels-top { border-bottom: var(--bw) solid var(--line); background: var(--panel); }
+.cm-review-panel { display: flex; align-items: center; gap: var(--sp-1); padding: var(--sp-1-5) var(--sp-2) var(--sp-1-5) var(--sp-3); font: var(--fs-sm)/var(--lh-tight) var(--ui); color: var(--text); }
+.cm-review-panel .btn { height: var(--sz-6-5); padding: 0 var(--sp-2-5); font-size: var(--fs-sm); }
+.cm-review-panel .btn-icon { width: var(--sz-6-5); padding: 0; }
+.cm-review-title { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-semibold); }
+.cm-review-count { flex: 1 0 auto; color: var(--text-dim); font-size: var(--fs-xs); padding: 0 var(--sp-2); }
+
+/* inserted (proposed) and deleted (original) text */
+.cm-merge-b .cm-changedLine, .cm-merge-b .cm-insertedLine { background: color-mix(in srgb, var(--ok) 9%, transparent) !important; }
+.cm-merge-b .cm-changedText { background: color-mix(in srgb, var(--ok) 28%, transparent) !important; border-radius: var(--r-2xs); text-decoration: none !important; }
+.cm-merge-b .cm-deletedChunk { background: color-mix(in srgb, var(--err) 9%, transparent) !important; padding: var(--sp-0-5) 0 var(--sp-0-5) var(--sp-1-5); position: relative; }
+.cm-merge-b .cm-deletedChunk .cm-deletedText,
+.cm-merge-b .cm-deletedChunk del { color: var(--del-text); text-decoration: none; }
+.cm-merge-b .cm-deletedChunk .cm-deletedText { background: color-mix(in srgb, var(--err) 26%, transparent); border-radius: var(--r-2xs); }
+/* words deleted inside a line (inline diff) read as struck out next to the new ones */
+.cm-merge-b .cm-line .cm-deletedText, .cm-merge-b .cm-line del { color: var(--del-text); background: color-mix(in srgb, var(--err) 20%, transparent); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--err) 70%, transparent); }
+.cm-merge-b .cm-changeGutter { width: var(--sz-0-75); padding: 0; }
+.cm-merge-b .cm-changedLineGutter { background: var(--ok); }
+.cm-merge-b .cm-deletedLineGutter { background: var(--err); }
+
+/* a kept change (review.ts showLanded): its lines tinted, with the player's Changed / New mark at the line's end */
+.cm-line.cm-landed-line { position: relative; background: color-mix(in srgb, var(--ok) 9%, transparent); }
+.cm-landed-badge { inset-inline-end: var(--sp-2); }
+
+/* Shawarma writing into the editor: a pulsing dot until the reply is done */
+.cm-writing-title { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.cm-writing-title::before { content: ''; width: var(--sz-1-75); height: var(--sz-1-75); border-radius: 50%; background: var(--ok); animation: cm-writing var(--dur-slow) var(--ease-in-out) infinite; }
+@keyframes cm-writing { 50% { opacity: var(--op-disabled); transform: scale(0.7); } }
+@media (prefers-reduced-motion: reduce) { .cm-writing-title::before { animation: none; } }
